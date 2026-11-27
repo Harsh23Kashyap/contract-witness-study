@@ -10,7 +10,7 @@ Twelve narrowed-input candidates changed their legal input domains while keeping
 
 Every changed row has a concrete domain or behavior counterexample, independently evaluated by a separate Python expression interpreter. That interpreter also enumerated all input/output assignments in [-2,2]: it found a distinguishing assignment for all 58 changed rows and no contradiction to the 43 equivalence decisions. Finite enumeration corroborates the results; only the solver establishes unbounded equivalence of the encoded formulas.
 
-Thirteen candidates admit a legal input with no output satisfying the candidate guarantee. Four auxiliary totality checks, all on square-root variants, returned unknown at the five-second limit. The four domain/behavior queries deciding equivalence resolved for every row; the unresolved totality checks are preserved separately. Equivalent does not mean that implementability has been established by this run.
+Thirteen candidates admit a legal input with no output satisfying the candidate guarantee. Four auxiliary totality checks, all on square-root variants, returned unknown with a five-second per-query limit. The four domain/behavior queries deciding equivalence resolved for every row; the unresolved totality checks are preserved separately. Equivalent does not mean that implementability has been established by this run.
 
 Selected cases: absolute value / dropped non-negativity admits x=-1,r=-1; saturating increment / strict boundary preserves meaning; maximum / input restricted to x=0 loses legal inputs even though shared-domain outputs match. These are chosen explanations, not population frequency estimates.
 
