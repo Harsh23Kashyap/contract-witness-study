@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-28",
+  "scope": "Native IAB compiled-page utility audit; scientific outputs unchanged. No new PageSpeed or spoken VoiceOver claim.",
+  "base_commit": "56790b3dd50a566bb52f098f3177b1fdf1634116",
+  "observed": {
+    "selects": [
+      {
+        "background": "rgb(238, 241, 243)",
+        "color": "rgb(38, 51, 61)"
+      },
+      {
+        "background": "rgb(238, 241, 243)",
+        "color": "rgb(38, 51, 61)"
+      }
+    ],
+    "source": {
+      "focus": "editor-area",
+      "gutter": "rgb(160, 164, 188)",
+      "help": "editor-help",
+      "tabs": [
+        {
+          "color": "rgb(205, 214, 244)",
+          "pressed": "true"
+        },
+        {
+          "color": "rgb(205, 214, 244)",
+          "pressed": "false"
+        }
+      ]
+    },
+    "shiftTab": "Back",
+    "sourceClosed": true
+  },
+  "contrast_pairs": [
+    {
+      "role": "select",
+      "ratio": 11.403580522965846
+    },
+    {
+      "role": "select",
+      "ratio": 11.403580522965846
+    },
+    {
+      "role": "source gutter",
+      "ratio": 7.131772515502688
+    },
+    {
+      "role": "source tabs",
+      "ratio": 12.139034496271739
+    }
+  ],
+  "checks": {
+    "source_shift_tab_reaches_back": true,
+    "keyboard_back_closes_source": true,
+    "described_keyboard_help": true,
+    "source_stylesheet_id": "ui-page-styles"
+  },
+  "representative_additional_checks": "Christos Ctrl+Enter applies and closes; source remains within 390px at 200% text with reachable Back. These additional checks are not claimed per site.",
+  "source_sha256": {
+    "editor": "f6f8a84484d6d72cf584fb0a6a1be21358a6d6bbeee1a2da18f17e9ad2f6e78e",
+    "css": "9126e3141f2c0ee8a103bad000d2b24ca358b0e8210a638233d693f52f160c60"
+  },
+  "manual_limits": [
+    "No fresh full scientific-control matrix, whole-document axe, PSI, clipboard, print or spoken native screen-reader pass."
+  ]
+}
