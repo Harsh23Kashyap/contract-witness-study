@@ -17,7 +17,7 @@ Automated axe-core 4.10.3: no reported violations on the corrected light or dark
 
 ## Hosted lab measurement
 
-[PageSpeed report](https://pagespeed.web.dev/analysis/https-harsh23kashyap-github-io-contract-witness-study/ofbcr3pyhlquifba0b4ok1?form_factor=mobile), captured 28 November 2026 at 00:14 IST, Lighthouse 13.6.0, Chromium 157.0.8103.38.
+[PageSpeed report](https://pagespeed.web.dev/analysis/https-harsh23kashyap-github-io-contract-witness-study/kj13am899kg3ndl6e1eiyn?form_factor=mobile), captured 28 November 2026 at 00:24 IST, Lighthouse 13.6.0, Chromium 157.0.8103.38.
 
 | Metric | Mobile (Moto G Power / slow 4G) | Desktop |
 |---|---:|---:|
@@ -29,9 +29,9 @@ Automated axe-core 4.10.3: no reported violations on the corrected light or dark
 | LCP | 1.0 s | 0.3 s |
 | Total blocking time | 0 ms | 0 ms |
 | Cumulative layout shift | 0 | 0.007 |
-| Speed index | 2.3 s | 0.4 s |
+| Speed index | 2.5 s | 0.5 s |
 
-No field/real-user dataset was available. Scores are single lab measurements and may vary. The report flagged one non-composited SVG stroke animation; replaced it with one short opacity entrance on the decorative brand mark. The host cache-lifetime suggestion concerns about 44 KiB of local fonts; GitHub Pages controls response cache headers. Font assets are locally subset and licensed. No framework or chart dependency is downloaded at runtime.
+No field/real-user dataset was available. Scores are single lab measurements and may vary. An initial report flagged non-composited SVG stroke motion. A later mobile check also caught CLS 0.216 and performance 89. The witness panel was made stationary and only the display font remains preloaded; the final measurement above has CLS 0 and no animation diagnostic. The decorative brand mark retains a short opacity entrance. The regression evidence is retained in results/performance-regression.json. The host cache-lifetime suggestion concerns about 44 KiB of local fonts; GitHub Pages controls response cache headers. Font assets are locally subset and licensed. No framework or chart dependency is downloaded at runtime.
 
 ## Remaining coverage
 
