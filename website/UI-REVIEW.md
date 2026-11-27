@@ -42,3 +42,16 @@ Copy pass: shortened the opening, connected each visual to an actual saved case,
 Hosted performance caught a real initial-layout regression: the guarantee SVG was inserted after the module loaded without reserving its height. Reserved its 520:330 aspect ratio before loading; the scene remains static in layout while markers animate. The first hosted report (desktop CLS 0.269) is retained as regression evidence, not presented as the final result.
 
 Final hosted lab scores: 100 mobile / 100 desktop performance; 100 automated accessibility on both. See QA.md and results/redesign-quality.json for coverage and limits.
+
+### Current six-pillar grade
+
+| Pillar | Score | Evidence / remaining warning |
+|---|---:|---|
+| Copywriting | 3/4 | Concrete primary action and explicit study limits; the original evidence sections remain dense when expanded. |
+| Visuals | 3/4 | Authored SVG scenes and actual-data comparisons establish hierarchy; small phone diagrams rely on adjacent HTML labels. |
+| Color | 3/4 | Quiet paper surfaces and focused data accents; a few authored-scene colors remain local CSS constants rather than shared tokens. |
+| Typography | 3/4 | Distinct display/body/technical roles and 200% text support; the inherited editor adds more sizes than the core reading scale. |
+| Spacing | 3/4 | Repeated 8/16/24/32px rhythm; diagram coordinates and legacy editor spacing remain exceptions. |
+| Experience | 3/4 | Search, empty states, real comparisons, native controls and editor restoration tested; actual speech-reader output and browser clipboard contents remain unverified. |
+
+18/24 is a conservative whole-surface grade, not a performance or accessibility score. No task-blocking visual defect remains in the tested flows. The named warnings are retained rather than rounding the audit up to perfect. Tablet navigation was also brought under the wrapping layout through 900px.
