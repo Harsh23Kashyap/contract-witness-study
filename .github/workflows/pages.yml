@@ -2,6 +2,16 @@ name: Validate and publish Contract Witness
 on:
   push:
     branches: [main]
+    paths:
+      - '.github/workflows/pages.yml'
+      - 'website/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'results/study.json'
+      - 'results/validation.json'
+      - '*.md'
+      - 'pyproject.toml'
+      - 'uv.lock'
   workflow_dispatch:
 permissions:
   contents: read

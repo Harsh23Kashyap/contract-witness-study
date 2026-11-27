@@ -31,7 +31,7 @@ Automated axe-core 4.10.3: no reported violations on the corrected light or dark
 | Cumulative layout shift | 0 | 0.007 |
 | Speed index | 2.3 s | 0.4 s |
 
-No field/real-user dataset was available. Scores are single lab measurements and may vary. The report flagged one non-composited SVG stroke animation; replaced it with one short opacity entrance. The host cache-lifetime suggestion concerns about 44 KiB of local fonts; GitHub Pages controls response cache headers. Font assets are locally subset and licensed. No framework or chart dependency is downloaded at runtime.
+No field/real-user dataset was available. Scores are single lab measurements and may vary. The report flagged one non-composited SVG stroke animation; replaced it with one short transform entrance. The host cache-lifetime suggestion concerns about 44 KiB of local fonts; GitHub Pages controls response cache headers. Font assets are locally subset and licensed. No framework or chart dependency is downloaded at runtime.
 
 ## Remaining coverage
 

@@ -183,7 +183,10 @@ document.addEventListener("click", async (event) => {
       announce("Copy failed. Select and copy the formula directly.");
     }
   }
-  if (target.dataset.case) choose(target.dataset.case);
+  if (target.dataset.case) {
+    choose(target.dataset.case);
+    $("detail").focus();
+  }
   if (target.id === "reset") {
     for (const name of ["task-filter", "operator-filter", "result-filter"])
       $(name).value = "all";

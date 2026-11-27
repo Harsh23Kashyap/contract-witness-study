@@ -749,10 +749,10 @@ details p {
 }
 @keyframes diagram-in {
   from {
-    opacity: 0.4;
+    transform: translateY(8px);
   }
   to {
-    opacity: 1;
+    transform: translateY(0);
   }
 }
 @media (max-width: 1050px) {
@@ -1106,4 +1106,39 @@ details p {
 .large-type .method-grid,
 .large-type .next {
   grid-template-columns: 1fr;
+}
+#ui-edit-bar {
+  max-height: 65vh;
+  overflow: auto;
+}
+#ui-edit-bar > div:first-child {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#ui-edit-bar > div:first-child > div {
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 8px !important;
+}
+#ui-edit-bar button {
+  flex-shrink: 0;
+}
+#ui-edit-bar select,
+#ui-edit-bar label {
+  color: #263641 !important;
+  background: #eef3f5 !important;
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .hero h1 {
+    max-width: 18ch;
+  }
+  .hero-copy > p {
+    max-width: 60ch;
+  }
+  .witness-board {
+    max-width: 640px;
+  }
 }

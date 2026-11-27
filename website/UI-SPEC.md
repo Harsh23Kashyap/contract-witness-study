@@ -24,6 +24,6 @@ States: initial meaningful HTML and rendered hero; saved data embedded at build 
 
 CTA: Inspect the mutations. Empty: No matching contracts. Reset the filters to see all 101. Failure: Copy failed. You can copy the address from your browser. No destructive product actions or confirmation UI.
 
-Motion: one short decorative path draw on the static witness illustration, with reduced-motion opt-out; transitions only for control feedback. Native cursor preserved for research usability (intentional exception to generic skill cursor). No scroll-hiding content. Semantic status and values remain available immediately.
+Motion: one short transform entrance on the witness board, with reduced-motion opt-out; transitions only for control feedback. Native cursor preserved for research usability (intentional exception to generic skill cursor). No scroll-hiding content. Semantic status and values remain available immediately.
 
 Critique: a generic terminal hero would hide the main finding. Use an actual x=-1,r=-1 witness from the saved run instead. A green/red dashboard could imply detector accuracy; labels explicitly describe formula equivalence and change. Keep study scope and unresolved totality visible, not buried in footnotes.

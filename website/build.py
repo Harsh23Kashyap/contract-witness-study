@@ -101,9 +101,15 @@ def build():
     ]
     members += list((ROOT / "scripts").glob("*.py")) + list((ROOT / "tests").glob("*.py"))
     members += [ROOT / "results/study.json", ROOT / "results/validation.json"]
+    members += [ROOT / "FOLLOWUP.md"]
+    members += [p for p in WEB.iterdir() if p.is_file()]
+    members += list((WEB / "fonts").glob("*"))
     with zipfile.ZipFile(downloads / "source.zip", "w", zipfile.ZIP_DEFLATED) as archive:
         for p in sorted(members):
-            archive.write(p, p.relative_to(ROOT))
+            info = zipfile.ZipInfo(str(p.relative_to(ROOT)), (2026, 11, 28, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            archive.writestr(info, p.read_bytes())
     print(
         f"Built {DIST}: {len(rows)} contracts, embedded saved results, {len(members)} source-bundle files"
     )
