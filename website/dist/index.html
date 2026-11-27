@@ -771,15 +771,15 @@ details p {
 #ui-toolbar button {
   color: var(--ink) !important;
 }
-.witness-board {
-  animation: diagram-in 0.5s ease-out;
+.brand svg {
+  animation: mark-in 0.4s ease-out;
 }
-@keyframes diagram-in {
+@keyframes mark-in {
   from {
-    transform: translateY(8px);
+    opacity: 0.6;
   }
   to {
-    transform: translateY(0);
+    opacity: 1;
   }
 }
 @media (max-width: 1050px) {

@@ -13,6 +13,6 @@
 
 Total: 18/24. This is a qualitative design review, not an accessibility or research-validity score.
 
-Fixed blockers: enlarged summary overflow, nested landmark roles, theme-change foreground contrast. Replaced SVG stroke motion after a Lighthouse diagnostic; retained one short transform entrance. No stock illustration, generic AI diagram, decorative number badges, imitation typos or random code spacing added.
+Fixed blockers: enlarged summary overflow, nested landmark roles, theme-change foreground contrast. Replaced SVG stroke motion after a Lighthouse diagnostic; retained one short opacity entrance on the decorative brand mark. No stock illustration, generic AI diagram, decorative number badges, imitation typos or random code spacing added.
 
 Sources reviewed: template.html, style.css, app.js, build.py, inherited local editor infrastructure. UI skill read snapshot recorded in skill-snapshot.json. Standalone Unslop unavailable; do not claim its execution.
