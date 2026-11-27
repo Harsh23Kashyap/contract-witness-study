@@ -55,3 +55,10 @@ Final hosted lab scores: 100 mobile / 100 desktop performance; 100 automated acc
 | Experience | 3/4 | Search, empty states, real comparisons, native controls and editor restoration tested; actual speech-reader output and browser clipboard contents remain unverified. |
 
 18/24 is a conservative whole-surface grade, not a performance or accessibility score. No task-blocking visual defect remains in the tested flows. The named warnings are retained rather than rounding the audit up to perfect. Tablet navigation was also brought under the wrapping layout through 900px.
+
+
+## Shared editor repair, 28 November 2026
+
+The main stylesheet now has an explicit `ui-page-styles` ID. Source editing, rollback and HTML extraction select that style instead of the first style injected into the head. Toolbar/editor SVGs keep their intrinsic widths inside minimum 44px controls. The source dialog header wraps at 390px and 200% text; Back remains reachable. A temporary outline was applied through Styles and removed by Cancel; application controls still responded afterward. Exact scoped evidence is in `results/editor-utility-audit.json`. This is a later utility check, not a new Lighthouse or spoken screen-reader result.
+
+The phone hero also needed `min-width: 0` and text wrapping at 200%. The document now measures 390px wide in a 390px viewport, and the inventory gate still responds.

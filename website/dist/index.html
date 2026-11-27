@@ -17,7 +17,7 @@
       type="font/woff2"
       crossorigin
     />
-    <style>
+    <style id="ui-page-styles">
       @font-face {
   font-family: Sora;
   src: url("./fonts/sora.woff2") format("woff2");
@@ -1201,6 +1201,56 @@ details p {
   .section-head > p {
     margin-top: 16px;
   }
+}
+
+#ui-toolbar button {
+  padding: 0 !important;
+  min-width: 44px;
+  min-height: 44px;
+}
+#ui-edit-bar button {
+  padding: 0 !important;
+  min-width: 44px;
+  min-height: 44px;
+  width: auto !important;
+}
+#ui-toolbar button svg,
+#ui-edit-bar button svg {
+  flex-shrink: 0;
+}
+#ui-editor-modal {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+#ui-editor-modal > div > div:first-child,
+#ui-editor-modal > div > div:first-child > div {
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+#ui-editor-modal button {
+  flex-shrink: 0;
+}
+
+.hero-copy {
+  min-width: 0;
+}
+.actions .button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.large-type .hero {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hero h1 {
+  overflow-wrap: anywhere;
 }
 :root {
   --motion-fast: 160ms;
@@ -4265,7 +4315,7 @@ uv run python -m unittest discover -s tests -v</code></pre>
     isEditing = true;
     const content = document.getElementById("ui-content");
     editSnapshot = content.innerHTML;
-    editStylesSnapshot = document.querySelector("head style").textContent;
+    editStylesSnapshot = document.getElementById("ui-page-styles").textContent;
     editControls = [...content.querySelectorAll("input, select, textarea")].map(
       (control) => ({
         id: control.id,
@@ -4308,7 +4358,7 @@ uv run python -m unittest discover -s tests -v</code></pre>
   function cancelEdits() {
     const content = document.getElementById("ui-content");
     content.innerHTML = editSnapshot;
-    document.querySelector("head style").textContent = editStylesSnapshot;
+    document.getElementById("ui-page-styles").textContent = editStylesSnapshot;
     restoreEditControls();
     content.contentEditable = "false";
     content.style.outline = "";
@@ -4323,11 +4373,11 @@ uv run python -m unittest discover -s tests -v</code></pre>
 
   function downloadEdits() {
     const content = document.getElementById("ui-content");
-    const styleEl = document.querySelector("head style");
+    const styleEl = document.getElementById("ui-page-styles");
     const html =
       '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>' +
       document.title +
-      "</title>\n<style>\n" +
+      '</title>\n<style id="ui-page-styles">\n' +
       (styleEl ? styleEl.textContent : "") +
       "\n</style>\n</head>\n<body>\n" +
       content.innerHTML +
@@ -4475,7 +4525,7 @@ uv run python -m unittest discover -s tests -v</code></pre>
 
   function openSourceEditor() {
     const content = document.getElementById("ui-content");
-    const styleEl = document.querySelector("head style");
+    const styleEl = document.getElementById("ui-page-styles");
     editorContentCache = content.innerHTML;
     editorStylesCache = styleEl ? styleEl.textContent : "";
     editorTab = "content";
@@ -4523,7 +4573,7 @@ uv run python -m unittest discover -s tests -v</code></pre>
     if (editorTab === "content") editorContentCache = area.value;
     else editorStylesCache = area.value;
     document.getElementById("ui-content").innerHTML = editorContentCache;
-    const styleEl = document.querySelector("head style");
+    const styleEl = document.getElementById("ui-page-styles");
     if (styleEl) styleEl.textContent = editorStylesCache;
     restoreEditControls(isEditing);
     closeSourceEditor();
