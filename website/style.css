@@ -72,9 +72,7 @@ summary {
 }
 button,
 a {
-  transition:
-    background 0.16s,
-    color 0.16s;
+  transition: opacity 0.16s;
 }
 button {
   cursor: pointer;
@@ -1075,4 +1073,39 @@ details p {
   .code-block {
     padding-right: 0;
   }
+}
+
+.scope-strip {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.scope-strip p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hero-text {
+  display: none;
+}
+.large-type .witness-board > svg,
+.large-type .chart-scroll {
+  display: none;
+}
+.large-type .hero-text {
+  display: block;
+  margin-block: 24px;
+}
+.large-type .hero {
+  grid-template-columns: 1fr;
+}
+.large-type .workbench-grid {
+  grid-template-columns: 1fr;
+}
+.large-type .case-grid {
+  grid-template-columns: 1fr;
+}
+.large-type .case {
+  display: flex;
+}
+.large-type .method-grid,
+.large-type .next {
+  grid-template-columns: 1fr;
 }

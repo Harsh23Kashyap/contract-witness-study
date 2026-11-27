@@ -253,3 +253,17 @@ window.addEventListener("hashchange", readHash);
 renderList();
 renderDetail();
 readHash();
+
+function adaptTextScale() {
+  const large =
+    Number.parseFloat(
+      document.documentElement.style.getPropertyValue("--font-scale") || "1",
+    ) > 1.3;
+  document.documentElement.classList.toggle("large-type", large);
+  if (large) document.querySelector(".chart-box details").open = true;
+}
+new MutationObserver(adaptTextScale).observe(document.documentElement, {
+  attributes: true,
+  attributeFilter: ["style"],
+});
+adaptTextScale();

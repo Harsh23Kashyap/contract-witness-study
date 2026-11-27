@@ -24,7 +24,7 @@
   <body>
     <a class="skip" href="#explorer">Skip to contract explorer</a>
     <main id="ui-content">
-      <header class="header wrap" role="banner">
+      <header class="header wrap" >
         <a class="brand" href="#"
           ><svg
             viewBox="0 0 32 32"
@@ -174,6 +174,10 @@
             />
             <text x="24" y="257" fill="currentColor">Expected output: 1</text>
           </svg>
+          <p class="hero-text">
+            For x = −1, the candidate permits r = −1. The reference rejects that
+            output: the absolute value must be 1.
+          </p>
           <div class="board-contract">
             <p>The candidate removed one condition</p>
             <code><del>r &gt;= 0 and</del> (r == x or r == -x)</code>
@@ -279,7 +283,7 @@
           <p id="notice" class="notice" hidden></p>
           <p id="status" class="sr-only" role="status" aria-live="polite"></p>
           <div class="workbench-grid">
-            <aside aria-label="Contract list">
+            <aside role="region" aria-label="Contract list">
               <div class="list-top">
                 <span class="caption" id="result-count">101 contracts</span
                 ><a class="caption" href="#detail">Skip to selected contract</a>
@@ -343,7 +347,7 @@
               <div class="table-scroll"><!-- OPERATOR_TABLE --></div>
             </details>
           </div>
-          <aside class="result-aside">
+          <aside class="result-aside" role="region" aria-label="Input-domain comparison">
             <h3>Input domains change the verdict</h3>
             <div>
               <div class="ablation">
