@@ -1,0 +1,91 @@
+{
+  "date": "2026-11-28",
+  "tested_commit": "0f65eb4",
+  "deployment_run": 46062254533,
+  "pagespeed_report": "https://pagespeed.web.dev/analysis/https-harsh23kashyap-github-io-contract-witness-study/0qdnwpberwfiw0pnjn4vdp",
+  "lighthouse": "13.6.0",
+  "performance": {
+    "mobile": 100,
+    "desktop": 100
+  },
+  "accessibility": {
+    "mobile": 100,
+    "desktop": 100
+  },
+  "best_practices": 100,
+  "seo": 100,
+  "cls": {
+    "mobile": 0,
+    "desktop": 0.008
+  },
+  "axe": {
+    "light": {
+      "version": "4.10.3",
+      "violations": 0,
+      "passes": 43,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 221,
+          "examples": [
+            {
+              "target": [
+                "text[x=\"420\"]"
+              ],
+              "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content",
+              "related": [
+                "Element content is too short to determine if it is actual text content"
+              ]
+            },
+            {
+              "target": [
+                "text[x=\"274\"]"
+              ],
+              "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content",
+              "related": [
+                "Element content is too short to determine if it is actual text content"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "dark": {
+      "version": "4.10.3",
+      "violations": 0,
+      "passes": 43,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 221,
+          "examples": [
+            {
+              "target": [
+                "text[x=\"420\"]"
+              ],
+              "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content",
+              "related": [
+                "Element content is too short to determine if it is actual text content"
+              ]
+            },
+            {
+              "target": [
+                "text[x=\"274\"]"
+              ],
+              "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content",
+              "related": [
+                "Element content is too short to determine if it is actual text content"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "manual_limits": [
+    "No actual VoiceOver speech pass",
+    "SVG contrast automated incomplete cases require human judgment",
+    "Browser clipboard contents were not independently confirmed"
+  ],
+  "screenshots": "Local private analysis/redesign-proof-2026-11-28; full pages and representative states; screenshots excluded from public Git"
+}

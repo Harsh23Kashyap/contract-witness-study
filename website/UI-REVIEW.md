@@ -40,3 +40,5 @@ Axe-core 4.10.3 reports zero violations in light and dark modes (development har
 Copy pass: shortened the opening, connected each visual to an actual saved case, made exploratory and authored-policy limits explicit, and retained Codex assistance disclosure. Code pass: native browser animation, event delegation through editor restoration, shared motion controls, no animation dependency or unnecessary framework migration.
 
 Hosted performance caught a real initial-layout regression: the guarantee SVG was inserted after the module loaded without reserving its height. Reserved its 520:330 aspect ratio before loading; the scene remains static in layout while markers animate. The first hosted report (desktop CLS 0.269) is retained as regression evidence, not presented as the final result.
+
+Final hosted lab scores: 100 mobile / 100 desktop performance; 100 automated accessibility on both. See QA.md and results/redesign-quality.json for coverage and limits.
