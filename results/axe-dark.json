@@ -1,0 +1,31 @@
+{
+  "version": "4.10.3",
+  "violations": [],
+  "passes": 42,
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "nodes": 126,
+      "examples": [
+        {
+          "target": [
+            "text[y=\"34\"]"
+          ],
+          "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+          "related": [
+            "Element's background color could not be determined because it is overlapped by another element"
+          ]
+        },
+        {
+          "target": [
+            "text[y=\"72\"]"
+          ],
+          "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+          "related": [
+            "Element's background color could not be determined because it is overlapped by another element"
+          ]
+        }
+      ]
+    }
+  ]
+}

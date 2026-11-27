@@ -1,0 +1,72 @@
+{
+  "light body": {
+    "colors": [
+      "#263641",
+      "#eef3f5"
+    ],
+    "ratio": 11.13
+  },
+  "light secondary": {
+    "colors": [
+      "#52636f",
+      "#fbfcfd"
+    ],
+    "ratio": 6.06
+  },
+  "light positive": {
+    "colors": [
+      "#356955",
+      "#fbfcfd"
+    ],
+    "ratio": 6.19
+  },
+  "light negative": {
+    "colors": [
+      "#8a423e",
+      "#fbfcfd"
+    ],
+    "ratio": 6.98
+  },
+  "light control boundary": {
+    "colors": [
+      "#718491",
+      "#fbfcfd"
+    ],
+    "ratio": 3.78
+  },
+  "dark body": {
+    "colors": [
+      "#edf3f6",
+      "#202b33"
+    ],
+    "ratio": 12.89
+  },
+  "dark secondary": {
+    "colors": [
+      "#c2cfd7",
+      "#293740"
+    ],
+    "ratio": 7.7
+  },
+  "dark positive": {
+    "colors": [
+      "#afd5be",
+      "#293740"
+    ],
+    "ratio": 7.63
+  },
+  "dark negative": {
+    "colors": [
+      "#efb6ab",
+      "#293740"
+    ],
+    "ratio": 6.97
+  },
+  "dark control boundary": {
+    "colors": [
+      "#9aadb8",
+      "#293740"
+    ],
+    "ratio": 5.27
+  }
+}

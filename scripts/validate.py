@@ -1,6 +1,7 @@
 """Recompute aggregates and check the saved SMT decisions by finite enumeration."""
 
 import ast
+import hashlib
 import itertools
 import json
 from collections import Counter
@@ -65,6 +66,8 @@ def predicates(row, values):
 
 
 def validate(data):
+    for name, expected in data["source_hashes"].items():
+        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == expected, name
     assert len({r["id"] for r in data["rows"]}) == len(data["rows"])
     assert (
         dict(Counter(r["classification"] for r in data["rows"]))

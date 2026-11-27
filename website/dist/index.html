@@ -17,6 +17,13 @@
       type="font/woff2"
       crossorigin
     />
+    <link
+      rel="preload"
+      href="./fonts/mono.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <style>
       @font-face {
   font-family: Sora;
@@ -764,17 +771,15 @@ details p {
 #ui-toolbar button {
   color: var(--ink) !important;
 }
-.witness-path {
-  animation: draw 0.8s ease-out both;
-  stroke-dasharray: 400;
-  stroke-dashoffset: 0;
+.witness-board {
+  animation: diagram-in 0.5s ease-out;
 }
-@keyframes draw {
+@keyframes diagram-in {
   from {
-    stroke-dashoffset: 400;
+    opacity: 0.4;
   }
   to {
-    stroke-dashoffset: 0;
+    opacity: 1;
   }
 }
 @media (max-width: 1050px) {
@@ -1135,7 +1140,7 @@ details p {
   <body>
     <a class="skip" href="#explorer">Skip to contract explorer</a>
     <main id="ui-content">
-      <header class="header wrap" >
+      <header class="header wrap">
         <a class="brand" href="#"
           ><svg
             viewBox="0 0 32 32"
@@ -1459,7 +1464,11 @@ Candidate: r == x or r == -x</pre>
               <div class="table-scroll"><table><caption>Applicable contracts by operator</caption><thead><tr><th scope="col">Operator</th><th scope="col">Equivalent</th><th scope="col">Changed</th><th scope="col">Skipped</th></tr></thead><tbody><tr><th scope="row">Original</th><td>12</td><td>0</td><td>0</td></tr><tr><th scope="row">Conjoin True</th><td>12</td><td>0</td><td>0</td></tr><tr><th scope="row">Double negation</th><td>12</td><td>0</td><td>0</td></tr><tr><th scope="row">Drop a conjunct</th><td>4</td><td>8</td><td>0</td></tr><tr><th scope="row">Bump a numeral</th><td>2</td><td>5</td><td>5</td></tr><tr><th scope="row">Tighten a boundary</th><td>1</td><td>9</td><td>2</td></tr><tr><th scope="row">Negate the guarantee</th><td>0</td><td>12</td><td>0</td></tr><tr><th scope="row">Restrict an input</th><td>0</td><td>12</td><td>0</td></tr><tr><th scope="row">Replace with True</th><td>0</td><td>12</td><td>0</td></tr></tbody></table></div>
             </details>
           </div>
-          <aside class="result-aside" role="region" aria-label="Input-domain comparison">
+          <aside
+            class="result-aside"
+            role="region"
+            aria-label="Input-domain comparison"
+          >
             <h3>Input domains change the verdict</h3>
             <div>
               <div class="ablation">
