@@ -141,6 +141,7 @@ function choose(id, updateHash = true) {
           "domain_gain",
         ].includes(key) && row.checks[key].status === "sat",
     ) || "extra_behavior";
+  if (updateHash) $("notice").hidden = true;
   if (updateHash)
     history.replaceState(null, "", `#case=${encodeURIComponent(id)}`);
   renderList();
