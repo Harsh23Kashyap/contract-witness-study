@@ -1,0 +1,99 @@
+{
+  "url": "https://harsh23kashyap.github.io/contract-witness-study/",
+  "checked_at": "2026-11-28",
+  "source_commit": "427d4409472038036e9fb5e79e7390b906f7ef7c",
+  "deployment_run": 46052947311,
+  "assets": [
+    {
+      "path": "index.html",
+      "status": 200,
+      "matches": true,
+      "bytes": 204158
+    },
+    {
+      "path": "app.js",
+      "status": 200,
+      "matches": true,
+      "bytes": 10933
+    },
+    {
+      "path": "favicon.svg",
+      "status": 200,
+      "matches": true,
+      "bytes": 191
+    },
+    {
+      "path": "fonts/sora.woff2",
+      "status": 200,
+      "matches": true,
+      "bytes": 28316
+    },
+    {
+      "path": "fonts/SOURCES.md",
+      "status": 200,
+      "matches": true,
+      "bytes": 391
+    },
+    {
+      "path": "fonts/ibm-plex-mono-OFL.txt",
+      "status": 200,
+      "matches": true,
+      "bytes": 4362
+    },
+    {
+      "path": "fonts/mono.woff2",
+      "status": 200,
+      "matches": true,
+      "bytes": 14516
+    },
+    {
+      "path": "fonts/sora-OFL.txt",
+      "status": 200,
+      "matches": true,
+      "bytes": 4384
+    },
+    {
+      "path": "downloads/study.json",
+      "status": 200,
+      "matches": true,
+      "bytes": 145619
+    },
+    {
+      "path": "downloads/source.zip",
+      "status": 200,
+      "matches": true,
+      "bytes": 104520
+    },
+    {
+      "path": "downloads/sources.md",
+      "status": 200,
+      "matches": true,
+      "bytes": 1381
+    },
+    {
+      "path": "downloads/validation.json",
+      "status": 200,
+      "matches": true,
+      "bytes": 311
+    },
+    {
+      "path": "downloads/findings.md",
+      "status": 200,
+      "matches": true,
+      "bytes": 3059
+    },
+    {
+      "path": "downloads/notes.md",
+      "status": 200,
+      "matches": true,
+      "bytes": 3177
+    },
+    {
+      "path": "downloads/protocol.md",
+      "status": 200,
+      "matches": true,
+      "bytes": 3483
+    }
+  ],
+  "all_match": true
+}
