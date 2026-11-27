@@ -7,6 +7,8 @@ import shutil
 import zipfile
 from pathlib import Path
 
+from lab_build import augment
+
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "website"
 DIST = WEB / "dist"
@@ -55,7 +57,7 @@ def build():
     detail = "<h3>Absolute value / Drop a conjunct</h3><p>Input x = −1, output r = −1. The candidate permits this output; the reference requires non-negativity.</p><pre>Reference: r &gt;= 0 and (r == x or r == -x)\nCandidate: r == x or r == -x</pre>"
     content = (WEB / "template.html").read_text()
     replacements = {
-        "/* STYLES */": (WEB / "style.css").read_text(),
+        "/* STYLES */": (WEB / "style.css").read_text() + (WEB / "lab.css").read_text(),
         "<!-- EDITOR -->": (WEB / "editor.html").read_text(),
         "<!-- TASK_OPTIONS -->": options(tasks),
         "<!-- OPERATOR_OPTIONS -->": options(operators),
@@ -68,8 +70,13 @@ def build():
     }
     for key, value in replacements.items():
         content = content.replace(key, value)
+    content = augment(content).replace(
+        "LAB_VERSION", hashlib.sha256((WEB / "lab.js").read_bytes()).hexdigest()[:12]
+    )
     (DIST / "index.html").write_text(content)
     shutil.copy2(WEB / "app.js", DIST / "app.js")
+    for name in ["lab.js", "motion.js", "application-model.mjs"]:
+        shutil.copy2(WEB / name, DIST / name)
     shutil.copytree(WEB / "fonts", DIST / "fonts", dirs_exist_ok=True)
     (DIST / "favicon.svg").write_text(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#46677c"/><path d="m8 16 5 5 11-12" fill="none" stroke="#fbfcfd" stroke-width="3"/></svg>'
@@ -82,6 +89,9 @@ def build():
         "NOTES.md": "notes.md",
         "results/study.json": "study.json",
         "results/validation.json": "validation.json",
+        "results/applications.json": "applications.json",
+        "APPLICATION_PROTOCOL.md": "application-protocol.md",
+        "APPLICATION_FINDINGS.md": "application-findings.md",
     }
     for source, target in reports.items():
         shutil.copy2(ROOT / source, downloads / target)
@@ -101,7 +111,12 @@ def build():
     ]
     members += list((ROOT / "scripts").glob("*.py")) + list((ROOT / "tests").glob("*.py"))
     members += [ROOT / "results/study.json", ROOT / "results/validation.json"]
-    members += [ROOT / "FOLLOWUP.md"]
+    members += [
+        ROOT / "FOLLOWUP.md",
+        ROOT / "APPLICATION_PROTOCOL.md",
+        ROOT / "APPLICATION_FINDINGS.md",
+        ROOT / "results/applications.json",
+    ]
     members += [p for p in WEB.iterdir() if p.is_file()]
     members += list((WEB / "fonts").glob("*"))
     with zipfile.ZipFile(downloads / "source.zip", "w", zipfile.ZIP_DEFLATED) as archive:

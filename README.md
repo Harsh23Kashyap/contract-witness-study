@@ -26,3 +26,7 @@ Read [protocol](PROTOCOL.md), [findings](FINDINGS.md), [reading notes](NOTES.md)
 Z3 checks the formulas supplied, not whether English was formalized correctly. This is a small diagnostic fixture suite, not an estimate of real-world error rates. No upstream bug, model improvement, institutional affiliation or endorsement is claimed.
 
 Implementation by Harsh Kashyap with Codex assistance. MIT licensed; font licenses retained in website/fonts. Research materials and source links are attributed in SOURCES.md. Private correspondence, résumé and application documents are excluded.
+
+## Application lab
+
+The hosted site now includes an interactive inventory gate and six application-policy fixtures. The extension evaluated 52 contracts: 33 changed, 19 equivalent, with 39 independently checked distinguishing assignments. Read [application findings](APPLICATION_FINDINGS.md) and [protocol](APPLICATION_PROTOCOL.md). Browser arithmetic is checked against 2,197 independently generated triples. This is a simplified policy study, not a production service.

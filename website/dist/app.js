@@ -73,26 +73,20 @@ function renderDetail() {
   const row = rows.get(selected);
   if (!row) return;
   if (!row.checks[probe]) probe = "extra_behavior";
+  const choices = Object.entries(probeNames)
+    .map(
+      ([key, name]) =>
+        `<button data-probe="${key}" aria-pressed="${key === probe}"><span>${name}</span><small>${row.checks[key].status.toUpperCase()}</small></button>`,
+    )
+    .join("");
+  const statuses = Object.entries(probeNames)
+    .map(
+      ([key, name]) =>
+        `<p><span>${name}</span><strong>${row.checks[key].status.toUpperCase()}</strong></p>`,
+    )
+    .join("");
   $("detail").innerHTML =
-    `<div class="detail-head"><div><span class="badge ${row.classification}">${row.classification === "changed" ? "Meaning changed" : "Equivalent"}</span><h3>${escape(row.title)} / ${escape(row.operator_label)}</h3><p>${escape(row.requirement)}</p></div><button id="copy-link">Copy case link</button></div><div class="formula-grid">${formula("Reference", row.reference_pre, row.reference_post)}${formula("Candidate", row.pre, row.post)}</div><div class="probe"><div class="probe-top"><h3>Inspect a check</h3><label>Question<select id="probe-select">${Object.entries(
-      probeNames,
-    )
-      .map(
-        ([key, name]) =>
-          `<option value="${key}" ${key === probe ? "selected" : ""}>${name}</option>`,
-      )
-      .join(
-        "",
-      )}</select></label></div><div id="probe-content"></div></div><details class="check-summary"><summary>All solver statuses for this contract</summary><div class="check-grid">${Object.entries(
-      probeNames,
-    )
-      .map(
-        ([key, name]) =>
-          `<p><span>${name}</span><strong>${row.checks[key].status.toUpperCase()}</strong></p>`,
-      )
-      .join(
-        "",
-      )}</div><p class="caption">Equivalence uses the four domain/behavior questions. Totality and domain satisfiability are auxiliary. UNKNOWN is an unresolved solver result.</p></details>`;
+    `<div class="detail-head"><div><span class="badge ${row.classification}">${row.classification === "changed" ? "Meaning changed" : "Equivalent"}</span><h3>${escape(row.title)} / ${escape(row.operator_label)}</h3><p>${escape(row.requirement)}</p></div><button id="copy-link">Copy case link</button></div><div class="formula-grid">${formula("Reference", row.reference_pre, row.reference_post)}${formula("Candidate", row.pre, row.post)}</div><div class="probe"><fieldset class="probe-picker"><legend>Inspect a check</legend>${choices}</fieldset><div id="probe-content"></div></div><details class="check-summary"><summary>All solver statuses for this contract</summary><div class="check-grid">${statuses}</div><p class="caption">Equivalence uses the four domain/behavior questions. Totality and domain satisfiability are auxiliary. UNKNOWN is unresolved.</p></details>`;
   renderProbe();
 }
 
@@ -171,9 +165,21 @@ function readHash() {
 
 document.addEventListener("click", async (event) => {
   const target = event.target.closest(
-    "[data-case],[data-copy-code],#reset,#copy-link,#theme",
+    "[data-case],[data-probe],[data-copy-code],#reset,#copy-link,#theme",
   );
   if (!target) return;
+  if (target.dataset.probe) {
+    probe = target.dataset.probe;
+    document
+      .querySelectorAll("[data-probe]")
+      .forEach((button) =>
+        button.setAttribute("aria-pressed", String(button === target)),
+      );
+    renderProbe();
+    announce(
+      `${probeNames[probe]}: ${rows.get(selected).checks[probe].status}.`,
+    );
+  }
   if (target.hasAttribute("data-copy-code")) {
     try {
       await navigator.clipboard.writeText(
@@ -221,13 +227,6 @@ document.addEventListener("click", async (event) => {
   }
 });
 document.addEventListener("change", (event) => {
-  if (event.target.id === "probe-select") {
-    probe = event.target.value;
-    renderProbe();
-    announce(
-      `${probeNames[probe]}: ${rows.get(selected).checks[probe].status}.`,
-    );
-  }
   if (
     ["task-filter", "operator-filter", "result-filter"].includes(
       event.target.id,

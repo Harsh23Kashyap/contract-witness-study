@@ -1,0 +1,49 @@
+<figure class="witness-board instrument-stage">
+  <div class="stage-top">
+    <span>Inside the guarantee</span
+    ><button
+      class="replay-button"
+      data-replay="guarantee-stage"
+      aria-label="Replay the guarantee comparison"
+    >
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        aria-hidden="true"
+      >
+        <path d="M4 10a8 8 0 1 1 1 8M4 4v6h6" />
+      </svg>
+    </button>
+  </div>
+  <div
+    class="scene-modes"
+    role="group"
+    aria-label="Guarantee comparison example"
+  >
+    <button data-hero-mode="extra" aria-pressed="true">Extra outputs</button
+    ><button data-hero-mode="same" aria-pressed="false">Same guarantee</button
+    ><button data-hero-mode="domain" aria-pressed="false">Lost inputs</button>
+  </div>
+  <div id="guarantee-stage" data-scene></div>
+  <div class="guarantee-legend">
+    <span><i aria-hidden="true"></i>Both allow</span
+    ><span
+      ><i class="difference" aria-hidden="true"></i>One permits, one
+      rejects</span
+    >
+  </div>
+  <h2 id="guarantee-title">A negative absolute value</h2>
+  <p id="guarantee-explanation">
+    x = −1, r = −1. The edit permits it; the reference does not.
+  </p>
+  <figcaption class="stage-bottom">
+    <span id="guarantee-status">Extra permitted output</span
+    ><a id="guarantee-open" href="#case=absolute--drop-conjunct"
+      >Inspect the full check</a
+    >
+  </figcaption>
+</figure>

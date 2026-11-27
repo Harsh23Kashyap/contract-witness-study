@@ -1202,6 +1202,750 @@ details p {
     margin-top: 16px;
   }
 }
+:root {
+  --motion-fast: 160ms;
+  --motion-scene: 500ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.header {
+  min-height: 88px;
+}
+.header nav {
+  gap: 20px;
+}
+.motion-toggle {
+  font-size: calc(13px * var(--font-scale));
+}
+.hero {
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 48px;
+  padding-block: 64px;
+}
+.hero h1 {
+  font-size: calc(64px * var(--font-scale));
+  max-width: 11ch;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+}
+.hero-copy > p {
+  max-width: 42ch;
+}
+.hero-copy .credit {
+  max-width: 46ch;
+}
+.instrument-stage {
+  background: #263641;
+  color: #e9f0f4;
+  border-color: #51616c;
+  padding: 24px;
+  border-radius: 24px;
+  box-shadow: none;
+}
+.instrument-stage .stage-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: calc(13px * var(--font-scale));
+  color: #d0dde4;
+}
+.instrument-stage button {
+  color: #e9f0f4;
+  background: transparent;
+  border-color: #72838e;
+  font-size: calc(13px * var(--font-scale));
+}
+.instrument-stage button:hover {
+  background: #344b59;
+}
+.instrument-stage .scene-modes {
+  display: flex;
+  gap: 8px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+.instrument-stage .scene-modes button {
+  border-radius: 8px;
+  padding: 8px 12px;
+  flex: 1;
+  white-space: nowrap;
+}
+.instrument-stage .scene-modes button[aria-pressed="true"] {
+  background: #dfebf1;
+  color: #263641;
+  border-color: #dfebf1;
+}
+.instrument-stage h2 {
+  color: #eff4f7;
+  font-size: calc(20px * var(--font-scale));
+  margin-top: 16px;
+}
+.instrument-stage p {
+  font-size: calc(13px * var(--font-scale));
+  color: #d0dde4;
+  min-height: 44px;
+  margin-top: 8px;
+}
+.instrument-stage a {
+  color: #e9f0f4;
+}
+.instrument-stage .stage-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid #64747f;
+  padding-top: 16px;
+  margin-top: 16px;
+  font-size: calc(13px * var(--font-scale));
+}
+.instrument-stage .stage-bottom span {
+  color: #c0d8c9;
+}
+.instrument-stage .replay-button {
+  border: 0;
+  padding: 8px;
+  min-width: 44px;
+}
+.guarantee-map {
+  width: 100%;
+  display: block;
+  height: auto;
+  margin: 0 !important;
+}
+.guarantee-map text {
+  font:
+    calc(13px * var(--font-scale)) Sora,
+    sans-serif;
+}
+.axis {
+  fill: none;
+  stroke: #9bafb9;
+  stroke-width: 1;
+}
+.point-unused {
+  fill: #72848e;
+  opacity: 0.45;
+}
+.point-shared {
+  fill: #afd0be;
+  stroke: #d6e8de;
+  stroke-width: 1;
+}
+.point-extra {
+  fill: #e7b3a5;
+}
+.point-missing {
+  fill: #e7b3a5;
+  opacity: 0.65;
+}
+.witness-ring {
+  fill: none;
+  stroke: #f2d9ae;
+  stroke-width: 2;
+}
+.witness-guide {
+  fill: none;
+  stroke: #f2d9ae;
+  stroke-width: 1;
+}
+.scan-marker {
+  fill: #e8d1aa;
+}
+.lab-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: end;
+  margin-bottom: 32px;
+}
+.lab-intro h2 {
+  margin-top: 16px;
+}
+.lab-intro > p {
+  font-size: calc(16px * var(--font-scale));
+  color: var(--secondary);
+  max-width: 50ch;
+}
+.lab-kicker {
+  font-size: calc(13px * var(--font-scale));
+  color: var(--accent);
+}
+.simulator {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 32px;
+}
+.simulator-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.simulator-top h3 {
+  margin-top: 8px;
+  font-size: calc(28px * var(--font-scale));
+}
+.live-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--secondary);
+  font-size: calc(13px * var(--font-scale));
+}
+.live-label i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  background: var(--positive);
+  border-radius: 50%;
+}
+.replay-button {
+  font-size: calc(13px * var(--font-scale));
+  display: inline-flex;
+  gap: 16px;
+  align-items: center;
+}
+.segmented {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 24px;
+}
+.segmented button {
+  font-size: calc(13px * var(--font-scale));
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 16px;
+}
+.segmented button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.inventory-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 256px;
+  gap: 32px;
+  margin-top: 32px;
+  align-items: center;
+}
+.inventory-scene {
+  min-width: 0;
+}
+.warehouse-svg {
+  width: 100%;
+  display: block;
+  color: var(--ink);
+}
+.warehouse-svg text {
+  font:
+    calc(13px * var(--font-scale)) Sora,
+    sans-serif;
+}
+.warehouse-floor {
+  fill: var(--raised);
+}
+.shelf-line {
+  stroke: var(--control);
+  stroke-width: 1.5;
+  fill: none;
+}
+.cube-top {
+  fill: #b7c9d5;
+  stroke: #698599;
+  stroke-width: 1;
+}
+.cube-left {
+  fill: #8ba4b7;
+  stroke: #698599;
+  stroke-width: 1;
+}
+.cube-right {
+  fill: #66859b;
+  stroke: #54758b;
+  stroke-width: 1;
+}
+.disputed-unit .cube-top {
+  fill: #e3b7aa;
+  stroke: #aa7767;
+}
+.disputed-unit .cube-left {
+  fill: #cc9583;
+  stroke: #aa7767;
+}
+.disputed-unit .cube-right {
+  fill: #ad7562;
+  stroke: #955e4d;
+}
+.policy-gate {
+  fill: var(--paper);
+  stroke: var(--control);
+  stroke-width: 1.5;
+}
+.gate-lines {
+  fill: none;
+  stroke: var(--control);
+  stroke-width: 2;
+}
+.gate-check {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.flow-line {
+  stroke: var(--control);
+  stroke-width: 2;
+  fill: none;
+}
+.parcel {
+  fill: var(--accent);
+}
+.inventory-controls {
+  padding: 24px;
+  background: var(--paper);
+  border-radius: 16px;
+  display: grid;
+  gap: 16px;
+}
+.inventory-controls label {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.inventory-controls label output {
+  color: var(--ink);
+  font-weight: 500;
+}
+.inventory-controls input[type="range"] {
+  padding: 0;
+  accent-color: var(--accent);
+  min-height: 32px;
+  margin-top: -8px;
+}
+.inventory-controls button {
+  font-size: calc(13px * var(--font-scale));
+}
+.stepper-label {
+  font-size: calc(13px * var(--font-scale));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--control);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.stepper button {
+  border: 0;
+  padding: 8px;
+  min-width: 44px;
+}
+.stepper output {
+  min-width: 32px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.inventory-verdict {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+.verdict-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-block: 1px solid var(--line);
+  padding-block: 16px;
+  font-size: calc(13px * var(--font-scale));
+}
+.verdict-item span {
+  color: var(--secondary);
+}
+.inventory-verdict > p {
+  grid-column: 1/-1;
+  font-size: calc(16px * var(--font-scale));
+  font-weight: 500;
+  min-height: 32px;
+}
+.verdict-pass {
+  color: var(--positive);
+}
+.verdict-fail {
+  color: var(--negative);
+}
+.policy-formulas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  border-top: 1px solid var(--line);
+  margin-top: 32px;
+  padding-top: 24px;
+}
+.policy-formulas span {
+  display: block;
+  font-size: calc(13px * var(--font-scale));
+  color: var(--secondary);
+  margin-bottom: 8px;
+}
+.policy-formulas code {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.application-results {
+  margin-top: 48px;
+}
+.application-results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 32px;
+}
+.application-results-heading p {
+  font-size: calc(13px * var(--font-scale));
+  max-width: 48ch;
+  color: var(--secondary);
+}
+.application-picker {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-block: 24px;
+}
+.application-picker button {
+  font-size: calc(13px * var(--font-scale));
+  border-color: var(--line);
+  padding: 8px 16px;
+  background: transparent;
+}
+.application-picker button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--raised);
+}
+.application-evidence {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: start;
+}
+.application-evidence svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--ink);
+}
+.application-evidence svg text {
+  font:
+    calc(13px * var(--font-scale)) Sora,
+    sans-serif;
+}
+#application-detail {
+  border-top: 2px solid var(--accent);
+  padding-top: 24px;
+}
+#application-detail h3 {
+  margin-block: 16px;
+}
+#application-detail p {
+  font-size: calc(13px * var(--font-scale));
+  color: var(--secondary);
+}
+.witness-values {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-block: 24px;
+}
+.witness-values span {
+  display: grid;
+  gap: 8px;
+}
+.witness-values small {
+  font-size: calc(13px * var(--font-scale));
+  color: var(--secondary);
+}
+.witness-values strong {
+  font-size: calc(28px * var(--font-scale));
+  font-weight: 500;
+}
+.probe-picker {
+  border: 0;
+  margin: 0 0 24px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.probe-picker legend {
+  font-size: calc(13px * var(--font-scale));
+  color: var(--secondary);
+  margin-bottom: 16px;
+}
+.probe-picker button {
+  font-size: calc(13px * var(--font-scale));
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 8px;
+  padding: 12px;
+  text-align: left;
+  background: var(--surface);
+  border-color: var(--line);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.probe-picker button small {
+  font-size: calc(11px * var(--font-scale));
+}
+.probe-picker button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--raised);
+}
+.case-list button {
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  padding: 16px 12px;
+}
+.case-list button[aria-pressed="true"] {
+  border-color: var(--line);
+  box-shadow: inset 3px 0 var(--accent);
+}
+.application-lab {
+  scroll-margin-top: 24px;
+}
+.large-type .diagram-svg {
+  display: none !important;
+}
+.large-type .inventory-layout,
+.large-type .application-evidence,
+.large-type .lab-intro {
+  grid-template-columns: 1fr;
+}
+.large-type .policy-formulas {
+  grid-template-columns: 1fr;
+}
+.large-type .inventory-controls {
+  max-width: 640px;
+}
+.motion-paused *,
+.motion-paused *::before,
+.motion-paused *::after {
+  animation-play-state: paused !important;
+}
+@media (max-width: 1100px) {
+  .hero {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 32px;
+  }
+  .hero h1 {
+    font-size: calc(52px * var(--font-scale));
+  }
+  .header nav {
+    gap: 12px;
+  }
+  .header nav > a:nth-child(3) {
+    display: none;
+  }
+  .inventory-layout {
+    grid-template-columns: 1fr;
+  }
+  .inventory-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+  .inventory-controls .stepper-label,
+  .inventory-controls .caption,
+  .inventory-controls > button {
+    grid-column: 1/-1;
+  }
+  .inventory-controls label {
+    grid-column: 1/-1;
+  }
+  .inventory-controls input {
+    grid-column: 1/-1;
+  }
+  .application-evidence {
+    gap: 32px;
+  }
+  .instrument-stage .scene-modes button {
+    font-size: calc(12px * var(--font-scale));
+    white-space: normal;
+  }
+}
+@media (max-width: 900px) {
+  .hero,
+  .lab-intro {
+    grid-template-columns: 1fr;
+  }
+  .hero h1 {
+    max-width: 16ch;
+  }
+  .instrument-stage {
+    max-width: 700px;
+  }
+  .lab-intro {
+    gap: 24px;
+  }
+  .header nav > a {
+    display: none;
+  }
+  .application-evidence {
+    grid-template-columns: 1fr;
+  }
+  .application-results-heading {
+    display: block;
+  }
+  .application-results-heading p {
+    margin-top: 16px;
+  }
+  .probe-picker {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .hero {
+    padding-block: 40px;
+  }
+  .hero h1 {
+    font-size: calc(44px * var(--font-scale));
+  }
+  .instrument-stage {
+    padding: 20px;
+  }
+  .instrument-stage .stage-bottom {
+    flex-wrap: wrap;
+  }
+  .simulator {
+    padding: 20px;
+    border-radius: 16px;
+  }
+  .simulator-top {
+    align-items: start;
+    flex-wrap: wrap;
+  }
+  .simulator-top h3 {
+    font-size: calc(24px * var(--font-scale));
+  }
+  .segmented button {
+    flex: 1;
+    min-width: 100px;
+  }
+  .inventory-controls {
+    padding: 16px;
+  }
+  .inventory-verdict,
+  .policy-formulas {
+    grid-template-columns: 1fr;
+  }
+  .inventory-verdict > p {
+    grid-column: 1;
+  }
+  .header nav {
+    gap: 8px;
+  }
+  .header nav button {
+    font-size: calc(11px * var(--font-scale));
+    padding: 8px;
+  }
+  .header .brand {
+    font-size: calc(13px * var(--font-scale));
+  }
+  .header {
+    gap: 8px;
+  }
+  .application-evidence {
+    gap: 24px;
+  }
+}
+@media print {
+  .instrument-stage {
+    background: white;
+    color: #263641;
+    border-color: #c9d3d9;
+  }
+  .instrument-stage h2,
+  .instrument-stage p,
+  .instrument-stage a,
+  .instrument-stage .stage-top {
+    color: #263641;
+  }
+  .scene-modes,
+  [data-motion-toggle],
+  [data-replay],
+  .inventory-controls {
+    display: none;
+  }
+  .inventory-layout,
+  .application-evidence {
+    display: block;
+  }
+  .application-evidence > div {
+    margin-top: 24px;
+  }
+  .probe-picker button {
+    display: block;
+  }
+  .probe-picker {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.instrument-stage svg {
+  color: #e9f0f4;
+}
+.instrument-stage .replay-button svg {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  display: block;
+}
+.guarantee-legend {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  font-size: calc(12px * var(--font-scale));
+  color: #d0dde4;
+  margin-top: 8px;
+}
+.guarantee-legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.guarantee-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #afd0be;
+  display: inline-block;
+}
+.guarantee-legend .difference {
+  background: #e7b3a5;
+}
+
+#ui-toolbar { background: #fff; color: #263641; }
+
+@media screen and (max-width: 760px) {
+ .header { flex-wrap: wrap; gap: 16px; padding-block: 20px; }
+ .header nav { width: 100%; flex-wrap: wrap; gap: 12px 18px; }
+ .header nav > a, .header nav a:nth-child(2), .header nav a:nth-child(3) { display: inline-flex; min-height: 44px; align-items:center; font-size:calc(13px * var(--font-scale)); }
+}
+
+#ui-toolbar #size-label, #ui-toolbar button { color: #263641 !important; }
 
     </style>
   </head>
@@ -1222,8 +1966,14 @@ details p {
           >Contract Witness</a
         >
         <nav aria-label="Main">
-          <a href="#explorer">Explore</a><a href="#results">Findings</a
-          ><a href="#evidence">Evidence</a
+          <a href="#applications">Applications</a><a href="#explorer">Explore</a
+          ><a href="#results">Findings</a><a href="#evidence">Evidence</a
+          ><button
+            data-motion-toggle
+            class="motion-toggle"
+            aria-pressed="false"
+          >
+            Pause motion</button
           ><button id="theme" aria-label="Switch to dark theme">
             Light / dark
           </button>
@@ -1231,16 +1981,15 @@ details p {
       </header>
       <section class="hero wrap" aria-labelledby="headline">
         <div class="hero-copy">
-          <h1 id="headline">An edited contract can mean the same thing.</h1>
+          <h1 id="headline">Make the loophole visible</h1>
           <p>
-            In this small solver study,
-            <strong>7 of 65 mutation candidates</strong> kept the original
-            guarantee. Inspect the formulas, the legal inputs, and the
-            counterexamples behind each decision.
+            Seven of 65 edits kept the original guarantee. Others admitted the
+            wrong output or excluded valid inputs. See the difference, then try
+            an inventory policy yourself.
           </p>
           <div class="actions">
-            <a class="button primary" href="#explorer"
-              >Inspect the mutations
+            <a class="button primary" href="#applications"
+              >Try the inventory gate
               <svg
                 width="18"
                 height="18"
@@ -1261,114 +2010,50 @@ details p {
             <a href="https://arxiv.org/abs/2610.17358v1">claimcheck</a>.
           </p>
         </div>
-        <figure class="witness-board">
-          <div class="board-top">
-            <span>Absolute value / dropped condition</span
-            ><span class="badge changed">Meaning changed</span>
+        <figure class="witness-board instrument-stage">
+          <div class="stage-top">
+            <span>Inside the guarantee</span
+            ><button
+              class="replay-button"
+              data-replay="guarantee-stage"
+              aria-label="Replay the guarantee comparison"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+              >
+                <path d="M4 10a8 8 0 1 1 1 8M4 4v6h6" />
+              </svg>
+            </button>
           </div>
-          <svg
-            viewBox="0 0 520 278"
-            role="img"
-            aria-labelledby="hero-title hero-desc"
+          <div
+            class="scene-modes"
+            role="group"
+            aria-label="Guarantee comparison example"
           >
-            <title id="hero-title">
-              A concrete counterexample: x equals minus one, r equals minus one
-            </title>
-            <desc id="hero-desc">
-              The candidate accepts r=-1 for input x=-1. The reference rejects
-              this negative output; the correct absolute value is 1. The
-              candidate dropped the r greater than or equal to zero condition.
-            </desc>
-            <rect
-              x="0"
-              y="0"
-              width="520"
-              height="278"
-              rx="16"
-              fill="currentColor"
-              opacity=".035"
-            />
-            <text x="24" y="34" fill="currentColor">Same input</text>
-            <text
-              x="24"
-              y="72"
-              fill="currentColor"
-              style="font-size: calc(28px * var(--font-scale))"
-            >
-              x = −1
-            </text>
-            <path
-              class="witness-path"
-              d="M118 61h56v59h36M174 120v84h36"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              opacity=".6"
-            />
-            <circle cx="118" cy="61" r="4" fill="currentColor" />
-            <circle cx="174" cy="120" r="4" fill="currentColor" />
-            <rect
-              x="210"
-              y="87"
-              width="286"
-              height="66"
-              rx="12"
-              fill="currentColor"
-              opacity=".06"
-            />
-            <text x="226" y="111" fill="currentColor">Candidate permits</text>
-            <text
-              x="226"
-              y="139"
-              fill="currentColor"
-              style="font-size: calc(20px * var(--font-scale))"
-            >
-              r = −1
-            </text>
-            <path
-              d="m458 121 7 7 12-14"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            />
-            <rect
-              x="210"
-              y="171"
-              width="286"
-              height="66"
-              rx="12"
-              fill="none"
-              stroke="currentColor"
-              opacity=".3"
-            />
-            <text x="226" y="195" fill="currentColor">Reference rejects</text>
-            <text
-              x="226"
-              y="223"
-              fill="currentColor"
-              style="font-size: calc(20px * var(--font-scale))"
-            >
-              r = −1
-            </text>
-            <path
-              d="m459 204 14 14m0-14-14 14"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            />
-            <text x="24" y="257" fill="currentColor">Expected output: 1</text>
-          </svg>
-          <p class="hero-text">
-            For x = −1, the candidate permits r = −1. The reference rejects that
-            output: the absolute value must be 1.
-          </p>
-          <div class="board-contract">
-            <p>The candidate removed one condition</p>
-            <code><del>r &gt;= 0 and</del> (r == x or r == -x)</code>
+            <button data-hero-mode="extra" aria-pressed="true">
+              Extra outputs</button
+            ><button data-hero-mode="same" aria-pressed="false">
+              Same guarantee</button
+            ><button data-hero-mode="domain" aria-pressed="false">
+              Lost inputs
+            </button>
           </div>
-          <figcaption class="board-caption">
-            <span>Saved Z3 witness, independently checked</span
-            ><a href="#case=absolute--drop-conjunct">Open this case</a>
+          <div id="guarantee-stage" data-scene></div>
+          <h2 id="guarantee-title">A negative absolute value</h2>
+          <p id="guarantee-explanation">
+            x = −1, r = −1. The edit permits it; the reference does not.
+          </p>
+          <figcaption class="stage-bottom">
+            <span id="guarantee-status">Extra permitted output</span
+            ><a id="guarantee-open" href="#case=absolute--drop-conjunct"
+              >Inspect the full check</a
+            >
           </figcaption>
         </figure>
       </section>
@@ -1432,6 +2117,146 @@ details p {
           </article>
         </div>
       </section>
+      <section
+  id="applications"
+  class="application-lab wrap section"
+  aria-labelledby="application-heading"
+>
+  <div class="lab-intro">
+    <div>
+      <p class="lab-kicker">Application lab</p>
+      <h2 id="application-heading">
+        Try a contract<br />on something concrete
+      </h2>
+    </div>
+    <p>
+      A reservation should deduct stock. What happens when its contract checks
+      only that the remaining count is nonnegative?
+    </p>
+  </div>
+  <div class="simulator">
+    <div class="simulator-top">
+      <div>
+        <span class="live-label"
+          ><i aria-hidden="true"></i>Browser policy simulation</span
+        >
+        <h3>The inventory gate</h3>
+      </div>
+      <button data-replay="inventory-scene" class="replay-button">
+        Replay the route
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path d="M5 19 19 5M5 5h14v14" />
+        </svg>
+      </button>
+    </div>
+    <div class="segmented" role="group" aria-label="Inventory contract version">
+      <button data-policy="full" aria-pressed="false">Full contract</button
+      ><button data-policy="missing-update" aria-pressed="true">
+        Missing stock update</button
+      ><button data-policy="restricted-input" aria-pressed="false">
+        Restricted input
+      </button>
+    </div>
+    <div class="inventory-layout">
+      <div>
+        <div id="inventory-scene" data-scene class="inventory-scene"></div>
+        <div
+          id="inventory-verdict"
+          class="inventory-verdict"
+          role="status"
+          aria-live="polite"
+        ></div>
+      </div>
+      <div class="inventory-controls">
+        <div class="stepper-label">
+          <span>Starting stock</span>
+          <div class="stepper">
+            <button data-stock-step="-1" aria-label="Decrease starting stock">
+              −</button
+            ><output id="stock-value">8</output
+            ><button data-stock-step="1" aria-label="Increase starting stock">
+              +
+            </button>
+          </div>
+        </div>
+        <label for="request-units"
+          >Requested units <output id="request-value">3</output></label
+        ><input
+          id="request-units"
+          type="range"
+          min="0"
+          max="12"
+          value="3"
+        /><label for="remaining-units"
+          >Reported remaining <output id="remaining-value">8</output></label
+        ><input
+          id="remaining-units"
+          type="range"
+          min="0"
+          max="12"
+          value="8"
+        /><button id="use-correct-stock">
+          Use the correct remaining count
+        </button>
+        <p class="caption">
+          A simplified authored policy. This runs explicit arithmetic, not a
+          browser solver or a production inventory service.
+        </p>
+      </div>
+    </div>
+    <div class="policy-formulas">
+      <div>
+        <span>Reference needs</span><code>remaining == stock − request</code>
+      </div>
+      <div>
+        <span id="candidate-rule-label">Edited contract checks</span
+        ><code id="candidate-rule">remaining &gt;= 0</code>
+      </div>
+    </div>
+  </div>
+  <div class="application-results">
+    <div class="application-results-heading">
+      <h3>Beyond the original fixtures</h3>
+      <p>52 application contracts checked: 33 changed, 19 equivalent. 2 edits were inapplicable; no query was unresolved.</p>
+    </div>
+    <div
+      class="application-picker"
+      role="group"
+      aria-label="Application contract"
+    >
+      <button data-application="inventory" aria-pressed="true">Inventory reservation</button><button data-application="pagination" aria-pressed="false">Pagination window</button><button data-application="retry" aria-pressed="false">Capped retry delay</button><button data-application="refund" aria-pressed="false">Refund accounting</button><button data-application="queue" aria-pressed="false">Bounded queue</button><button data-application="discount" aria-pressed="false">Discounted charge</button>
+    </div>
+    <div class="application-evidence">
+      <div id="application-chart"><div class="chart-key"><span><i class="key-dot"></i>Equivalent</span><span><i class="key-dot negative"></i>Changed</span></div><svg class="diagram-svg" viewBox="0 0 520 348" role="img" aria-label="Application policy mutation outcomes; exact counts in the following table"><text x="0" y="42" fill="currentColor">Inventory reservation</text><rect x="220" y="24" width="75" height="28" rx="4" class="bar-equivalent"/><rect x="295" y="24" width="150" height="28" rx="4" class="bar-changed"/><text x="457" y="42" fill="currentColor">9</text><text x="0" y="94" fill="currentColor">Pagination window</text><rect x="220" y="76" width="75" height="28" rx="4" class="bar-equivalent"/><rect x="295" y="76" width="150" height="28" rx="4" class="bar-changed"/><text x="457" y="94" fill="currentColor">9</text><text x="0" y="146" fill="currentColor">Capped retry delay</text><rect x="220" y="128" width="100" height="28" rx="4" class="bar-equivalent"/><rect x="320" y="128" width="125" height="28" rx="4" class="bar-changed"/><text x="457" y="146" fill="currentColor">9</text><text x="0" y="198" fill="currentColor">Refund accounting</text><rect x="220" y="180" width="75" height="28" rx="4" class="bar-equivalent"/><rect x="295" y="180" width="125" height="28" rx="4" class="bar-changed"/><text x="432" y="198" fill="currentColor">8</text><text x="0" y="250" fill="currentColor">Bounded queue</text><rect x="220" y="232" width="75" height="28" rx="4" class="bar-equivalent"/><rect x="295" y="232" width="125" height="28" rx="4" class="bar-changed"/><text x="432" y="250" fill="currentColor">8</text><text x="0" y="302" fill="currentColor">Discounted charge</text><rect x="220" y="284" width="75" height="28" rx="4" class="bar-equivalent"/><rect x="295" y="284" width="150" height="28" rx="4" class="bar-changed"/><text x="457" y="302" fill="currentColor">9</text></svg></div>
+      <div id="application-detail"></div>
+    </div>
+    <details>
+      <summary>Study scope and all application counts</summary>
+      <p>
+        Six simplified, authored integer policies; the same frozen domain and
+        behavior checks. No production integration, no model-quality evaluation.
+        Original 101 fixtures remain a separate study.
+        <a href="./downloads/application-protocol.md"
+          >Read the extension protocol</a
+        >
+        or
+        <a href="./downloads/applications.json" download
+          >download all formulas, statuses and witnesses</a
+        >.
+      </p>
+      <table><caption>Application-contract outcomes</caption><thead><tr><th scope="col">Policy</th><th scope="col">Equivalent</th><th scope="col">Changed</th></tr></thead><tbody><tr><th scope="row">Inventory reservation</th><td>3</td><td>6</td></tr><tr><th scope="row">Pagination window</th><td>3</td><td>6</td></tr><tr><th scope="row">Capped retry delay</th><td>4</td><td>5</td></tr><tr><th scope="row">Refund accounting</th><td>3</td><td>5</td></tr><tr><th scope="row">Bounded queue</th><td>3</td><td>5</td></tr><tr><th scope="row">Discounted charge</th><td>3</td><td>6</td></tr></tbody></table>
+    <p><a href="./downloads/application-findings.md">Read the application findings</a></p></details>
+  </div>
+</section>
+
       <section
         id="explorer"
         class="workbench section"
@@ -3174,7 +3999,7 @@ uv run python -m unittest discover -s tests -v</code></pre>
     display: flex;
     align-items: center;
     gap: 2px;
-    background: rgba(0, 0, 0, 0.06);
+    background: #fff; color: #263641;
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     padding: 4px 6px;
@@ -3759,6 +4584,8 @@ uv run python -m unittest discover -s tests -v</code></pre>
     <script id="study-data" type="application/json">
       {"study":"Contract Witness","date":"2026-11-28","provenance":"Fresh local Z3 checks on authored integer fixtures; no model calls or upstream benchmark rows","environment":{"python":"3.14.7","z3":"4.15.4","platform":"macOS-26.6-arm64-arm-64bit-Mach-O","timeout_ms":5000},"source_hashes":{"PROTOCOL.md":"fc8540a8543ee4b0dbba6cac8db40dea3dedcbb99bd792babeddfbd9713930fd","scripts/contracts.py":"5a963d5ca7c6549268017928fc033747cb699ce839fd8c6ceaf47093afbccb30","scripts/run_study.py":"08aa550863007c0c73c9c7e4f477e051283b0c2984532b3fa7a17a924630ae79"},"elapsed_seconds":3.599,"summary":{"tasks":12,"planned":108,"evaluated":101,"skipped":7,"classifications":{"equivalent":43,"changed":58},"by_operator":{"original":{"equivalent":12},"true-and":{"equivalent":12},"double-negation":{"equivalent":12},"drop-conjunct":{"changed":8,"equivalent":4},"bump-constant":{"changed":5,"equivalent":2},"tighten-boundary":{"changed":9,"equivalent":1},"negate":{"changed":12},"restrict-input":{"changed":12},"tautology":{"changed":12}},"domain_only_changes":12,"unresolved_queries":4,"outputless_candidates":13,"sat_witnesses":185},"skipped":[{"task":"maximum","operator":"bump-constant","reason":"No integer numeral in the postcondition"},{"task":"minimum","operator":"bump-constant","reason":"No integer numeral in the postcondition"},{"task":"clamp","operator":"bump-constant","reason":"No integer numeral in the postcondition"},{"task":"swap","operator":"bump-constant","reason":"No integer numeral in the postcondition"},{"task":"swap","operator":"tighten-boundary","reason":"No inclusive inequality in the postcondition"},{"task":"sum-difference","operator":"bump-constant","reason":"No integer numeral in the postcondition"},{"task":"sum-difference","operator":"tighten-boundary","reason":"No inclusive inequality in the postcondition"}],"rows":[{"id":"absolute--original","task":"absolute","title":"Absolute value","requirement":"Return the absolute value of x.","inputs":["x"],"outputs":["r"],"operator":"original","operator_label":"Original","pre":"True","post":"r >= 0 and (r == x or r == -x)","reference_pre":"True","reference_post":"r >= 0 and (r == x or r == -x)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.485},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"unsat","milliseconds":3.03},"missing_behavior":{"status":"unsat","milliseconds":0.526},"domain_satisfiable":{"status":"sat","milliseconds":0.306,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":11.63}}},{"id":"absolute--true-and","task":"absolute","title":"Absolute value","requirement":"Return the absolute value of x.","inputs":["x"],"outputs":["r"],"operator":"true-and","operator_label":"Conjoin True","pre":"True","post":"(r >= 0 and (r == x or r == -x)) and True","reference_pre":"True","reference_post":"r >= 0 and (r == x or r == -x)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.029},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"unsat","milliseconds":0.567},"missing_behavior":{"status":"unsat","milliseconds":0.541},"domain_satisfiable":{"status":"sat","milliseconds":0.051,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":1.169}}},{"id":"absolute--double-negation","task":"absolute","title":"Absolute value","requirement":"Return the absolute value of x.","inputs":["x"],"outputs":["r"],"operator":"double-negation","operator_label":"Double negation","pre":"True","post":"not (not (r >= 0 and (r == x or r == -x)))","reference_pre":"True","reference_post":"r >= 0 and (r == x or r == -x)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.029},"domain_gain":{"status":"unsat","milliseconds":0.027},"extra_behavior":{"status":"unsat","milliseconds":0.547},"missing_behavior":{"status":"unsat","milliseconds":0.576},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.792}}},{"id":"absolute--drop-conjunct","task":"absolute","title":"Absolute value","requirement":"Return the absolute value of x.","inputs":["x"],"outputs":["r"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","pre":"True","post":"r == x or r == -x","reference_pre":"True","reference_post":"r >= 0 and (r == x or r == -x)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.028},"domain_gain":{"status":"unsat","milliseconds":0.019},"extra_behavior":{"status":"sat","milliseconds":1.535,"witness":{"x":-1,"r":-1},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.481},"domain_satisfiable":{"status":"sat","milliseconds":0.025,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.118}}},{"id":"absolute--bump-constant","task":"absolute","title":"Absolute value","requirement":"Return the absolute value of x.","inputs":["x"],"outputs":["r"],"operator":"bump-constant","operator_label":"Bump a numeral","pre":"True","post":"r >= 1 and (r == x or r == -x)","reference_pre":"True","reference_post":"r >= 0 and (r == x or r == -x)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.027},"domain_gain":{"status":"unsat","milliseconds":0.017},"extra_behavior":{"status":"unsat","milliseconds":0.667},"missing_behavior":{"status":"sat","milliseconds":0.63,"witness":{"x":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.02,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":1.017,"witness":{"x":0},"witness_verified":true}}},{"id":"absolute--tighten-boundary","task":"absolute","title":"Absolute value","requirement":"Return the absolute value of x.","inputs":["x"],"outputs":["r"],"operator":"tighten-boundary","operator_label":"Tighten a boundary","pre":"True","post":"r > 0 and (r == x or r == -x)","reference_pre":"True","reference_post":"r >= 0 and (r == x or r == -x)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.02},"domain_gain":{"status":"unsat","milliseconds":0.016},"extra_behavior":{"status":"unsat","milliseconds":0.711},"missing_behavior":{"status":"sat","milliseconds":0.585,"witness":{"x":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.021,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":0.815,"witness":{"x":0},"witness_verified":true}}},{"id":"absolute--negate","task":"absolute","title":"Absolute value","requirement":"Return the absolute value of x.","inputs":["x"],"outputs":["r"],"operator":"negate","operator_label":"Negate the guarantee","pre":"True","post":"not (r >= 0 and (r == x or r == -x))","reference_pre":"True","reference_post":"r >= 0 and (r == x or r == -x)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.018},"extra_behavior":{"status":"sat","milliseconds":0.778,"witness":{"x":-1,"r":-1},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":0.721,"witness":{"x":1,"r":1},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.02,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.125}}},{"id":"absolute--restrict-input","task":"absolute","title":"Absolute value","requirement":"Return the absolute value of x.","inputs":["x"],"outputs":["r"],"operator":"restrict-input","operator_label":"Restrict an input","pre":"(True) and x == 0","post":"r >= 0 and (r == x or r == -x)","reference_pre":"True","reference_post":"r >= 0 and (r == x or r == -x)","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":0.841,"witness":{"x":1,"r":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.019},"extra_behavior":{"status":"unsat","milliseconds":0.547},"missing_behavior":{"status":"unsat","milliseconds":0.528},"domain_satisfiable":{"status":"sat","milliseconds":0.54,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.11}}},{"id":"absolute--tautology","task":"absolute","title":"Absolute value","requirement":"Return the absolute value of x.","inputs":["x"],"outputs":["r"],"operator":"tautology","operator_label":"Replace with True","pre":"True","post":"True","reference_pre":"True","reference_post":"r >= 0 and (r == x or r == -x)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.02},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"sat","milliseconds":0.732,"witness":{"x":-1,"r":-1},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.023},"domain_satisfiable":{"status":"sat","milliseconds":0.022,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.019}}},{"id":"maximum--original","task":"maximum","title":"Maximum","requirement":"Return the larger of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"original","operator_label":"Original","pre":"True","post":"r >= x and r >= y and (r == x or r == y)","reference_pre":"True","reference_post":"r >= x and r >= y and (r == x or r == y)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.019},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"unsat","milliseconds":0.552},"missing_behavior":{"status":"unsat","milliseconds":0.535},"domain_satisfiable":{"status":"sat","milliseconds":0.019,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":1.303}}},{"id":"maximum--true-and","task":"maximum","title":"Maximum","requirement":"Return the larger of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"true-and","operator_label":"Conjoin True","pre":"True","post":"(r >= x and r >= y and (r == x or r == y)) and True","reference_pre":"True","reference_post":"r >= x and r >= y and (r == x or r == y)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.032},"domain_gain":{"status":"unsat","milliseconds":0.023},"extra_behavior":{"status":"unsat","milliseconds":0.493},"missing_behavior":{"status":"unsat","milliseconds":0.47},"domain_satisfiable":{"status":"sat","milliseconds":0.026,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":1.083}}},{"id":"maximum--double-negation","task":"maximum","title":"Maximum","requirement":"Return the larger of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"double-negation","operator_label":"Double negation","pre":"True","post":"not (not (r >= x and r >= y and (r == x or r == y)))","reference_pre":"True","reference_post":"r >= x and r >= y and (r == x or r == y)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.023},"domain_gain":{"status":"unsat","milliseconds":0.019},"extra_behavior":{"status":"unsat","milliseconds":0.551},"missing_behavior":{"status":"unsat","milliseconds":0.539},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.823}}},{"id":"maximum--drop-conjunct","task":"maximum","title":"Maximum","requirement":"Return the larger of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","pre":"True","post":"r >= y and (r == x or r == y)","reference_pre":"True","reference_post":"r >= x and r >= y and (r == x or r == y)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.024},"domain_gain":{"status":"unsat","milliseconds":0.016},"extra_behavior":{"status":"sat","milliseconds":1.718,"witness":{"x":1,"y":0,"r":0},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.488},"domain_satisfiable":{"status":"sat","milliseconds":0.02,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.498}}},{"id":"maximum--tighten-boundary","task":"maximum","title":"Maximum","requirement":"Return the larger of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"tighten-boundary","operator_label":"Tighten a boundary","pre":"True","post":"r > x and r >= y and (r == x or r == y)","reference_pre":"True","reference_post":"r >= x and r >= y and (r == x or r == y)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.026},"domain_gain":{"status":"unsat","milliseconds":0.017},"extra_behavior":{"status":"unsat","milliseconds":0.659},"missing_behavior":{"status":"sat","milliseconds":0.71,"witness":{"x":0,"y":-1,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.019,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":0.625,"witness":{"x":1,"y":1},"witness_verified":true}}},{"id":"maximum--negate","task":"maximum","title":"Maximum","requirement":"Return the larger of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"negate","operator_label":"Negate the guarantee","pre":"True","post":"not (r >= x and r >= y and (r == x or r == y))","reference_pre":"True","reference_post":"r >= x and r >= y and (r == x or r == y)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.021},"domain_gain":{"status":"unsat","milliseconds":0.017},"extra_behavior":{"status":"sat","milliseconds":0.788,"witness":{"x":-1,"y":-1,"r":0},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":0.755,"witness":{"x":-1,"y":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.02,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":1.413}}},{"id":"maximum--restrict-input","task":"maximum","title":"Maximum","requirement":"Return the larger of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"restrict-input","operator_label":"Restrict an input","pre":"(True) and x == 0","post":"r >= x and r >= y and (r == x or r == y)","reference_pre":"True","reference_post":"r >= x and r >= y and (r == x or r == y)","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":0.642,"witness":{"x":1,"y":0,"r":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.022},"extra_behavior":{"status":"unsat","milliseconds":0.545},"missing_behavior":{"status":"unsat","milliseconds":0.535},"domain_satisfiable":{"status":"sat","milliseconds":0.526,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.74}}},{"id":"maximum--tautology","task":"maximum","title":"Maximum","requirement":"Return the larger of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"tautology","operator_label":"Replace with True","pre":"True","post":"True","reference_pre":"True","reference_post":"r >= x and r >= y and (r == x or r == y)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.021},"domain_gain":{"status":"unsat","milliseconds":0.016},"extra_behavior":{"status":"sat","milliseconds":0.696,"witness":{"x":-1,"y":-1,"r":0},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.02},"domain_satisfiable":{"status":"sat","milliseconds":0.017,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.017}}},{"id":"minimum--original","task":"minimum","title":"Minimum","requirement":"Return the smaller of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"original","operator_label":"Original","pre":"True","post":"r \u003c= x and r \u003c= y and (r == x or r == y)","reference_pre":"True","reference_post":"r \u003c= x and r \u003c= y and (r == x or r == y)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.02},"domain_gain":{"status":"unsat","milliseconds":0.016},"extra_behavior":{"status":"unsat","milliseconds":0.562},"missing_behavior":{"status":"unsat","milliseconds":0.524},"domain_satisfiable":{"status":"sat","milliseconds":0.017,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.636}}},{"id":"minimum--true-and","task":"minimum","title":"Minimum","requirement":"Return the smaller of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"true-and","operator_label":"Conjoin True","pre":"True","post":"(r \u003c= x and r \u003c= y and (r == x or r == y)) and True","reference_pre":"True","reference_post":"r \u003c= x and r \u003c= y and (r == x or r == y)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.023},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"unsat","milliseconds":0.479},"missing_behavior":{"status":"unsat","milliseconds":0.496},"domain_satisfiable":{"status":"sat","milliseconds":0.019,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.634}}},{"id":"minimum--double-negation","task":"minimum","title":"Minimum","requirement":"Return the smaller of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"double-negation","operator_label":"Double negation","pre":"True","post":"not (not (r \u003c= x and r \u003c= y and (r == x or r == y)))","reference_pre":"True","reference_post":"r \u003c= x and r \u003c= y and (r == x or r == y)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.024},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"unsat","milliseconds":0.467},"missing_behavior":{"status":"unsat","milliseconds":0.46},"domain_satisfiable":{"status":"sat","milliseconds":0.026,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.638}}},{"id":"minimum--drop-conjunct","task":"minimum","title":"Minimum","requirement":"Return the smaller of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","pre":"True","post":"r \u003c= y and (r == x or r == y)","reference_pre":"True","reference_post":"r \u003c= x and r \u003c= y and (r == x or r == y)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.024},"domain_gain":{"status":"unsat","milliseconds":0.027},"extra_behavior":{"status":"sat","milliseconds":0.671,"witness":{"x":-1,"y":0,"r":0},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.51},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.461}}},{"id":"minimum--tighten-boundary","task":"minimum","title":"Minimum","requirement":"Return the smaller of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"tighten-boundary","operator_label":"Tighten a boundary","pre":"True","post":"r \u003c x and r \u003c= y and (r == x or r == y)","reference_pre":"True","reference_post":"r \u003c= x and r \u003c= y and (r == x or r == y)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.023},"domain_gain":{"status":"unsat","milliseconds":0.022},"extra_behavior":{"status":"unsat","milliseconds":0.635},"missing_behavior":{"status":"sat","milliseconds":0.644,"witness":{"x":0,"y":1,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.022,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":0.555,"witness":{"x":1,"y":1},"witness_verified":true}}},{"id":"minimum--negate","task":"minimum","title":"Minimum","requirement":"Return the smaller of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"negate","operator_label":"Negate the guarantee","pre":"True","post":"not (r \u003c= x and r \u003c= y and (r == x or r == y))","reference_pre":"True","reference_post":"r \u003c= x and r \u003c= y and (r == x or r == y)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"sat","milliseconds":0.661,"witness":{"x":-1,"y":1,"r":0},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":0.647,"witness":{"x":0,"y":1,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.554}}},{"id":"minimum--restrict-input","task":"minimum","title":"Minimum","requirement":"Return the smaller of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"restrict-input","operator_label":"Restrict an input","pre":"(True) and x == 0","post":"r \u003c= x and r \u003c= y and (r == x or r == y)","reference_pre":"True","reference_post":"r \u003c= x and r \u003c= y and (r == x or r == y)","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":0.535,"witness":{"x":1,"y":0,"r":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.022},"extra_behavior":{"status":"unsat","milliseconds":0.507},"missing_behavior":{"status":"unsat","milliseconds":0.475},"domain_satisfiable":{"status":"sat","milliseconds":0.487,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.627}}},{"id":"minimum--tautology","task":"minimum","title":"Minimum","requirement":"Return the smaller of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"tautology","operator_label":"Replace with True","pre":"True","post":"True","reference_pre":"True","reference_post":"r \u003c= x and r \u003c= y and (r == x or r == y)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.024},"domain_gain":{"status":"unsat","milliseconds":0.022},"extra_behavior":{"status":"sat","milliseconds":0.671,"witness":{"x":1,"y":1,"r":0},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.026},"domain_satisfiable":{"status":"sat","milliseconds":0.027,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.024}}},{"id":"clamp--original","task":"clamp","title":"Clamp","requirement":"Clamp x to the inclusive interval [lo, hi], where lo \u003c= hi.","inputs":["x","lo","hi"],"outputs":["r"],"operator":"original","operator_label":"Original","pre":"lo \u003c= hi","post":"r >= lo and r \u003c= hi and r == (lo if x \u003c lo else (hi if x > hi else x))","reference_pre":"lo \u003c= hi","reference_post":"r >= lo and r \u003c= hi and r == (lo if x \u003c lo else (hi if x > hi else x))","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.028},"domain_gain":{"status":"unsat","milliseconds":0.024},"extra_behavior":{"status":"unsat","milliseconds":0.499},"missing_behavior":{"status":"unsat","milliseconds":0.52},"domain_satisfiable":{"status":"sat","milliseconds":0.539,"witness":{"x":0,"lo":0,"hi":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.726}}},{"id":"clamp--true-and","task":"clamp","title":"Clamp","requirement":"Clamp x to the inclusive interval [lo, hi], where lo \u003c= hi.","inputs":["x","lo","hi"],"outputs":["r"],"operator":"true-and","operator_label":"Conjoin True","pre":"lo \u003c= hi","post":"(r >= lo and r \u003c= hi and r == (lo if x \u003c lo else (hi if x > hi else x))) and True","reference_pre":"lo \u003c= hi","reference_post":"r >= lo and r \u003c= hi and r == (lo if x \u003c lo else (hi if x > hi else x))","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.026},"domain_gain":{"status":"unsat","milliseconds":0.034},"extra_behavior":{"status":"unsat","milliseconds":0.604},"missing_behavior":{"status":"unsat","milliseconds":0.527},"domain_satisfiable":{"status":"sat","milliseconds":0.586,"witness":{"x":0,"lo":0,"hi":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.763}}},{"id":"clamp--double-negation","task":"clamp","title":"Clamp","requirement":"Clamp x to the inclusive interval [lo, hi], where lo \u003c= hi.","inputs":["x","lo","hi"],"outputs":["r"],"operator":"double-negation","operator_label":"Double negation","pre":"lo \u003c= hi","post":"not (not (r >= lo and r \u003c= hi and r == (lo if x \u003c lo else (hi if x > hi else x))))","reference_pre":"lo \u003c= hi","reference_post":"r >= lo and r \u003c= hi and r == (lo if x \u003c lo else (hi if x > hi else x))","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.029},"domain_gain":{"status":"unsat","milliseconds":0.025},"extra_behavior":{"status":"unsat","milliseconds":0.503},"missing_behavior":{"status":"unsat","milliseconds":0.481},"domain_satisfiable":{"status":"sat","milliseconds":0.594,"witness":{"x":0,"lo":0,"hi":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.79}}},{"id":"clamp--drop-conjunct","task":"clamp","title":"Clamp","requirement":"Clamp x to the inclusive interval [lo, hi], where lo \u003c= hi.","inputs":["x","lo","hi"],"outputs":["r"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","pre":"lo \u003c= hi","post":"r \u003c= hi and r == (lo if x \u003c lo else hi if x > hi else x)","reference_pre":"lo \u003c= hi","reference_post":"r >= lo and r \u003c= hi and r == (lo if x \u003c lo else (hi if x > hi else x))","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.031},"domain_gain":{"status":"unsat","milliseconds":0.022},"extra_behavior":{"status":"unsat","milliseconds":0.684},"missing_behavior":{"status":"unsat","milliseconds":0.502},"domain_satisfiable":{"status":"sat","milliseconds":0.519,"witness":{"x":0,"lo":0,"hi":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.662}}},{"id":"clamp--tighten-boundary","task":"clamp","title":"Clamp","requirement":"Clamp x to the inclusive interval [lo, hi], where lo \u003c= hi.","inputs":["x","lo","hi"],"outputs":["r"],"operator":"tighten-boundary","operator_label":"Tighten a boundary","pre":"lo \u003c= hi","post":"r > lo and r \u003c= hi and (r == (lo if x \u003c lo else hi if x > hi else x))","reference_pre":"lo \u003c= hi","reference_post":"r >= lo and r \u003c= hi and r == (lo if x \u003c lo else (hi if x > hi else x))","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.027},"domain_gain":{"status":"unsat","milliseconds":0.026},"extra_behavior":{"status":"unsat","milliseconds":0.648},"missing_behavior":{"status":"sat","milliseconds":0.793,"witness":{"x":-1,"lo":0,"hi":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.521,"witness":{"x":0,"lo":0,"hi":0,"r":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":0.77,"witness":{"x":-1,"lo":0,"hi":0},"witness_verified":true}}},{"id":"clamp--negate","task":"clamp","title":"Clamp","requirement":"Clamp x to the inclusive interval [lo, hi], where lo \u003c= hi.","inputs":["x","lo","hi"],"outputs":["r"],"operator":"negate","operator_label":"Negate the guarantee","pre":"lo \u003c= hi","post":"not (r >= lo and r \u003c= hi and r == (lo if x \u003c lo else (hi if x > hi else x)))","reference_pre":"lo \u003c= hi","reference_post":"r >= lo and r \u003c= hi and r == (lo if x \u003c lo else (hi if x > hi else x))","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.028},"domain_gain":{"status":"unsat","milliseconds":0.024},"extra_behavior":{"status":"sat","milliseconds":0.802,"witness":{"x":2,"lo":0,"hi":1,"r":2},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":0.664,"witness":{"x":1,"lo":0,"hi":2,"r":1},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.523,"witness":{"x":0,"lo":0,"hi":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.134}}},{"id":"clamp--restrict-input","task":"clamp","title":"Clamp","requirement":"Clamp x to the inclusive interval [lo, hi], where lo \u003c= hi.","inputs":["x","lo","hi"],"outputs":["r"],"operator":"restrict-input","operator_label":"Restrict an input","pre":"(lo \u003c= hi) and x == 0","post":"r >= lo and r \u003c= hi and r == (lo if x \u003c lo else (hi if x > hi else x))","reference_pre":"lo \u003c= hi","reference_post":"r >= lo and r \u003c= hi and r == (lo if x \u003c lo else (hi if x > hi else x))","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":0.551,"witness":{"x":1,"lo":0,"hi":0,"r":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.027},"extra_behavior":{"status":"unsat","milliseconds":0.478},"missing_behavior":{"status":"unsat","milliseconds":0.469},"domain_satisfiable":{"status":"sat","milliseconds":0.552,"witness":{"x":0,"lo":0,"hi":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.714}}},{"id":"clamp--tautology","task":"clamp","title":"Clamp","requirement":"Clamp x to the inclusive interval [lo, hi], where lo \u003c= hi.","inputs":["x","lo","hi"],"outputs":["r"],"operator":"tautology","operator_label":"Replace with True","pre":"lo \u003c= hi","post":"True","reference_pre":"lo \u003c= hi","reference_post":"r >= lo and r \u003c= hi and r == (lo if x \u003c lo else (hi if x > hi else x))","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.029},"domain_gain":{"status":"unsat","milliseconds":0.022},"extra_behavior":{"status":"sat","milliseconds":0.855,"witness":{"x":2,"lo":0,"hi":1,"r":-1},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.028},"domain_satisfiable":{"status":"sat","milliseconds":0.646,"witness":{"x":0,"lo":0,"hi":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.026}}},{"id":"swap--original","task":"swap","title":"Swap","requirement":"Return the two integers in the opposite order.","inputs":["x","y"],"outputs":["a","b"],"operator":"original","operator_label":"Original","pre":"True","post":"a == y and b == x","reference_pre":"True","reference_post":"a == y and b == x","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.021},"domain_gain":{"status":"unsat","milliseconds":0.028},"extra_behavior":{"status":"unsat","milliseconds":0.496},"missing_behavior":{"status":"unsat","milliseconds":0.549},"domain_satisfiable":{"status":"sat","milliseconds":0.028,"witness":{"x":0,"y":0,"a":0,"b":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.03}}},{"id":"swap--true-and","task":"swap","title":"Swap","requirement":"Return the two integers in the opposite order.","inputs":["x","y"],"outputs":["a","b"],"operator":"true-and","operator_label":"Conjoin True","pre":"True","post":"(a == y and b == x) and True","reference_pre":"True","reference_post":"a == y and b == x","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.028},"domain_gain":{"status":"unsat","milliseconds":0.025},"extra_behavior":{"status":"unsat","milliseconds":0.573},"missing_behavior":{"status":"unsat","milliseconds":0.521},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"y":0,"a":0,"b":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.028}}},{"id":"swap--double-negation","task":"swap","title":"Swap","requirement":"Return the two integers in the opposite order.","inputs":["x","y"],"outputs":["a","b"],"operator":"double-negation","operator_label":"Double negation","pre":"True","post":"not (not (a == y and b == x))","reference_pre":"True","reference_post":"a == y and b == x","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"unsat","milliseconds":0.47},"missing_behavior":{"status":"unsat","milliseconds":0.486},"domain_satisfiable":{"status":"sat","milliseconds":0.022,"witness":{"x":0,"y":0,"a":0,"b":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.027}}},{"id":"swap--drop-conjunct","task":"swap","title":"Swap","requirement":"Return the two integers in the opposite order.","inputs":["x","y"],"outputs":["a","b"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","pre":"True","post":"b == x","reference_pre":"True","reference_post":"a == y and b == x","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.019},"extra_behavior":{"status":"sat","milliseconds":0.54,"witness":{"x":0,"y":0,"a":1,"b":0},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.021},"domain_satisfiable":{"status":"sat","milliseconds":0.025,"witness":{"x":0,"y":0,"a":0,"b":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.025}}},{"id":"swap--negate","task":"swap","title":"Swap","requirement":"Return the two integers in the opposite order.","inputs":["x","y"],"outputs":["a","b"],"operator":"negate","operator_label":"Negate the guarantee","pre":"True","post":"not (a == y and b == x)","reference_pre":"True","reference_post":"a == y and b == x","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"sat","milliseconds":0.527,"witness":{"x":0,"y":0,"a":1,"b":0},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":0.498,"witness":{"x":0,"y":0,"a":0,"b":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"y":0,"a":0,"b":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.117}}},{"id":"swap--restrict-input","task":"swap","title":"Swap","requirement":"Return the two integers in the opposite order.","inputs":["x","y"],"outputs":["a","b"],"operator":"restrict-input","operator_label":"Restrict an input","pre":"(True) and x == 0","post":"a == y and b == x","reference_pre":"True","reference_post":"a == y and b == x","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":0.522,"witness":{"x":1,"y":0,"a":0,"b":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.022},"extra_behavior":{"status":"unsat","milliseconds":0.492},"missing_behavior":{"status":"unsat","milliseconds":0.484},"domain_satisfiable":{"status":"sat","milliseconds":0.505,"witness":{"x":0,"y":0,"a":0,"b":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.029}}},{"id":"swap--tautology","task":"swap","title":"Swap","requirement":"Return the two integers in the opposite order.","inputs":["x","y"],"outputs":["a","b"],"operator":"tautology","operator_label":"Replace with True","pre":"True","post":"True","reference_pre":"True","reference_post":"a == y and b == x","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.026},"domain_gain":{"status":"unsat","milliseconds":0.024},"extra_behavior":{"status":"sat","milliseconds":0.513,"witness":{"x":0,"y":0,"a":1,"b":0},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.021},"domain_satisfiable":{"status":"sat","milliseconds":0.025,"witness":{"x":0,"y":0,"a":0,"b":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.022}}},{"id":"square-root--original","task":"square-root","title":"Integer square root","requirement":"For n >= 0, return floor(sqrt(n)).","inputs":["n"],"outputs":["r"],"operator":"original","operator_label":"Original","pre":"n >= 0","post":"r >= 0 and r*r \u003c= n and (r+1)*(r+1) > n","reference_pre":"n >= 0","reference_post":"r >= 0 and r*r \u003c= n and (r+1)*(r+1) > n","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.027},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"unsat","milliseconds":1.975},"missing_behavior":{"status":"unsat","milliseconds":0.173},"domain_satisfiable":{"status":"sat","milliseconds":0.504,"witness":{"n":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unknown","milliseconds":1507.512,"reason":"smt tactic failed to show goal to be sat/unsat (incomplete quantifiers)"}}},{"id":"square-root--true-and","task":"square-root","title":"Integer square root","requirement":"For n >= 0, return floor(sqrt(n)).","inputs":["n"],"outputs":["r"],"operator":"true-and","operator_label":"Conjoin True","pre":"n >= 0","post":"(r >= 0 and r*r \u003c= n and (r+1)*(r+1) > n) and True","reference_pre":"n >= 0","reference_post":"r >= 0 and r*r \u003c= n and (r+1)*(r+1) > n","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.027},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"unsat","milliseconds":0.194},"missing_behavior":{"status":"unsat","milliseconds":0.169},"domain_satisfiable":{"status":"sat","milliseconds":0.596,"witness":{"n":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unknown","milliseconds":1508.471,"reason":"smt tactic failed to show goal to be sat/unsat (incomplete quantifiers)"}}},{"id":"square-root--double-negation","task":"square-root","title":"Integer square root","requirement":"For n >= 0, return floor(sqrt(n)).","inputs":["n"],"outputs":["r"],"operator":"double-negation","operator_label":"Double negation","pre":"n >= 0","post":"not (not (r >= 0 and r*r \u003c= n and (r+1)*(r+1) > n))","reference_pre":"n >= 0","reference_post":"r >= 0 and r*r \u003c= n and (r+1)*(r+1) > n","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.029},"domain_gain":{"status":"unsat","milliseconds":0.019},"extra_behavior":{"status":"unsat","milliseconds":0.194},"missing_behavior":{"status":"unsat","milliseconds":0.17},"domain_satisfiable":{"status":"sat","milliseconds":0.585,"witness":{"n":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unknown","milliseconds":87.791,"reason":"smt tactic failed to show goal to be sat/unsat (incomplete quantifiers)"}}},{"id":"square-root--drop-conjunct","task":"square-root","title":"Integer square root","requirement":"For n >= 0, return floor(sqrt(n)).","inputs":["n"],"outputs":["r"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","pre":"n >= 0","post":"r * r \u003c= n and (r + 1) * (r + 1) > n","reference_pre":"n >= 0","reference_post":"r >= 0 and r*r \u003c= n and (r+1)*(r+1) > n","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.039},"domain_gain":{"status":"unsat","milliseconds":0.033},"extra_behavior":{"status":"unsat","milliseconds":7.637},"missing_behavior":{"status":"unsat","milliseconds":0.222},"domain_satisfiable":{"status":"sat","milliseconds":0.642,"witness":{"n":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unknown","milliseconds":86.78,"reason":"smt tactic failed to show goal to be sat/unsat (incomplete quantifiers)"}}},{"id":"square-root--bump-constant","task":"square-root","title":"Integer square root","requirement":"For n >= 0, return floor(sqrt(n)).","inputs":["n"],"outputs":["r"],"operator":"bump-constant","operator_label":"Bump a numeral","pre":"n >= 0","post":"r >= 1 and r * r \u003c= n and ((r + 1) * (r + 1) > n)","reference_pre":"n >= 0","reference_post":"r >= 0 and r*r \u003c= n and (r+1)*(r+1) > n","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.035},"domain_gain":{"status":"unsat","milliseconds":0.027},"extra_behavior":{"status":"unsat","milliseconds":1.072},"missing_behavior":{"status":"sat","milliseconds":0.609,"witness":{"n":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.6,"witness":{"n":0,"r":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":0.835,"witness":{"n":0},"witness_verified":true}}},{"id":"square-root--tighten-boundary","task":"square-root","title":"Integer square root","requirement":"For n >= 0, return floor(sqrt(n)).","inputs":["n"],"outputs":["r"],"operator":"tighten-boundary","operator_label":"Tighten a boundary","pre":"n >= 0","post":"r > 0 and r * r \u003c= n and ((r + 1) * (r + 1) > n)","reference_pre":"n >= 0","reference_post":"r >= 0 and r*r \u003c= n and (r+1)*(r+1) > n","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.026},"domain_gain":{"status":"unsat","milliseconds":0.024},"extra_behavior":{"status":"unsat","milliseconds":0.841},"missing_behavior":{"status":"sat","milliseconds":0.594,"witness":{"n":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.643,"witness":{"n":0,"r":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":0.771,"witness":{"n":0},"witness_verified":true}}},{"id":"square-root--negate","task":"square-root","title":"Integer square root","requirement":"For n >= 0, return floor(sqrt(n)).","inputs":["n"],"outputs":["r"],"operator":"negate","operator_label":"Negate the guarantee","pre":"n >= 0","post":"not (r >= 0 and r*r \u003c= n and (r+1)*(r+1) > n)","reference_pre":"n >= 0","reference_post":"r >= 0 and r*r \u003c= n and (r+1)*(r+1) > n","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.028},"domain_gain":{"status":"unsat","milliseconds":0.023},"extra_behavior":{"status":"sat","milliseconds":1.166,"witness":{"n":3,"r":-3},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":0.993,"witness":{"n":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.549,"witness":{"n":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.761}}},{"id":"square-root--restrict-input","task":"square-root","title":"Integer square root","requirement":"For n >= 0, return floor(sqrt(n)).","inputs":["n"],"outputs":["r"],"operator":"restrict-input","operator_label":"Restrict an input","pre":"(n >= 0) and n == 0","post":"r >= 0 and r*r \u003c= n and (r+1)*(r+1) > n","reference_pre":"n >= 0","reference_post":"r >= 0 and r*r \u003c= n and (r+1)*(r+1) > n","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":0.636,"witness":{"n":1,"r":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.024},"extra_behavior":{"status":"unsat","milliseconds":0.186},"missing_behavior":{"status":"unsat","milliseconds":0.177},"domain_satisfiable":{"status":"sat","milliseconds":0.553,"witness":{"n":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.091}}},{"id":"square-root--tautology","task":"square-root","title":"Integer square root","requirement":"For n >= 0, return floor(sqrt(n)).","inputs":["n"],"outputs":["r"],"operator":"tautology","operator_label":"Replace with True","pre":"n >= 0","post":"True","reference_pre":"n >= 0","reference_post":"r >= 0 and r*r \u003c= n and (r+1)*(r+1) > n","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.023},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"sat","milliseconds":0.997,"witness":{"n":15,"r":-7},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.025},"domain_satisfiable":{"status":"sat","milliseconds":0.536,"witness":{"n":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.022}}},{"id":"division--original","task":"division","title":"Division by three","requirement":"Return the Euclidean quotient and remainder of x divided by three.","inputs":["x"],"outputs":["q","r"],"operator":"original","operator_label":"Original","pre":"True","post":"x == 3*q+r and r >= 0 and r \u003c 3","reference_pre":"True","reference_post":"x == 3*q+r and r >= 0 and r \u003c 3","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.023},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"unsat","milliseconds":0.514},"missing_behavior":{"status":"unsat","milliseconds":0.498},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"q":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.688}}},{"id":"division--true-and","task":"division","title":"Division by three","requirement":"Return the Euclidean quotient and remainder of x divided by three.","inputs":["x"],"outputs":["q","r"],"operator":"true-and","operator_label":"Conjoin True","pre":"True","post":"(x == 3*q+r and r >= 0 and r \u003c 3) and True","reference_pre":"True","reference_post":"x == 3*q+r and r >= 0 and r \u003c 3","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.021},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"unsat","milliseconds":0.468},"missing_behavior":{"status":"unsat","milliseconds":0.476},"domain_satisfiable":{"status":"sat","milliseconds":0.022,"witness":{"x":0,"q":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.596}}},{"id":"division--double-negation","task":"division","title":"Division by three","requirement":"Return the Euclidean quotient and remainder of x divided by three.","inputs":["x"],"outputs":["q","r"],"operator":"double-negation","operator_label":"Double negation","pre":"True","post":"not (not (x == 3*q+r and r >= 0 and r \u003c 3))","reference_pre":"True","reference_post":"x == 3*q+r and r >= 0 and r \u003c 3","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.029},"domain_gain":{"status":"unsat","milliseconds":0.023},"extra_behavior":{"status":"unsat","milliseconds":0.486},"missing_behavior":{"status":"unsat","milliseconds":0.495},"domain_satisfiable":{"status":"sat","milliseconds":0.025,"witness":{"x":0,"q":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.597}}},{"id":"division--drop-conjunct","task":"division","title":"Division by three","requirement":"Return the Euclidean quotient and remainder of x divided by three.","inputs":["x"],"outputs":["q","r"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","pre":"True","post":"r >= 0 and r \u003c 3","reference_pre":"True","reference_post":"x == 3*q+r and r >= 0 and r \u003c 3","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.023},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"sat","milliseconds":2.279,"witness":{"x":1,"q":0,"r":0},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.479},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"q":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.474}}},{"id":"division--bump-constant","task":"division","title":"Division by three","requirement":"Return the Euclidean quotient and remainder of x divided by three.","inputs":["x"],"outputs":["q","r"],"operator":"bump-constant","operator_label":"Bump a numeral","pre":"True","post":"x == 3 * q + r and r >= 1 and (r \u003c 3)","reference_pre":"True","reference_post":"x == 3*q+r and r >= 0 and r \u003c 3","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.025},"domain_gain":{"status":"unsat","milliseconds":0.022},"extra_behavior":{"status":"unsat","milliseconds":1.052},"missing_behavior":{"status":"sat","milliseconds":0.656,"witness":{"x":0,"q":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"q":0,"r":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":1.808,"witness":{"x":0},"witness_verified":true}}},{"id":"division--tighten-boundary","task":"division","title":"Division by three","requirement":"Return the Euclidean quotient and remainder of x divided by three.","inputs":["x"],"outputs":["q","r"],"operator":"tighten-boundary","operator_label":"Tighten a boundary","pre":"True","post":"x == 3 * q + r and r > 0 and (r \u003c 3)","reference_pre":"True","reference_post":"x == 3*q+r and r >= 0 and r \u003c 3","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.02},"domain_gain":{"status":"unsat","milliseconds":0.025},"extra_behavior":{"status":"unsat","milliseconds":0.835},"missing_behavior":{"status":"sat","milliseconds":0.604,"witness":{"x":0,"q":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.017,"witness":{"x":0,"q":0,"r":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":1.341,"witness":{"x":0},"witness_verified":true}}},{"id":"division--negate","task":"division","title":"Division by three","requirement":"Return the Euclidean quotient and remainder of x divided by three.","inputs":["x"],"outputs":["q","r"],"operator":"negate","operator_label":"Negate the guarantee","pre":"True","post":"not (x == 3*q+r and r >= 0 and r \u003c 3)","reference_pre":"True","reference_post":"x == 3*q+r and r >= 0 and r \u003c 3","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.021},"domain_gain":{"status":"unsat","milliseconds":0.019},"extra_behavior":{"status":"sat","milliseconds":0.665,"witness":{"x":-1,"q":0,"r":-1},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":0.933,"witness":{"x":0,"q":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"q":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.13}}},{"id":"division--restrict-input","task":"division","title":"Division by three","requirement":"Return the Euclidean quotient and remainder of x divided by three.","inputs":["x"],"outputs":["q","r"],"operator":"restrict-input","operator_label":"Restrict an input","pre":"(True) and x == 0","post":"x == 3*q+r and r >= 0 and r \u003c 3","reference_pre":"True","reference_post":"x == 3*q+r and r >= 0 and r \u003c 3","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":0.516,"witness":{"x":1,"q":0,"r":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"unsat","milliseconds":0.493},"missing_behavior":{"status":"unsat","milliseconds":0.489},"domain_satisfiable":{"status":"sat","milliseconds":0.521,"witness":{"x":0,"q":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.144}}},{"id":"division--tautology","task":"division","title":"Division by three","requirement":"Return the Euclidean quotient and remainder of x divided by three.","inputs":["x"],"outputs":["q","r"],"operator":"tautology","operator_label":"Replace with True","pre":"True","post":"True","reference_pre":"True","reference_post":"x == 3*q+r and r >= 0 and r \u003c 3","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.025},"domain_gain":{"status":"unsat","milliseconds":0.024},"extra_behavior":{"status":"sat","milliseconds":0.615,"witness":{"x":-1,"q":0,"r":-1},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.027},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"q":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.025}}},{"id":"distance--original","task":"distance","title":"Integer distance","requirement":"Return the absolute distance between x and y.","inputs":["x","y"],"outputs":["r"],"operator":"original","operator_label":"Original","pre":"True","post":"r >= 0 and (r == x-y or r == y-x)","reference_pre":"True","reference_post":"r >= 0 and (r == x-y or r == y-x)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"unsat","milliseconds":0.482},"missing_behavior":{"status":"unsat","milliseconds":0.476},"domain_satisfiable":{"status":"sat","milliseconds":0.021,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.688}}},{"id":"distance--true-and","task":"distance","title":"Integer distance","requirement":"Return the absolute distance between x and y.","inputs":["x","y"],"outputs":["r"],"operator":"true-and","operator_label":"Conjoin True","pre":"True","post":"(r >= 0 and (r == x-y or r == y-x)) and True","reference_pre":"True","reference_post":"r >= 0 and (r == x-y or r == y-x)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"unsat","milliseconds":0.48},"missing_behavior":{"status":"unsat","milliseconds":0.49},"domain_satisfiable":{"status":"sat","milliseconds":0.022,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.669}}},{"id":"distance--double-negation","task":"distance","title":"Integer distance","requirement":"Return the absolute distance between x and y.","inputs":["x","y"],"outputs":["r"],"operator":"double-negation","operator_label":"Double negation","pre":"True","post":"not (not (r >= 0 and (r == x-y or r == y-x)))","reference_pre":"True","reference_post":"r >= 0 and (r == x-y or r == y-x)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"unsat","milliseconds":0.464},"missing_behavior":{"status":"unsat","milliseconds":0.5},"domain_satisfiable":{"status":"sat","milliseconds":0.022,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.687}}},{"id":"distance--drop-conjunct","task":"distance","title":"Integer distance","requirement":"Return the absolute distance between x and y.","inputs":["x","y"],"outputs":["r"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","pre":"True","post":"r == x - y or r == y - x","reference_pre":"True","reference_post":"r >= 0 and (r == x-y or r == y-x)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"sat","milliseconds":0.713,"witness":{"x":0,"y":1,"r":-1},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.504},"domain_satisfiable":{"status":"sat","milliseconds":0.022,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.12}}},{"id":"distance--bump-constant","task":"distance","title":"Integer distance","requirement":"Return the absolute distance between x and y.","inputs":["x","y"],"outputs":["r"],"operator":"bump-constant","operator_label":"Bump a numeral","pre":"True","post":"r >= 1 and (r == x - y or r == y - x)","reference_pre":"True","reference_post":"r >= 0 and (r == x-y or r == y-x)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.021},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"unsat","milliseconds":0.674},"missing_behavior":{"status":"sat","milliseconds":0.677,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.025,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":0.862,"witness":{"x":0,"y":0},"witness_verified":true}}},{"id":"distance--tighten-boundary","task":"distance","title":"Integer distance","requirement":"Return the absolute distance between x and y.","inputs":["x","y"],"outputs":["r"],"operator":"tighten-boundary","operator_label":"Tighten a boundary","pre":"True","post":"r > 0 and (r == x - y or r == y - x)","reference_pre":"True","reference_post":"r >= 0 and (r == x-y or r == y-x)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.024},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"unsat","milliseconds":0.775},"missing_behavior":{"status":"sat","milliseconds":0.725,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.03,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":0.908,"witness":{"x":0,"y":0},"witness_verified":true}}},{"id":"distance--negate","task":"distance","title":"Integer distance","requirement":"Return the absolute distance between x and y.","inputs":["x","y"],"outputs":["r"],"operator":"negate","operator_label":"Negate the guarantee","pre":"True","post":"not (r >= 0 and (r == x-y or r == y-x))","reference_pre":"True","reference_post":"r >= 0 and (r == x-y or r == y-x)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.033},"domain_gain":{"status":"unsat","milliseconds":0.024},"extra_behavior":{"status":"sat","milliseconds":0.721,"witness":{"x":0,"y":2,"r":-1},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":0.718,"witness":{"x":0,"y":-1,"r":1},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.022,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.121}}},{"id":"distance--restrict-input","task":"distance","title":"Integer distance","requirement":"Return the absolute distance between x and y.","inputs":["x","y"],"outputs":["r"],"operator":"restrict-input","operator_label":"Restrict an input","pre":"(True) and x == 0","post":"r >= 0 and (r == x-y or r == y-x)","reference_pre":"True","reference_post":"r >= 0 and (r == x-y or r == y-x)","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":0.538,"witness":{"x":1,"y":0,"r":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"unsat","milliseconds":0.499},"missing_behavior":{"status":"unsat","milliseconds":0.496},"domain_satisfiable":{"status":"sat","milliseconds":0.483,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.701}}},{"id":"distance--tautology","task":"distance","title":"Integer distance","requirement":"Return the absolute distance between x and y.","inputs":["x","y"],"outputs":["r"],"operator":"tautology","operator_label":"Replace with True","pre":"True","post":"True","reference_pre":"True","reference_post":"r >= 0 and (r == x-y or r == y-x)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"sat","milliseconds":0.674,"witness":{"x":0,"y":2,"r":-1},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.024},"domain_satisfiable":{"status":"sat","milliseconds":0.024,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.021}}},{"id":"sign--original","task":"sign","title":"Sign","requirement":"Return -1 for negative x, 0 for zero, and 1 for positive x.","inputs":["x"],"outputs":["r"],"operator":"original","operator_label":"Original","pre":"True","post":"r >= -1 and r \u003c= 1 and r == (-1 if x \u003c 0 else (0 if x == 0 else 1))","reference_pre":"True","reference_post":"r >= -1 and r \u003c= 1 and r == (-1 if x \u003c 0 else (0 if x == 0 else 1))","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.025},"domain_gain":{"status":"unsat","milliseconds":0.024},"extra_behavior":{"status":"unsat","milliseconds":0.502},"missing_behavior":{"status":"unsat","milliseconds":0.469},"domain_satisfiable":{"status":"sat","milliseconds":0.027,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.039}}},{"id":"sign--true-and","task":"sign","title":"Sign","requirement":"Return -1 for negative x, 0 for zero, and 1 for positive x.","inputs":["x"],"outputs":["r"],"operator":"true-and","operator_label":"Conjoin True","pre":"True","post":"(r >= -1 and r \u003c= 1 and r == (-1 if x \u003c 0 else (0 if x == 0 else 1))) and True","reference_pre":"True","reference_post":"r >= -1 and r \u003c= 1 and r == (-1 if x \u003c 0 else (0 if x == 0 else 1))","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.025},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"unsat","milliseconds":0.491},"missing_behavior":{"status":"unsat","milliseconds":0.458},"domain_satisfiable":{"status":"sat","milliseconds":0.026,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.041}}},{"id":"sign--double-negation","task":"sign","title":"Sign","requirement":"Return -1 for negative x, 0 for zero, and 1 for positive x.","inputs":["x"],"outputs":["r"],"operator":"double-negation","operator_label":"Double negation","pre":"True","post":"not (not (r >= -1 and r \u003c= 1 and r == (-1 if x \u003c 0 else (0 if x == 0 else 1))))","reference_pre":"True","reference_post":"r >= -1 and r \u003c= 1 and r == (-1 if x \u003c 0 else (0 if x == 0 else 1))","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.027},"domain_gain":{"status":"unsat","milliseconds":0.022},"extra_behavior":{"status":"unsat","milliseconds":0.488},"missing_behavior":{"status":"unsat","milliseconds":0.472},"domain_satisfiable":{"status":"sat","milliseconds":0.022,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.046}}},{"id":"sign--drop-conjunct","task":"sign","title":"Sign","requirement":"Return -1 for negative x, 0 for zero, and 1 for positive x.","inputs":["x"],"outputs":["r"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","pre":"True","post":"r \u003c= 1 and r == (-1 if x \u003c 0 else 0 if x == 0 else 1)","reference_pre":"True","reference_post":"r >= -1 and r \u003c= 1 and r == (-1 if x \u003c 0 else (0 if x == 0 else 1))","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.023},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"unsat","milliseconds":0.485},"missing_behavior":{"status":"unsat","milliseconds":0.539},"domain_satisfiable":{"status":"sat","milliseconds":0.025,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.033}}},{"id":"sign--bump-constant","task":"sign","title":"Sign","requirement":"Return -1 for negative x, 0 for zero, and 1 for positive x.","inputs":["x"],"outputs":["r"],"operator":"bump-constant","operator_label":"Bump a numeral","pre":"True","post":"r >= -1 and r \u003c= 2 and (r == (-1 if x \u003c 0 else 0 if x == 0 else 1))","reference_pre":"True","reference_post":"r >= -1 and r \u003c= 1 and r == (-1 if x \u003c 0 else (0 if x == 0 else 1))","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"unsat","milliseconds":0.54},"missing_behavior":{"status":"unsat","milliseconds":0.546},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.036}}},{"id":"sign--tighten-boundary","task":"sign","title":"Sign","requirement":"Return -1 for negative x, 0 for zero, and 1 for positive x.","inputs":["x"],"outputs":["r"],"operator":"tighten-boundary","operator_label":"Tighten a boundary","pre":"True","post":"r > -1 and r \u003c= 1 and (r == (-1 if x \u003c 0 else 0 if x == 0 else 1))","reference_pre":"True","reference_post":"r >= -1 and r \u003c= 1 and r == (-1 if x \u003c 0 else (0 if x == 0 else 1))","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.027},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"unsat","milliseconds":0.522},"missing_behavior":{"status":"sat","milliseconds":0.529,"witness":{"x":-1,"r":-1},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":0.577,"witness":{"x":-1},"witness_verified":true}}},{"id":"sign--negate","task":"sign","title":"Sign","requirement":"Return -1 for negative x, 0 for zero, and 1 for positive x.","inputs":["x"],"outputs":["r"],"operator":"negate","operator_label":"Negate the guarantee","pre":"True","post":"not (r >= -1 and r \u003c= 1 and r == (-1 if x \u003c 0 else (0 if x == 0 else 1)))","reference_pre":"True","reference_post":"r >= -1 and r \u003c= 1 and r == (-1 if x \u003c 0 else (0 if x == 0 else 1))","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.025},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"sat","milliseconds":0.808,"witness":{"x":1,"r":-2},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":0.534,"witness":{"x":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.024,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.126}}},{"id":"sign--restrict-input","task":"sign","title":"Sign","requirement":"Return -1 for negative x, 0 for zero, and 1 for positive x.","inputs":["x"],"outputs":["r"],"operator":"restrict-input","operator_label":"Restrict an input","pre":"(True) and x == 0","post":"r >= -1 and r \u003c= 1 and r == (-1 if x \u003c 0 else (0 if x == 0 else 1))","reference_pre":"True","reference_post":"r >= -1 and r \u003c= 1 and r == (-1 if x \u003c 0 else (0 if x == 0 else 1))","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":0.548,"witness":{"x":1,"r":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.025},"extra_behavior":{"status":"unsat","milliseconds":0.489},"missing_behavior":{"status":"unsat","milliseconds":0.47},"domain_satisfiable":{"status":"sat","milliseconds":0.52,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.047}}},{"id":"sign--tautology","task":"sign","title":"Sign","requirement":"Return -1 for negative x, 0 for zero, and 1 for positive x.","inputs":["x"],"outputs":["r"],"operator":"tautology","operator_label":"Replace with True","pre":"True","post":"True","reference_pre":"True","reference_post":"r >= -1 and r \u003c= 1 and r == (-1 if x \u003c 0 else (0 if x == 0 else 1))","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.023},"domain_gain":{"status":"unsat","milliseconds":0.022},"extra_behavior":{"status":"sat","milliseconds":0.946,"witness":{"x":1,"r":2},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.024},"domain_satisfiable":{"status":"sat","milliseconds":0.022,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.021}}},{"id":"next-even--original","task":"next-even","title":"Next even integer","requirement":"Return the smallest even integer greater than or equal to x.","inputs":["x"],"outputs":["r"],"operator":"original","operator_label":"Original","pre":"True","post":"r >= x and r \u003c x+2 and r % 2 == 0","reference_pre":"True","reference_post":"r >= x and r \u003c x+2 and r % 2 == 0","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"unsat","milliseconds":0.102},"missing_behavior":{"status":"unsat","milliseconds":0.102},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.733}}},{"id":"next-even--true-and","task":"next-even","title":"Next even integer","requirement":"Return the smallest even integer greater than or equal to x.","inputs":["x"],"outputs":["r"],"operator":"true-and","operator_label":"Conjoin True","pre":"True","post":"(r >= x and r \u003c x+2 and r % 2 == 0) and True","reference_pre":"True","reference_post":"r >= x and r \u003c x+2 and r % 2 == 0","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"unsat","milliseconds":0.097},"missing_behavior":{"status":"unsat","milliseconds":0.094},"domain_satisfiable":{"status":"sat","milliseconds":0.025,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.609}}},{"id":"next-even--double-negation","task":"next-even","title":"Next even integer","requirement":"Return the smallest even integer greater than or equal to x.","inputs":["x"],"outputs":["r"],"operator":"double-negation","operator_label":"Double negation","pre":"True","post":"not (not (r >= x and r \u003c x+2 and r % 2 == 0))","reference_pre":"True","reference_post":"r >= x and r \u003c x+2 and r % 2 == 0","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.034},"extra_behavior":{"status":"unsat","milliseconds":0.098},"missing_behavior":{"status":"unsat","milliseconds":0.1},"domain_satisfiable":{"status":"sat","milliseconds":0.022,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.586}}},{"id":"next-even--drop-conjunct","task":"next-even","title":"Next even integer","requirement":"Return the smallest even integer greater than or equal to x.","inputs":["x"],"outputs":["r"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","pre":"True","post":"r \u003c x + 2 and r % 2 == 0","reference_pre":"True","reference_post":"r >= x and r \u003c x+2 and r % 2 == 0","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.025},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"sat","milliseconds":0.268,"witness":{"x":1,"r":0},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.099},"domain_satisfiable":{"status":"sat","milliseconds":0.022,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.57}}},{"id":"next-even--bump-constant","task":"next-even","title":"Next even integer","requirement":"Return the smallest even integer greater than or equal to x.","inputs":["x"],"outputs":["r"],"operator":"bump-constant","operator_label":"Bump a numeral","pre":"True","post":"r >= x and r \u003c x + 2 and (r % 2 == 1)","reference_pre":"True","reference_post":"r >= x and r \u003c x+2 and r % 2 == 0","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.025},"extra_behavior":{"status":"sat","milliseconds":0.261,"witness":{"x":0,"r":1},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":0.238,"witness":{"x":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.021,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.668}}},{"id":"next-even--tighten-boundary","task":"next-even","title":"Next even integer","requirement":"Return the smallest even integer greater than or equal to x.","inputs":["x"],"outputs":["r"],"operator":"tighten-boundary","operator_label":"Tighten a boundary","pre":"True","post":"r > x and r \u003c x + 2 and (r % 2 == 0)","reference_pre":"True","reference_post":"r >= x and r \u003c x+2 and r % 2 == 0","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"unsat","milliseconds":0.222},"missing_behavior":{"status":"sat","milliseconds":0.231,"witness":{"x":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.021,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":0.757,"witness":{"x":0},"witness_verified":true}}},{"id":"next-even--negate","task":"next-even","title":"Next even integer","requirement":"Return the smallest even integer greater than or equal to x.","inputs":["x"],"outputs":["r"],"operator":"negate","operator_label":"Negate the guarantee","pre":"True","post":"not (r >= x and r \u003c x+2 and r % 2 == 0)","reference_pre":"True","reference_post":"r >= x and r \u003c x+2 and r % 2 == 0","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.022},"extra_behavior":{"status":"sat","milliseconds":0.256,"witness":{"x":0,"r":1},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":0.227,"witness":{"x":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.021,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.546}}},{"id":"next-even--restrict-input","task":"next-even","title":"Next even integer","requirement":"Return the smallest even integer greater than or equal to x.","inputs":["x"],"outputs":["r"],"operator":"restrict-input","operator_label":"Restrict an input","pre":"(True) and x == 0","post":"r >= x and r \u003c x+2 and r % 2 == 0","reference_pre":"True","reference_post":"r >= x and r \u003c x+2 and r % 2 == 0","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":0.557,"witness":{"x":1,"r":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.025},"extra_behavior":{"status":"unsat","milliseconds":0.102},"missing_behavior":{"status":"unsat","milliseconds":0.105},"domain_satisfiable":{"status":"sat","milliseconds":0.469,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.575}}},{"id":"next-even--tautology","task":"next-even","title":"Next even integer","requirement":"Return the smallest even integer greater than or equal to x.","inputs":["x"],"outputs":["r"],"operator":"tautology","operator_label":"Replace with True","pre":"True","post":"True","reference_pre":"True","reference_post":"r >= x and r \u003c x+2 and r % 2 == 0","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"sat","milliseconds":0.267,"witness":{"x":0,"r":1},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.023},"domain_satisfiable":{"status":"sat","milliseconds":0.021,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.021}}},{"id":"sum-difference--original","task":"sum-difference","title":"Sum and difference","requirement":"Return s = x+y and d = x-y.","inputs":["x","y"],"outputs":["s","d"],"operator":"original","operator_label":"Original","pre":"True","post":"s == x+y and d == x-y","reference_pre":"True","reference_post":"s == x+y and d == x-y","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.021},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"unsat","milliseconds":0.449},"missing_behavior":{"status":"unsat","milliseconds":0.462},"domain_satisfiable":{"status":"sat","milliseconds":0.022,"witness":{"x":0,"y":0,"s":0,"d":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.04}}},{"id":"sum-difference--true-and","task":"sum-difference","title":"Sum and difference","requirement":"Return s = x+y and d = x-y.","inputs":["x","y"],"outputs":["s","d"],"operator":"true-and","operator_label":"Conjoin True","pre":"True","post":"(s == x+y and d == x-y) and True","reference_pre":"True","reference_post":"s == x+y and d == x-y","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.024},"domain_gain":{"status":"unsat","milliseconds":0.023},"extra_behavior":{"status":"unsat","milliseconds":0.49},"missing_behavior":{"status":"unsat","milliseconds":0.526},"domain_satisfiable":{"status":"sat","milliseconds":0.027,"witness":{"x":0,"y":0,"s":0,"d":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.032}}},{"id":"sum-difference--double-negation","task":"sum-difference","title":"Sum and difference","requirement":"Return s = x+y and d = x-y.","inputs":["x","y"],"outputs":["s","d"],"operator":"double-negation","operator_label":"Double negation","pre":"True","post":"not (not (s == x+y and d == x-y))","reference_pre":"True","reference_post":"s == x+y and d == x-y","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.023},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"unsat","milliseconds":0.527},"missing_behavior":{"status":"unsat","milliseconds":0.5},"domain_satisfiable":{"status":"sat","milliseconds":0.024,"witness":{"x":0,"y":0,"s":0,"d":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.034}}},{"id":"sum-difference--drop-conjunct","task":"sum-difference","title":"Sum and difference","requirement":"Return s = x+y and d = x-y.","inputs":["x","y"],"outputs":["s","d"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","pre":"True","post":"d == x - y","reference_pre":"True","reference_post":"s == x+y and d == x-y","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.023},"domain_gain":{"status":"unsat","milliseconds":0.022},"extra_behavior":{"status":"sat","milliseconds":0.646,"witness":{"x":0,"y":0,"s":1,"d":0},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.033},"domain_satisfiable":{"status":"sat","milliseconds":0.025,"witness":{"x":0,"y":0,"s":0,"d":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.035}}},{"id":"sum-difference--negate","task":"sum-difference","title":"Sum and difference","requirement":"Return s = x+y and d = x-y.","inputs":["x","y"],"outputs":["s","d"],"operator":"negate","operator_label":"Negate the guarantee","pre":"True","post":"not (s == x+y and d == x-y)","reference_pre":"True","reference_post":"s == x+y and d == x-y","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"sat","milliseconds":0.554,"witness":{"x":0,"y":0,"s":1,"d":0},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":0.547,"witness":{"x":0,"y":0,"s":0,"d":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.021,"witness":{"x":0,"y":0,"s":0,"d":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.116}}},{"id":"sum-difference--restrict-input","task":"sum-difference","title":"Sum and difference","requirement":"Return s = x+y and d = x-y.","inputs":["x","y"],"outputs":["s","d"],"operator":"restrict-input","operator_label":"Restrict an input","pre":"(True) and x == 0","post":"s == x+y and d == x-y","reference_pre":"True","reference_post":"s == x+y and d == x-y","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":0.527,"witness":{"x":1,"y":0,"s":0,"d":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"unsat","milliseconds":0.488},"missing_behavior":{"status":"unsat","milliseconds":0.511},"domain_satisfiable":{"status":"sat","milliseconds":0.508,"witness":{"x":0,"y":0,"s":0,"d":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.031}}},{"id":"sum-difference--tautology","task":"sum-difference","title":"Sum and difference","requirement":"Return s = x+y and d = x-y.","inputs":["x","y"],"outputs":["s","d"],"operator":"tautology","operator_label":"Replace with True","pre":"True","post":"True","reference_pre":"True","reference_post":"s == x+y and d == x-y","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.025},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"sat","milliseconds":0.571,"witness":{"x":0,"y":0,"s":1,"d":0},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.023},"domain_satisfiable":{"status":"sat","milliseconds":0.021,"witness":{"x":0,"y":0,"s":0,"d":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.02}}},{"id":"saturating-increment--original","task":"saturating-increment","title":"Saturating increment","requirement":"For 0 \u003c= x \u003c= 9, increment x, saturating at 9.","inputs":["x"],"outputs":["r"],"operator":"original","operator_label":"Original","pre":"x >= 0 and x \u003c= 9","post":"r >= 0 and r \u003c= 9 and r == (x+1 if x \u003c 9 else 9)","reference_pre":"x >= 0 and x \u003c= 9","reference_post":"r >= 0 and r \u003c= 9 and r == (x+1 if x \u003c 9 else 9)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.479},"domain_gain":{"status":"unsat","milliseconds":0.516},"extra_behavior":{"status":"unsat","milliseconds":0.451},"missing_behavior":{"status":"unsat","milliseconds":0.454},"domain_satisfiable":{"status":"sat","milliseconds":0.934,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.676}}},{"id":"saturating-increment--true-and","task":"saturating-increment","title":"Saturating increment","requirement":"For 0 \u003c= x \u003c= 9, increment x, saturating at 9.","inputs":["x"],"outputs":["r"],"operator":"true-and","operator_label":"Conjoin True","pre":"x >= 0 and x \u003c= 9","post":"(r >= 0 and r \u003c= 9 and r == (x+1 if x \u003c 9 else 9)) and True","reference_pre":"x >= 0 and x \u003c= 9","reference_post":"r >= 0 and r \u003c= 9 and r == (x+1 if x \u003c 9 else 9)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.49},"domain_gain":{"status":"unsat","milliseconds":0.447},"extra_behavior":{"status":"unsat","milliseconds":0.483},"missing_behavior":{"status":"unsat","milliseconds":0.521},"domain_satisfiable":{"status":"sat","milliseconds":0.848,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.618}}},{"id":"saturating-increment--double-negation","task":"saturating-increment","title":"Saturating increment","requirement":"For 0 \u003c= x \u003c= 9, increment x, saturating at 9.","inputs":["x"],"outputs":["r"],"operator":"double-negation","operator_label":"Double negation","pre":"x >= 0 and x \u003c= 9","post":"not (not (r >= 0 and r \u003c= 9 and r == (x+1 if x \u003c 9 else 9)))","reference_pre":"x >= 0 and x \u003c= 9","reference_post":"r >= 0 and r \u003c= 9 and r == (x+1 if x \u003c 9 else 9)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.45},"domain_gain":{"status":"unsat","milliseconds":0.442},"extra_behavior":{"status":"unsat","milliseconds":0.447},"missing_behavior":{"status":"unsat","milliseconds":0.463},"domain_satisfiable":{"status":"sat","milliseconds":0.823,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.595}}},{"id":"saturating-increment--drop-conjunct","task":"saturating-increment","title":"Saturating increment","requirement":"For 0 \u003c= x \u003c= 9, increment x, saturating at 9.","inputs":["x"],"outputs":["r"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","pre":"x >= 0 and x \u003c= 9","post":"r \u003c= 9 and r == (x + 1 if x \u003c 9 else 9)","reference_pre":"x >= 0 and x \u003c= 9","reference_post":"r >= 0 and r \u003c= 9 and r == (x+1 if x \u003c 9 else 9)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.462},"domain_gain":{"status":"unsat","milliseconds":0.494},"extra_behavior":{"status":"unsat","milliseconds":0.744},"missing_behavior":{"status":"unsat","milliseconds":0.471},"domain_satisfiable":{"status":"sat","milliseconds":0.925,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.62}}},{"id":"saturating-increment--bump-constant","task":"saturating-increment","title":"Saturating increment","requirement":"For 0 \u003c= x \u003c= 9, increment x, saturating at 9.","inputs":["x"],"outputs":["r"],"operator":"bump-constant","operator_label":"Bump a numeral","pre":"x >= 0 and x \u003c= 9","post":"r >= 1 and r \u003c= 9 and (r == (x + 1 if x \u003c 9 else 9))","reference_pre":"x >= 0 and x \u003c= 9","reference_post":"r >= 0 and r \u003c= 9 and r == (x+1 if x \u003c 9 else 9)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.499},"domain_gain":{"status":"unsat","milliseconds":0.512},"extra_behavior":{"status":"unsat","milliseconds":0.857},"missing_behavior":{"status":"unsat","milliseconds":0.621},"domain_satisfiable":{"status":"sat","milliseconds":1.014,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.506}}},{"id":"saturating-increment--tighten-boundary","task":"saturating-increment","title":"Saturating increment","requirement":"For 0 \u003c= x \u003c= 9, increment x, saturating at 9.","inputs":["x"],"outputs":["r"],"operator":"tighten-boundary","operator_label":"Tighten a boundary","pre":"x >= 0 and x \u003c= 9","post":"r > 0 and r \u003c= 9 and (r == (x + 1 if x \u003c 9 else 9))","reference_pre":"x >= 0 and x \u003c= 9","reference_post":"r >= 0 and r \u003c= 9 and r == (x+1 if x \u003c 9 else 9)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.488},"domain_gain":{"status":"unsat","milliseconds":0.503},"extra_behavior":{"status":"unsat","milliseconds":0.84},"missing_behavior":{"status":"unsat","milliseconds":0.521},"domain_satisfiable":{"status":"sat","milliseconds":0.933,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.597}}},{"id":"saturating-increment--negate","task":"saturating-increment","title":"Saturating increment","requirement":"For 0 \u003c= x \u003c= 9, increment x, saturating at 9.","inputs":["x"],"outputs":["r"],"operator":"negate","operator_label":"Negate the guarantee","pre":"x >= 0 and x \u003c= 9","post":"not (r >= 0 and r \u003c= 9 and r == (x+1 if x \u003c 9 else 9))","reference_pre":"x >= 0 and x \u003c= 9","reference_post":"r >= 0 and r \u003c= 9 and r == (x+1 if x \u003c 9 else 9)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.476},"domain_gain":{"status":"unsat","milliseconds":0.491},"extra_behavior":{"status":"sat","milliseconds":0.776,"witness":{"x":9,"r":-1},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":0.933,"witness":{"x":0,"r":1},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.891,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.135}}},{"id":"saturating-increment--restrict-input","task":"saturating-increment","title":"Saturating increment","requirement":"For 0 \u003c= x \u003c= 9, increment x, saturating at 9.","inputs":["x"],"outputs":["r"],"operator":"restrict-input","operator_label":"Restrict an input","pre":"(x >= 0 and x \u003c= 9) and x == 0","post":"r >= 0 and r \u003c= 9 and r == (x+1 if x \u003c 9 else 9)","reference_pre":"x >= 0 and x \u003c= 9","reference_post":"r >= 0 and r \u003c= 9 and r == (x+1 if x \u003c 9 else 9)","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":0.871,"witness":{"x":1,"r":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.472},"extra_behavior":{"status":"unsat","milliseconds":0.474},"missing_behavior":{"status":"unsat","milliseconds":0.472},"domain_satisfiable":{"status":"sat","milliseconds":0.489,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.486}}},{"id":"saturating-increment--tautology","task":"saturating-increment","title":"Saturating increment","requirement":"For 0 \u003c= x \u003c= 9, increment x, saturating at 9.","inputs":["x"],"outputs":["r"],"operator":"tautology","operator_label":"Replace with True","pre":"x >= 0 and x \u003c= 9","post":"True","reference_pre":"x >= 0 and x \u003c= 9","reference_post":"r >= 0 and r \u003c= 9 and r == (x+1 if x \u003c 9 else 9)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.469},"domain_gain":{"status":"unsat","milliseconds":0.525},"extra_behavior":{"status":"sat","milliseconds":0.759,"witness":{"x":7,"r":-1},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.025},"domain_satisfiable":{"status":"sat","milliseconds":0.861,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.026}}}]}
     </script>
-    <script type="module" src="./app.js?v=8edbad167417"></script>
+    <script id="application-data" type="application/json">{"summary":{"tasks":6,"planned":54,"evaluated":52,"skipped":2,"classifications":{"equivalent":19,"changed":33},"by_application":{"inventory":{"equivalent":3,"changed":6},"pagination":{"equivalent":3,"changed":6},"retry":{"equivalent":4,"changed":5},"refund":{"equivalent":3,"changed":5},"queue":{"equivalent":3,"changed":5},"discount":{"equivalent":3,"changed":6}},"unknown_queries":0,"verified_domain_behavior_witnesses":39},"rows":[{"id":"inventory--original","task":"inventory","title":"Inventory reservation","requirement":"Deduct the requested units without allowing negative stock.","inputs":["stock","request"],"outputs":["remaining"],"operator":"original","operator_label":"Original","reference_pre":"stock >= 0 and request >= 0 and request \u003c= stock","reference_post":"remaining == stock-request and remaining >= 0","pre":"stock >= 0 and request >= 0 and request \u003c= stock","post":"remaining == stock-request and remaining >= 0","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":4.611},"domain_gain":{"status":"unsat","milliseconds":0.869},"extra_behavior":{"status":"unsat","milliseconds":1.022},"missing_behavior":{"status":"unsat","milliseconds":0.838},"domain_satisfiable":{"status":"sat","milliseconds":11.283,"witness":{"stock":0,"request":0,"remaining":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":1.911}}},{"id":"inventory--true-and","task":"inventory","title":"Inventory reservation","requirement":"Deduct the requested units without allowing negative stock.","inputs":["stock","request"],"outputs":["remaining"],"operator":"true-and","operator_label":"Conjoin True","reference_pre":"stock >= 0 and request >= 0 and request \u003c= stock","reference_post":"remaining == stock-request and remaining >= 0","pre":"stock >= 0 and request >= 0 and request \u003c= stock","post":"(remaining == stock-request and remaining >= 0) and True","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.84},"domain_gain":{"status":"unsat","milliseconds":0.783},"extra_behavior":{"status":"unsat","milliseconds":0.836},"missing_behavior":{"status":"unsat","milliseconds":0.838},"domain_satisfiable":{"status":"sat","milliseconds":1.165,"witness":{"stock":0,"request":0,"remaining":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":1.241}}},{"id":"inventory--double-negation","task":"inventory","title":"Inventory reservation","requirement":"Deduct the requested units without allowing negative stock.","inputs":["stock","request"],"outputs":["remaining"],"operator":"double-negation","operator_label":"Double negation","reference_pre":"stock >= 0 and request >= 0 and request \u003c= stock","reference_post":"remaining == stock-request and remaining >= 0","pre":"stock >= 0 and request >= 0 and request \u003c= stock","post":"not (not (remaining == stock-request and remaining >= 0))","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.982},"domain_gain":{"status":"unsat","milliseconds":0.855},"extra_behavior":{"status":"unsat","milliseconds":0.845},"missing_behavior":{"status":"unsat","milliseconds":0.844},"domain_satisfiable":{"status":"sat","milliseconds":1.218,"witness":{"stock":0,"request":0,"remaining":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":1.22}}},{"id":"inventory--drop-conjunct","task":"inventory","title":"Inventory reservation","requirement":"Deduct the requested units without allowing negative stock.","inputs":["stock","request"],"outputs":["remaining"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","reference_pre":"stock >= 0 and request >= 0 and request \u003c= stock","reference_post":"remaining == stock-request and remaining >= 0","pre":"stock >= 0 and request >= 0 and request \u003c= stock","post":"remaining >= 0","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.842},"domain_gain":{"status":"unsat","milliseconds":0.831},"extra_behavior":{"status":"sat","milliseconds":1.812,"witness":{"stock":1,"request":0,"remaining":0},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.035},"domain_satisfiable":{"status":"sat","milliseconds":1.118,"witness":{"stock":0,"request":0,"remaining":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":1.278}}},{"id":"inventory--bump-constant","task":"inventory","title":"Inventory reservation","requirement":"Deduct the requested units without allowing negative stock.","inputs":["stock","request"],"outputs":["remaining"],"operator":"bump-constant","operator_label":"Bump a numeral","reference_pre":"stock >= 0 and request >= 0 and request \u003c= stock","reference_post":"remaining == stock-request and remaining >= 0","pre":"stock >= 0 and request >= 0 and request \u003c= stock","post":"remaining == stock - request and remaining >= 1","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.852},"domain_gain":{"status":"unsat","milliseconds":0.834},"extra_behavior":{"status":"unsat","milliseconds":0.945},"missing_behavior":{"status":"sat","milliseconds":1.165,"witness":{"stock":0,"request":0,"remaining":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":1.12,"witness":{"stock":0,"request":0,"remaining":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":1.146,"witness":{"stock":0,"request":0},"witness_verified":true}}},{"id":"inventory--tighten-boundary","task":"inventory","title":"Inventory reservation","requirement":"Deduct the requested units without allowing negative stock.","inputs":["stock","request"],"outputs":["remaining"],"operator":"tighten-boundary","operator_label":"Tighten a boundary","reference_pre":"stock >= 0 and request >= 0 and request \u003c= stock","reference_post":"remaining == stock-request and remaining >= 0","pre":"stock >= 0 and request >= 0 and request \u003c= stock","post":"remaining == stock - request and remaining > 0","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.821},"domain_gain":{"status":"unsat","milliseconds":0.829},"extra_behavior":{"status":"unsat","milliseconds":0.899},"missing_behavior":{"status":"sat","milliseconds":2.029,"witness":{"stock":0,"request":0,"remaining":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":1.153,"witness":{"stock":0,"request":0,"remaining":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":1.142,"witness":{"stock":0,"request":0},"witness_verified":true}}},{"id":"inventory--negate","task":"inventory","title":"Inventory reservation","requirement":"Deduct the requested units without allowing negative stock.","inputs":["stock","request"],"outputs":["remaining"],"operator":"negate","operator_label":"Negate the guarantee","reference_pre":"stock >= 0 and request >= 0 and request \u003c= stock","reference_post":"remaining == stock-request and remaining >= 0","pre":"stock >= 0 and request >= 0 and request \u003c= stock","post":"not (remaining == stock-request and remaining >= 0)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.832},"domain_gain":{"status":"unsat","milliseconds":0.81},"extra_behavior":{"status":"sat","milliseconds":1.201,"witness":{"stock":0,"request":0,"remaining":-1},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":1.103,"witness":{"stock":0,"request":0,"remaining":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":1.134,"witness":{"stock":0,"request":0,"remaining":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.225}}},{"id":"inventory--restrict-input","task":"inventory","title":"Inventory reservation","requirement":"Deduct the requested units without allowing negative stock.","inputs":["stock","request"],"outputs":["remaining"],"operator":"restrict-input","operator_label":"Restrict an input","reference_pre":"stock >= 0 and request >= 0 and request \u003c= stock","reference_post":"remaining == stock-request and remaining >= 0","pre":"(stock >= 0 and request >= 0 and request \u003c= stock) and stock == 0","post":"remaining == stock-request and remaining >= 0","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":2.611,"witness":{"stock":1,"request":0,"remaining":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.844},"extra_behavior":{"status":"unsat","milliseconds":0.825},"missing_behavior":{"status":"unsat","milliseconds":0.829},"domain_satisfiable":{"status":"sat","milliseconds":0.851,"witness":{"stock":0,"request":0,"remaining":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.833}}},{"id":"inventory--tautology","task":"inventory","title":"Inventory reservation","requirement":"Deduct the requested units without allowing negative stock.","inputs":["stock","request"],"outputs":["remaining"],"operator":"tautology","operator_label":"Replace with True","reference_pre":"stock >= 0 and request >= 0 and request \u003c= stock","reference_post":"remaining == stock-request and remaining >= 0","pre":"stock >= 0 and request >= 0 and request \u003c= stock","post":"True","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.812},"domain_gain":{"status":"unsat","milliseconds":0.824},"extra_behavior":{"status":"sat","milliseconds":1.804,"witness":{"stock":0,"request":0,"remaining":-1},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.039},"domain_satisfiable":{"status":"sat","milliseconds":1.139,"witness":{"stock":0,"request":0,"remaining":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.035}}},{"id":"pagination--original","task":"pagination","title":"Pagination window","requirement":"End at the requested limit or total length, and report the actual count.","inputs":["offset","limit","total"],"outputs":["end","count"],"operator":"original","operator_label":"Original","reference_pre":"offset >= 0 and limit >= 0 and total >= offset","reference_post":"end == (offset+limit if offset+limit \u003c total else total) and count == end-offset and count >= 0","pre":"offset >= 0 and limit >= 0 and total >= offset","post":"end == (offset+limit if offset+limit \u003c total else total) and count == end-offset and count >= 0","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.827},"domain_gain":{"status":"unsat","milliseconds":0.894},"extra_behavior":{"status":"unsat","milliseconds":0.862},"missing_behavior":{"status":"unsat","milliseconds":0.84},"domain_satisfiable":{"status":"sat","milliseconds":0.96,"witness":{"offset":0,"limit":0,"total":0,"end":0,"count":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":1.925}}},{"id":"pagination--true-and","task":"pagination","title":"Pagination window","requirement":"End at the requested limit or total length, and report the actual count.","inputs":["offset","limit","total"],"outputs":["end","count"],"operator":"true-and","operator_label":"Conjoin True","reference_pre":"offset >= 0 and limit >= 0 and total >= offset","reference_post":"end == (offset+limit if offset+limit \u003c total else total) and count == end-offset and count >= 0","pre":"offset >= 0 and limit >= 0 and total >= offset","post":"(end == (offset+limit if offset+limit \u003c total else total) and count == end-offset and count >= 0) and True","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.836},"domain_gain":{"status":"unsat","milliseconds":0.854},"extra_behavior":{"status":"unsat","milliseconds":0.855},"missing_behavior":{"status":"unsat","milliseconds":0.831},"domain_satisfiable":{"status":"sat","milliseconds":0.938,"witness":{"offset":0,"limit":0,"total":0,"end":0,"count":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":1.273}}},{"id":"pagination--double-negation","task":"pagination","title":"Pagination window","requirement":"End at the requested limit or total length, and report the actual count.","inputs":["offset","limit","total"],"outputs":["end","count"],"operator":"double-negation","operator_label":"Double negation","reference_pre":"offset >= 0 and limit >= 0 and total >= offset","reference_post":"end == (offset+limit if offset+limit \u003c total else total) and count == end-offset and count >= 0","pre":"offset >= 0 and limit >= 0 and total >= offset","post":"not (not (end == (offset+limit if offset+limit \u003c total else total) and count == end-offset and count >= 0))","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.824},"domain_gain":{"status":"unsat","milliseconds":0.831},"extra_behavior":{"status":"unsat","milliseconds":0.826},"missing_behavior":{"status":"unsat","milliseconds":0.825},"domain_satisfiable":{"status":"sat","milliseconds":0.924,"witness":{"offset":0,"limit":0,"total":0,"end":0,"count":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":1.216}}},{"id":"pagination--drop-conjunct","task":"pagination","title":"Pagination window","requirement":"End at the requested limit or total length, and report the actual count.","inputs":["offset","limit","total"],"outputs":["end","count"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","reference_pre":"offset >= 0 and limit >= 0 and total >= offset","reference_post":"end == (offset+limit if offset+limit \u003c total else total) and count == end-offset and count >= 0","pre":"offset >= 0 and limit >= 0 and total >= offset","post":"count == end - offset and count >= 0","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.818},"domain_gain":{"status":"unsat","milliseconds":0.824},"extra_behavior":{"status":"sat","milliseconds":1.332,"witness":{"offset":0,"limit":1,"total":1,"end":0,"count":0},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.829},"domain_satisfiable":{"status":"sat","milliseconds":0.928,"witness":{"offset":0,"limit":0,"total":0,"end":0,"count":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":3.229}}},{"id":"pagination--bump-constant","task":"pagination","title":"Pagination window","requirement":"End at the requested limit or total length, and report the actual count.","inputs":["offset","limit","total"],"outputs":["end","count"],"operator":"bump-constant","operator_label":"Bump a numeral","reference_pre":"offset >= 0 and limit >= 0 and total >= offset","reference_post":"end == (offset+limit if offset+limit \u003c total else total) and count == end-offset and count >= 0","pre":"offset >= 0 and limit >= 0 and total >= offset","post":"end == (offset + limit if offset + limit \u003c total else total) and count == end - offset and (count >= 1)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.864},"domain_gain":{"status":"unsat","milliseconds":0.83},"extra_behavior":{"status":"unsat","milliseconds":1.27},"missing_behavior":{"status":"sat","milliseconds":1.27,"witness":{"offset":0,"limit":0,"total":1,"end":0,"count":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.926,"witness":{"offset":0,"limit":0,"total":0,"end":0,"count":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":1.287,"witness":{"offset":0,"limit":0,"total":0},"witness_verified":true}}},{"id":"pagination--tighten-boundary","task":"pagination","title":"Pagination window","requirement":"End at the requested limit or total length, and report the actual count.","inputs":["offset","limit","total"],"outputs":["end","count"],"operator":"tighten-boundary","operator_label":"Tighten a boundary","reference_pre":"offset >= 0 and limit >= 0 and total >= offset","reference_post":"end == (offset+limit if offset+limit \u003c total else total) and count == end-offset and count >= 0","pre":"offset >= 0 and limit >= 0 and total >= offset","post":"end == (offset + limit if offset + limit \u003c total else total) and count == end - offset and (count > 0)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.843},"domain_gain":{"status":"unsat","milliseconds":0.827},"extra_behavior":{"status":"unsat","milliseconds":1.236},"missing_behavior":{"status":"sat","milliseconds":1.283,"witness":{"offset":0,"limit":0,"total":1,"end":0,"count":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.923,"witness":{"offset":0,"limit":0,"total":0,"end":0,"count":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":1.225,"witness":{"offset":0,"limit":0,"total":0},"witness_verified":true}}},{"id":"pagination--negate","task":"pagination","title":"Pagination window","requirement":"End at the requested limit or total length, and report the actual count.","inputs":["offset","limit","total"],"outputs":["end","count"],"operator":"negate","operator_label":"Negate the guarantee","reference_pre":"offset >= 0 and limit >= 0 and total >= offset","reference_post":"end == (offset+limit if offset+limit \u003c total else total) and count == end-offset and count >= 0","pre":"offset >= 0 and limit >= 0 and total >= offset","post":"not (end == (offset+limit if offset+limit \u003c total else total) and count == end-offset and count >= 0)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.828},"domain_gain":{"status":"unsat","milliseconds":0.821},"extra_behavior":{"status":"sat","milliseconds":1.465,"witness":{"offset":0,"limit":1,"total":0,"end":-2,"count":-1},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":1.29,"witness":{"offset":0,"limit":0,"total":0,"end":0,"count":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.967,"witness":{"offset":0,"limit":0,"total":0,"end":0,"count":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.215}}},{"id":"pagination--restrict-input","task":"pagination","title":"Pagination window","requirement":"End at the requested limit or total length, and report the actual count.","inputs":["offset","limit","total"],"outputs":["end","count"],"operator":"restrict-input","operator_label":"Restrict an input","reference_pre":"offset >= 0 and limit >= 0 and total >= offset","reference_post":"end == (offset+limit if offset+limit \u003c total else total) and count == end-offset and count >= 0","pre":"(offset >= 0 and limit >= 0 and total >= offset) and offset == 0","post":"end == (offset+limit if offset+limit \u003c total else total) and count == end-offset and count >= 0","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":1.116,"witness":{"offset":1,"limit":0,"total":1,"end":0,"count":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.851},"extra_behavior":{"status":"unsat","milliseconds":0.871},"missing_behavior":{"status":"unsat","milliseconds":0.9},"domain_satisfiable":{"status":"sat","milliseconds":0.951,"witness":{"offset":0,"limit":0,"total":0,"end":0,"count":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.891}}},{"id":"pagination--tautology","task":"pagination","title":"Pagination window","requirement":"End at the requested limit or total length, and report the actual count.","inputs":["offset","limit","total"],"outputs":["end","count"],"operator":"tautology","operator_label":"Replace with True","reference_pre":"offset >= 0 and limit >= 0 and total >= offset","reference_post":"end == (offset+limit if offset+limit \u003c total else total) and count == end-offset and count >= 0","pre":"offset >= 0 and limit >= 0 and total >= offset","post":"True","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.833},"domain_gain":{"status":"unsat","milliseconds":0.81},"extra_behavior":{"status":"sat","milliseconds":1.327,"witness":{"offset":0,"limit":0,"total":1,"end":-2,"count":-1},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.047},"domain_satisfiable":{"status":"sat","milliseconds":0.94,"witness":{"offset":0,"limit":0,"total":0,"end":0,"count":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.037}}},{"id":"retry--original","task":"retry","title":"Capped retry delay","requirement":"Increase delay by attempt number, with a positive configurable cap.","inputs":["attempt","cap"],"outputs":["delay"],"operator":"original","operator_label":"Original","reference_pre":"attempt >= 0 and cap >= 1","reference_post":"delay >= 1 and delay \u003c= cap and delay == (attempt+1 if attempt+1 \u003c= cap else cap)","pre":"attempt >= 0 and cap >= 1","post":"delay >= 1 and delay \u003c= cap and delay == (attempt+1 if attempt+1 \u003c= cap else cap)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.811},"domain_gain":{"status":"unsat","milliseconds":0.809},"extra_behavior":{"status":"unsat","milliseconds":0.817},"missing_behavior":{"status":"unsat","milliseconds":0.848},"domain_satisfiable":{"status":"sat","milliseconds":0.901,"witness":{"attempt":0,"cap":1,"delay":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":1.23}}},{"id":"retry--true-and","task":"retry","title":"Capped retry delay","requirement":"Increase delay by attempt number, with a positive configurable cap.","inputs":["attempt","cap"],"outputs":["delay"],"operator":"true-and","operator_label":"Conjoin True","reference_pre":"attempt >= 0 and cap >= 1","reference_post":"delay >= 1 and delay \u003c= cap and delay == (attempt+1 if attempt+1 \u003c= cap else cap)","pre":"attempt >= 0 and cap >= 1","post":"(delay >= 1 and delay \u003c= cap and delay == (attempt+1 if attempt+1 \u003c= cap else cap)) and True","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.801},"domain_gain":{"status":"unsat","milliseconds":0.777},"extra_behavior":{"status":"unsat","milliseconds":0.834},"missing_behavior":{"status":"unsat","milliseconds":0.918},"domain_satisfiable":{"status":"sat","milliseconds":0.94,"witness":{"attempt":0,"cap":1,"delay":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":1.253}}},{"id":"retry--double-negation","task":"retry","title":"Capped retry delay","requirement":"Increase delay by attempt number, with a positive configurable cap.","inputs":["attempt","cap"],"outputs":["delay"],"operator":"double-negation","operator_label":"Double negation","reference_pre":"attempt >= 0 and cap >= 1","reference_post":"delay >= 1 and delay \u003c= cap and delay == (attempt+1 if attempt+1 \u003c= cap else cap)","pre":"attempt >= 0 and cap >= 1","post":"not (not (delay >= 1 and delay \u003c= cap and delay == (attempt+1 if attempt+1 \u003c= cap else cap)))","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.821},"domain_gain":{"status":"unsat","milliseconds":0.823},"extra_behavior":{"status":"unsat","milliseconds":0.906},"missing_behavior":{"status":"unsat","milliseconds":0.944},"domain_satisfiable":{"status":"sat","milliseconds":0.949,"witness":{"attempt":0,"cap":1,"delay":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":1.252}}},{"id":"retry--drop-conjunct","task":"retry","title":"Capped retry delay","requirement":"Increase delay by attempt number, with a positive configurable cap.","inputs":["attempt","cap"],"outputs":["delay"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","reference_pre":"attempt >= 0 and cap >= 1","reference_post":"delay >= 1 and delay \u003c= cap and delay == (attempt+1 if attempt+1 \u003c= cap else cap)","pre":"attempt >= 0 and cap >= 1","post":"delay \u003c= cap and delay == (attempt + 1 if attempt + 1 \u003c= cap else cap)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.855},"domain_gain":{"status":"unsat","milliseconds":0.862},"extra_behavior":{"status":"unsat","milliseconds":1.222},"missing_behavior":{"status":"unsat","milliseconds":0.828},"domain_satisfiable":{"status":"sat","milliseconds":0.912,"witness":{"attempt":0,"cap":1,"delay":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":1.172}}},{"id":"retry--bump-constant","task":"retry","title":"Capped retry delay","requirement":"Increase delay by attempt number, with a positive configurable cap.","inputs":["attempt","cap"],"outputs":["delay"],"operator":"bump-constant","operator_label":"Bump a numeral","reference_pre":"attempt >= 0 and cap >= 1","reference_post":"delay >= 1 and delay \u003c= cap and delay == (attempt+1 if attempt+1 \u003c= cap else cap)","pre":"attempt >= 0 and cap >= 1","post":"delay >= 2 and delay \u003c= cap and (delay == (attempt + 1 if attempt + 1 \u003c= cap else cap))","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.829},"domain_gain":{"status":"unsat","milliseconds":0.81},"extra_behavior":{"status":"unsat","milliseconds":1.251},"missing_behavior":{"status":"sat","milliseconds":1.241,"witness":{"attempt":0,"cap":1,"delay":1},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.91,"witness":{"attempt":0,"cap":1,"delay":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":1.247,"witness":{"attempt":1,"cap":1},"witness_verified":true}}},{"id":"retry--tighten-boundary","task":"retry","title":"Capped retry delay","requirement":"Increase delay by attempt number, with a positive configurable cap.","inputs":["attempt","cap"],"outputs":["delay"],"operator":"tighten-boundary","operator_label":"Tighten a boundary","reference_pre":"attempt >= 0 and cap >= 1","reference_post":"delay >= 1 and delay \u003c= cap and delay == (attempt+1 if attempt+1 \u003c= cap else cap)","pre":"attempt >= 0 and cap >= 1","post":"delay > 1 and delay \u003c= cap and (delay == (attempt + 1 if attempt + 1 \u003c= cap else cap))","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.817},"domain_gain":{"status":"unsat","milliseconds":0.806},"extra_behavior":{"status":"unsat","milliseconds":1.148},"missing_behavior":{"status":"sat","milliseconds":1.237,"witness":{"attempt":0,"cap":1,"delay":1},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.906,"witness":{"attempt":0,"cap":1,"delay":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":1.196,"witness":{"attempt":1,"cap":1},"witness_verified":true}}},{"id":"retry--negate","task":"retry","title":"Capped retry delay","requirement":"Increase delay by attempt number, with a positive configurable cap.","inputs":["attempt","cap"],"outputs":["delay"],"operator":"negate","operator_label":"Negate the guarantee","reference_pre":"attempt >= 0 and cap >= 1","reference_post":"delay >= 1 and delay \u003c= cap and delay == (attempt+1 if attempt+1 \u003c= cap else cap)","pre":"attempt >= 0 and cap >= 1","post":"not (delay >= 1 and delay \u003c= cap and delay == (attempt+1 if attempt+1 \u003c= cap else cap))","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.918},"domain_gain":{"status":"unsat","milliseconds":0.832},"extra_behavior":{"status":"sat","milliseconds":1.341,"witness":{"attempt":0,"cap":2,"delay":3},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":1.206,"witness":{"attempt":1,"cap":1,"delay":1},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.907,"witness":{"attempt":0,"cap":1,"delay":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.229}}},{"id":"retry--restrict-input","task":"retry","title":"Capped retry delay","requirement":"Increase delay by attempt number, with a positive configurable cap.","inputs":["attempt","cap"],"outputs":["delay"],"operator":"restrict-input","operator_label":"Restrict an input","reference_pre":"attempt >= 0 and cap >= 1","reference_post":"delay >= 1 and delay \u003c= cap and delay == (attempt+1 if attempt+1 \u003c= cap else cap)","pre":"(attempt >= 0 and cap >= 1) and attempt == 0","post":"delay >= 1 and delay \u003c= cap and delay == (attempt+1 if attempt+1 \u003c= cap else cap)","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":1.101,"witness":{"attempt":1,"cap":1,"delay":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.816},"extra_behavior":{"status":"unsat","milliseconds":0.825},"missing_behavior":{"status":"unsat","milliseconds":0.786},"domain_satisfiable":{"status":"sat","milliseconds":0.955,"witness":{"attempt":0,"cap":1,"delay":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":1.091}}},{"id":"retry--tautology","task":"retry","title":"Capped retry delay","requirement":"Increase delay by attempt number, with a positive configurable cap.","inputs":["attempt","cap"],"outputs":["delay"],"operator":"tautology","operator_label":"Replace with True","reference_pre":"attempt >= 0 and cap >= 1","reference_post":"delay >= 1 and delay \u003c= cap and delay == (attempt+1 if attempt+1 \u003c= cap else cap)","pre":"attempt >= 0 and cap >= 1","post":"True","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.811},"domain_gain":{"status":"unsat","milliseconds":0.803},"extra_behavior":{"status":"sat","milliseconds":1.288,"witness":{"attempt":0,"cap":2,"delay":0},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.047},"domain_satisfiable":{"status":"sat","milliseconds":0.94,"witness":{"attempt":0,"cap":1,"delay":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.045}}},{"id":"refund--original","task":"refund","title":"Refund accounting","requirement":"Add an allowed refund to the recorded balance in one state transition.","inputs":["balance","refund","paid"],"outputs":["after"],"operator":"original","operator_label":"Original","reference_pre":"balance >= 0 and refund >= 0 and refund \u003c= paid and paid >= 0","reference_post":"after == balance+refund and after >= balance","pre":"balance >= 0 and refund >= 0 and refund \u003c= paid and paid >= 0","post":"after == balance+refund and after >= balance","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.836},"domain_gain":{"status":"unsat","milliseconds":0.892},"extra_behavior":{"status":"unsat","milliseconds":0.843},"missing_behavior":{"status":"unsat","milliseconds":0.808},"domain_satisfiable":{"status":"sat","milliseconds":1.116,"witness":{"balance":0,"refund":0,"paid":0,"after":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.049}}},{"id":"refund--true-and","task":"refund","title":"Refund accounting","requirement":"Add an allowed refund to the recorded balance in one state transition.","inputs":["balance","refund","paid"],"outputs":["after"],"operator":"true-and","operator_label":"Conjoin True","reference_pre":"balance >= 0 and refund >= 0 and refund \u003c= paid and paid >= 0","reference_post":"after == balance+refund and after >= balance","pre":"balance >= 0 and refund >= 0 and refund \u003c= paid and paid >= 0","post":"(after == balance+refund and after >= balance) and True","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.832},"domain_gain":{"status":"unsat","milliseconds":0.832},"extra_behavior":{"status":"unsat","milliseconds":0.811},"missing_behavior":{"status":"unsat","milliseconds":0.827},"domain_satisfiable":{"status":"sat","milliseconds":1.152,"witness":{"balance":0,"refund":0,"paid":0,"after":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.053}}},{"id":"refund--double-negation","task":"refund","title":"Refund accounting","requirement":"Add an allowed refund to the recorded balance in one state transition.","inputs":["balance","refund","paid"],"outputs":["after"],"operator":"double-negation","operator_label":"Double negation","reference_pre":"balance >= 0 and refund >= 0 and refund \u003c= paid and paid >= 0","reference_post":"after == balance+refund and after >= balance","pre":"balance >= 0 and refund >= 0 and refund \u003c= paid and paid >= 0","post":"not (not (after == balance+refund and after >= balance))","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.805},"domain_gain":{"status":"unsat","milliseconds":0.823},"extra_behavior":{"status":"unsat","milliseconds":0.806},"missing_behavior":{"status":"unsat","milliseconds":0.833},"domain_satisfiable":{"status":"sat","milliseconds":1.082,"witness":{"balance":0,"refund":0,"paid":0,"after":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.051}}},{"id":"refund--drop-conjunct","task":"refund","title":"Refund accounting","requirement":"Add an allowed refund to the recorded balance in one state transition.","inputs":["balance","refund","paid"],"outputs":["after"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","reference_pre":"balance >= 0 and refund >= 0 and refund \u003c= paid and paid >= 0","reference_post":"after == balance+refund and after >= balance","pre":"balance >= 0 and refund >= 0 and refund \u003c= paid and paid >= 0","post":"after >= balance","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.816},"domain_gain":{"status":"unsat","milliseconds":0.794},"extra_behavior":{"status":"sat","milliseconds":1.184,"witness":{"balance":0,"refund":0,"paid":0,"after":1},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.044},"domain_satisfiable":{"status":"sat","milliseconds":1.065,"witness":{"balance":0,"refund":0,"paid":0,"after":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.965}}},{"id":"refund--tighten-boundary","task":"refund","title":"Refund accounting","requirement":"Add an allowed refund to the recorded balance in one state transition.","inputs":["balance","refund","paid"],"outputs":["after"],"operator":"tighten-boundary","operator_label":"Tighten a boundary","reference_pre":"balance >= 0 and refund >= 0 and refund \u003c= paid and paid >= 0","reference_post":"after == balance+refund and after >= balance","pre":"balance >= 0 and refund >= 0 and refund \u003c= paid and paid >= 0","post":"after == balance + refund and after > balance","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.836},"domain_gain":{"status":"unsat","milliseconds":0.817},"extra_behavior":{"status":"unsat","milliseconds":0.876},"missing_behavior":{"status":"sat","milliseconds":1.101,"witness":{"balance":0,"refund":0,"paid":0,"after":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":1.24,"witness":{"balance":0,"refund":0,"paid":0,"after":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":1.098,"witness":{"balance":0,"refund":0,"paid":0},"witness_verified":true}}},{"id":"refund--negate","task":"refund","title":"Refund accounting","requirement":"Add an allowed refund to the recorded balance in one state transition.","inputs":["balance","refund","paid"],"outputs":["after"],"operator":"negate","operator_label":"Negate the guarantee","reference_pre":"balance >= 0 and refund >= 0 and refund \u003c= paid and paid >= 0","reference_post":"after == balance+refund and after >= balance","pre":"balance >= 0 and refund >= 0 and refund \u003c= paid and paid >= 0","post":"not (after == balance+refund and after >= balance)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.815},"domain_gain":{"status":"unsat","milliseconds":0.833},"extra_behavior":{"status":"sat","milliseconds":1.371,"witness":{"balance":0,"refund":0,"paid":0,"after":1},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":1.278,"witness":{"balance":0,"refund":0,"paid":0,"after":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":1.097,"witness":{"balance":0,"refund":0,"paid":0,"after":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.224}}},{"id":"refund--restrict-input","task":"refund","title":"Refund accounting","requirement":"Add an allowed refund to the recorded balance in one state transition.","inputs":["balance","refund","paid"],"outputs":["after"],"operator":"restrict-input","operator_label":"Restrict an input","reference_pre":"balance >= 0 and refund >= 0 and refund \u003c= paid and paid >= 0","reference_post":"after == balance+refund and after >= balance","pre":"(balance >= 0 and refund >= 0 and refund \u003c= paid and paid >= 0) and balance == 0","post":"after == balance+refund and after >= balance","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":1.121,"witness":{"balance":1,"refund":0,"paid":0,"after":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.824},"extra_behavior":{"status":"unsat","milliseconds":0.847},"missing_behavior":{"status":"unsat","milliseconds":0.807},"domain_satisfiable":{"status":"sat","milliseconds":1.245,"witness":{"balance":0,"refund":0,"paid":0,"after":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.05}}},{"id":"refund--tautology","task":"refund","title":"Refund accounting","requirement":"Add an allowed refund to the recorded balance in one state transition.","inputs":["balance","refund","paid"],"outputs":["after"],"operator":"tautology","operator_label":"Replace with True","reference_pre":"balance >= 0 and refund >= 0 and refund \u003c= paid and paid >= 0","reference_post":"after == balance+refund and after >= balance","pre":"balance >= 0 and refund >= 0 and refund \u003c= paid and paid >= 0","post":"True","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.807},"domain_gain":{"status":"unsat","milliseconds":0.777},"extra_behavior":{"status":"sat","milliseconds":1.228,"witness":{"balance":0,"refund":0,"paid":0,"after":1},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.042},"domain_satisfiable":{"status":"sat","milliseconds":1.08,"witness":{"balance":0,"refund":0,"paid":0,"after":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.038}}},{"id":"queue--original","task":"queue","title":"Bounded queue","requirement":"Accept as many incoming items as fit and update queue length exactly.","inputs":["queued","incoming","capacity"],"outputs":["accepted","after"],"operator":"original","operator_label":"Original","reference_pre":"queued >= 0 and incoming >= 0 and capacity >= queued","reference_post":"accepted == (incoming if incoming \u003c= capacity-queued else capacity-queued) and after == queued+accepted and after \u003c= capacity","pre":"queued >= 0 and incoming >= 0 and capacity >= queued","post":"accepted == (incoming if incoming \u003c= capacity-queued else capacity-queued) and after == queued+accepted and after \u003c= capacity","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.8},"domain_gain":{"status":"unsat","milliseconds":0.807},"extra_behavior":{"status":"unsat","milliseconds":0.825},"missing_behavior":{"status":"unsat","milliseconds":0.818},"domain_satisfiable":{"status":"sat","milliseconds":0.915,"witness":{"queued":0,"incoming":0,"capacity":0,"accepted":0,"after":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":1.202}}},{"id":"queue--true-and","task":"queue","title":"Bounded queue","requirement":"Accept as many incoming items as fit and update queue length exactly.","inputs":["queued","incoming","capacity"],"outputs":["accepted","after"],"operator":"true-and","operator_label":"Conjoin True","reference_pre":"queued >= 0 and incoming >= 0 and capacity >= queued","reference_post":"accepted == (incoming if incoming \u003c= capacity-queued else capacity-queued) and after == queued+accepted and after \u003c= capacity","pre":"queued >= 0 and incoming >= 0 and capacity >= queued","post":"(accepted == (incoming if incoming \u003c= capacity-queued else capacity-queued) and after == queued+accepted and after \u003c= capacity) and True","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.821},"domain_gain":{"status":"unsat","milliseconds":0.799},"extra_behavior":{"status":"unsat","milliseconds":0.828},"missing_behavior":{"status":"unsat","milliseconds":0.816},"domain_satisfiable":{"status":"sat","milliseconds":0.951,"witness":{"queued":0,"incoming":0,"capacity":0,"accepted":0,"after":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":1.331}}},{"id":"queue--double-negation","task":"queue","title":"Bounded queue","requirement":"Accept as many incoming items as fit and update queue length exactly.","inputs":["queued","incoming","capacity"],"outputs":["accepted","after"],"operator":"double-negation","operator_label":"Double negation","reference_pre":"queued >= 0 and incoming >= 0 and capacity >= queued","reference_post":"accepted == (incoming if incoming \u003c= capacity-queued else capacity-queued) and after == queued+accepted and after \u003c= capacity","pre":"queued >= 0 and incoming >= 0 and capacity >= queued","post":"not (not (accepted == (incoming if incoming \u003c= capacity-queued else capacity-queued) and after == queued+accepted and after \u003c= capacity))","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.822},"domain_gain":{"status":"unsat","milliseconds":0.793},"extra_behavior":{"status":"unsat","milliseconds":0.801},"missing_behavior":{"status":"unsat","milliseconds":0.812},"domain_satisfiable":{"status":"sat","milliseconds":0.894,"witness":{"queued":0,"incoming":0,"capacity":0,"accepted":0,"after":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":1.167}}},{"id":"queue--drop-conjunct","task":"queue","title":"Bounded queue","requirement":"Accept as many incoming items as fit and update queue length exactly.","inputs":["queued","incoming","capacity"],"outputs":["accepted","after"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","reference_pre":"queued >= 0 and incoming >= 0 and capacity >= queued","reference_post":"accepted == (incoming if incoming \u003c= capacity-queued else capacity-queued) and after == queued+accepted and after \u003c= capacity","pre":"queued >= 0 and incoming >= 0 and capacity >= queued","post":"after == queued + accepted and after \u003c= capacity","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.925},"domain_gain":{"status":"unsat","milliseconds":0.842},"extra_behavior":{"status":"sat","milliseconds":1.435,"witness":{"queued":0,"incoming":0,"capacity":1,"accepted":1,"after":1},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.946},"domain_satisfiable":{"status":"sat","milliseconds":1.053,"witness":{"queued":0,"incoming":0,"capacity":0,"accepted":0,"after":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.974}}},{"id":"queue--tighten-boundary","task":"queue","title":"Bounded queue","requirement":"Accept as many incoming items as fit and update queue length exactly.","inputs":["queued","incoming","capacity"],"outputs":["accepted","after"],"operator":"tighten-boundary","operator_label":"Tighten a boundary","reference_pre":"queued >= 0 and incoming >= 0 and capacity >= queued","reference_post":"accepted == (incoming if incoming \u003c= capacity-queued else capacity-queued) and after == queued+accepted and after \u003c= capacity","pre":"queued >= 0 and incoming >= 0 and capacity >= queued","post":"accepted == (incoming if incoming \u003c= capacity - queued else capacity - queued) and after == queued + accepted and (after \u003c capacity)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.827},"domain_gain":{"status":"unsat","milliseconds":0.804},"extra_behavior":{"status":"unsat","milliseconds":1.385},"missing_behavior":{"status":"sat","milliseconds":1.348,"witness":{"queued":0,"incoming":1,"capacity":0,"accepted":0,"after":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.908,"witness":{"queued":0,"incoming":0,"capacity":0,"accepted":0,"after":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":1.389,"witness":{"queued":0,"incoming":1,"capacity":0},"witness_verified":true}}},{"id":"queue--negate","task":"queue","title":"Bounded queue","requirement":"Accept as many incoming items as fit and update queue length exactly.","inputs":["queued","incoming","capacity"],"outputs":["accepted","after"],"operator":"negate","operator_label":"Negate the guarantee","reference_pre":"queued >= 0 and incoming >= 0 and capacity >= queued","reference_post":"accepted == (incoming if incoming \u003c= capacity-queued else capacity-queued) and after == queued+accepted and after \u003c= capacity","pre":"queued >= 0 and incoming >= 0 and capacity >= queued","post":"not (accepted == (incoming if incoming \u003c= capacity-queued else capacity-queued) and after == queued+accepted and after \u003c= capacity)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.823},"domain_gain":{"status":"unsat","milliseconds":0.845},"extra_behavior":{"status":"sat","milliseconds":1.446,"witness":{"queued":0,"incoming":0,"capacity":1,"accepted":3,"after":2},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":1.334,"witness":{"queued":0,"incoming":0,"capacity":0,"accepted":0,"after":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.921,"witness":{"queued":0,"incoming":0,"capacity":0,"accepted":0,"after":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.219}}},{"id":"queue--restrict-input","task":"queue","title":"Bounded queue","requirement":"Accept as many incoming items as fit and update queue length exactly.","inputs":["queued","incoming","capacity"],"outputs":["accepted","after"],"operator":"restrict-input","operator_label":"Restrict an input","reference_pre":"queued >= 0 and incoming >= 0 and capacity >= queued","reference_post":"accepted == (incoming if incoming \u003c= capacity-queued else capacity-queued) and after == queued+accepted and after \u003c= capacity","pre":"(queued >= 0 and incoming >= 0 and capacity >= queued) and queued == 0","post":"accepted == (incoming if incoming \u003c= capacity-queued else capacity-queued) and after == queued+accepted and after \u003c= capacity","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":1.128,"witness":{"queued":1,"incoming":0,"capacity":1,"accepted":0,"after":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.865},"extra_behavior":{"status":"unsat","milliseconds":0.84},"missing_behavior":{"status":"unsat","milliseconds":0.839},"domain_satisfiable":{"status":"sat","milliseconds":0.925,"witness":{"queued":0,"incoming":0,"capacity":0,"accepted":0,"after":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.846}}},{"id":"queue--tautology","task":"queue","title":"Bounded queue","requirement":"Accept as many incoming items as fit and update queue length exactly.","inputs":["queued","incoming","capacity"],"outputs":["accepted","after"],"operator":"tautology","operator_label":"Replace with True","reference_pre":"queued >= 0 and incoming >= 0 and capacity >= queued","reference_post":"accepted == (incoming if incoming \u003c= capacity-queued else capacity-queued) and after == queued+accepted and after \u003c= capacity","pre":"queued >= 0 and incoming >= 0 and capacity >= queued","post":"True","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.807},"domain_gain":{"status":"unsat","milliseconds":0.836},"extra_behavior":{"status":"sat","milliseconds":1.277,"witness":{"queued":0,"incoming":0,"capacity":1,"accepted":-1,"after":-2},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.042},"domain_satisfiable":{"status":"sat","milliseconds":0.91,"witness":{"queued":0,"incoming":0,"capacity":0,"accepted":0,"after":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.043}}},{"id":"discount--original","task":"discount","title":"Discounted charge","requirement":"Subtract a nonnegative discount that does not exceed the price.","inputs":["price","discount"],"outputs":["charged"],"operator":"original","operator_label":"Original","reference_pre":"price >= 0 and discount >= 0 and discount \u003c= price","reference_post":"charged == price-discount and charged >= 0","pre":"price >= 0 and discount >= 0 and discount \u003c= price","post":"charged == price-discount and charged >= 0","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.808},"domain_gain":{"status":"unsat","milliseconds":0.837},"extra_behavior":{"status":"unsat","milliseconds":0.847},"missing_behavior":{"status":"unsat","milliseconds":0.861},"domain_satisfiable":{"status":"sat","milliseconds":1.198,"witness":{"price":0,"discount":0,"charged":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":1.08}}},{"id":"discount--true-and","task":"discount","title":"Discounted charge","requirement":"Subtract a nonnegative discount that does not exceed the price.","inputs":["price","discount"],"outputs":["charged"],"operator":"true-and","operator_label":"Conjoin True","reference_pre":"price >= 0 and discount >= 0 and discount \u003c= price","reference_post":"charged == price-discount and charged >= 0","pre":"price >= 0 and discount >= 0 and discount \u003c= price","post":"(charged == price-discount and charged >= 0) and True","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.809},"domain_gain":{"status":"unsat","milliseconds":0.821},"extra_behavior":{"status":"unsat","milliseconds":0.848},"missing_behavior":{"status":"unsat","milliseconds":0.862},"domain_satisfiable":{"status":"sat","milliseconds":1.219,"witness":{"price":0,"discount":0,"charged":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":1.166}}},{"id":"discount--double-negation","task":"discount","title":"Discounted charge","requirement":"Subtract a nonnegative discount that does not exceed the price.","inputs":["price","discount"],"outputs":["charged"],"operator":"double-negation","operator_label":"Double negation","reference_pre":"price >= 0 and discount >= 0 and discount \u003c= price","reference_post":"charged == price-discount and charged >= 0","pre":"price >= 0 and discount >= 0 and discount \u003c= price","post":"not (not (charged == price-discount and charged >= 0))","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.808},"domain_gain":{"status":"unsat","milliseconds":0.833},"extra_behavior":{"status":"unsat","milliseconds":0.804},"missing_behavior":{"status":"unsat","milliseconds":0.834},"domain_satisfiable":{"status":"sat","milliseconds":1.115,"witness":{"price":0,"discount":0,"charged":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":1.084}}},{"id":"discount--drop-conjunct","task":"discount","title":"Discounted charge","requirement":"Subtract a nonnegative discount that does not exceed the price.","inputs":["price","discount"],"outputs":["charged"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","reference_pre":"price >= 0 and discount >= 0 and discount \u003c= price","reference_post":"charged == price-discount and charged >= 0","pre":"price >= 0 and discount >= 0 and discount \u003c= price","post":"charged >= 0","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.836},"domain_gain":{"status":"unsat","milliseconds":0.816},"extra_behavior":{"status":"sat","milliseconds":1.24,"witness":{"price":0,"discount":0,"charged":1},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.044},"domain_satisfiable":{"status":"sat","milliseconds":1.183,"witness":{"price":0,"discount":0,"charged":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.201}}},{"id":"discount--bump-constant","task":"discount","title":"Discounted charge","requirement":"Subtract a nonnegative discount that does not exceed the price.","inputs":["price","discount"],"outputs":["charged"],"operator":"bump-constant","operator_label":"Bump a numeral","reference_pre":"price >= 0 and discount >= 0 and discount \u003c= price","reference_post":"charged == price-discount and charged >= 0","pre":"price >= 0 and discount >= 0 and discount \u003c= price","post":"charged == price - discount and charged >= 1","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.832},"domain_gain":{"status":"unsat","milliseconds":0.803},"extra_behavior":{"status":"unsat","milliseconds":0.889},"missing_behavior":{"status":"sat","milliseconds":1.168,"witness":{"price":0,"discount":0,"charged":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":1.23,"witness":{"price":0,"discount":0,"charged":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":1.157,"witness":{"price":0,"discount":0},"witness_verified":true}}},{"id":"discount--tighten-boundary","task":"discount","title":"Discounted charge","requirement":"Subtract a nonnegative discount that does not exceed the price.","inputs":["price","discount"],"outputs":["charged"],"operator":"tighten-boundary","operator_label":"Tighten a boundary","reference_pre":"price >= 0 and discount >= 0 and discount \u003c= price","reference_post":"charged == price-discount and charged >= 0","pre":"price >= 0 and discount >= 0 and discount \u003c= price","post":"charged == price - discount and charged > 0","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.824},"domain_gain":{"status":"unsat","milliseconds":0.833},"extra_behavior":{"status":"unsat","milliseconds":1.184},"missing_behavior":{"status":"sat","milliseconds":1.017,"witness":{"price":0,"discount":0,"charged":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":1.153,"witness":{"price":0,"discount":0,"charged":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":1.16,"witness":{"price":0,"discount":0},"witness_verified":true}}},{"id":"discount--negate","task":"discount","title":"Discounted charge","requirement":"Subtract a nonnegative discount that does not exceed the price.","inputs":["price","discount"],"outputs":["charged"],"operator":"negate","operator_label":"Negate the guarantee","reference_pre":"price >= 0 and discount >= 0 and discount \u003c= price","reference_post":"charged == price-discount and charged >= 0","pre":"price >= 0 and discount >= 0 and discount \u003c= price","post":"not (charged == price-discount and charged >= 0)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.806},"domain_gain":{"status":"unsat","milliseconds":0.805},"extra_behavior":{"status":"sat","milliseconds":1.176,"witness":{"price":0,"discount":0,"charged":-1},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":1.117,"witness":{"price":0,"discount":0,"charged":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":1.092,"witness":{"price":0,"discount":0,"charged":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.215}}},{"id":"discount--restrict-input","task":"discount","title":"Discounted charge","requirement":"Subtract a nonnegative discount that does not exceed the price.","inputs":["price","discount"],"outputs":["charged"],"operator":"restrict-input","operator_label":"Restrict an input","reference_pre":"price >= 0 and discount >= 0 and discount \u003c= price","reference_post":"charged == price-discount and charged >= 0","pre":"(price >= 0 and discount >= 0 and discount \u003c= price) and price == 0","post":"charged == price-discount and charged >= 0","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":1.094,"witness":{"price":1,"discount":0,"charged":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.812},"extra_behavior":{"status":"unsat","milliseconds":0.807},"missing_behavior":{"status":"unsat","milliseconds":0.809},"domain_satisfiable":{"status":"sat","milliseconds":0.843,"witness":{"price":0,"discount":0,"charged":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.83}}},{"id":"discount--tautology","task":"discount","title":"Discounted charge","requirement":"Subtract a nonnegative discount that does not exceed the price.","inputs":["price","discount"],"outputs":["charged"],"operator":"tautology","operator_label":"Replace with True","reference_pre":"price >= 0 and discount >= 0 and discount \u003c= price","reference_post":"charged == price-discount and charged >= 0","pre":"price >= 0 and discount >= 0 and discount \u003c= price","post":"True","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.8},"domain_gain":{"status":"unsat","milliseconds":0.794},"extra_behavior":{"status":"sat","milliseconds":1.309,"witness":{"price":0,"discount":0,"charged":-1},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.05},"domain_satisfiable":{"status":"sat","milliseconds":1.141,"witness":{"price":0,"discount":0,"charged":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.037}}}],"hero_cases":[{"id":"absolute--double-negation","task":"absolute","title":"Absolute value","requirement":"Return the absolute value of x.","inputs":["x"],"outputs":["r"],"operator":"double-negation","operator_label":"Double negation","pre":"True","post":"not (not (r >= 0 and (r == x or r == -x)))","reference_pre":"True","reference_post":"r >= 0 and (r == x or r == -x)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.029},"domain_gain":{"status":"unsat","milliseconds":0.027},"extra_behavior":{"status":"unsat","milliseconds":0.547},"missing_behavior":{"status":"unsat","milliseconds":0.576},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.792}}},{"id":"absolute--drop-conjunct","task":"absolute","title":"Absolute value","requirement":"Return the absolute value of x.","inputs":["x"],"outputs":["r"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","pre":"True","post":"r == x or r == -x","reference_pre":"True","reference_post":"r >= 0 and (r == x or r == -x)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.028},"domain_gain":{"status":"unsat","milliseconds":0.019},"extra_behavior":{"status":"sat","milliseconds":1.535,"witness":{"x":-1,"r":-1},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.481},"domain_satisfiable":{"status":"sat","milliseconds":0.025,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.118}}},{"id":"maximum--restrict-input","task":"maximum","title":"Maximum","requirement":"Return the larger of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"restrict-input","operator_label":"Restrict an input","pre":"(True) and x == 0","post":"r >= x and r >= y and (r == x or r == y)","reference_pre":"True","reference_post":"r >= x and r >= y and (r == x or r == y)","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":0.642,"witness":{"x":1,"y":0,"r":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.022},"extra_behavior":{"status":"unsat","milliseconds":0.545},"missing_behavior":{"status":"unsat","milliseconds":0.535},"domain_satisfiable":{"status":"sat","milliseconds":0.526,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.74}}}]}</script>
+    <script type="module" src="./app.js?v=94f4e9aa7137"></script>
+    <script type="module" src="./lab.js?v=ac87715ed439"></script>
   </body>
 </html>

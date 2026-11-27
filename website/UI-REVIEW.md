@@ -26,3 +26,15 @@ Fixed `.case-list button` with `flex: 0 0 auto`, explicit wrapping and a zero mi
 Rendered the explorer at 1440px, 768px and 390px, including 200% text on desktop and phone. Browser geometry checks found no overlapping buttons or rows with overflowing content; document width matched the viewport. Tested a long task label and filtered selection. Six-pillar review remains 18/24: this fixes a missed spacing/experience blocker rather than establishing a perfect interface. Scientific wording and result values are unchanged.
 
 Cleanup: the change needs no explanatory scaffolding in the CSS or rewritten scientific claims. Clean Slop/Humanizer review found no additional filler to remove from the edited code/labels. Standalone Unslop was searched in installed Codex, Agents, Claude and shared skill folders and was unavailable; the UI critique was used instead, not represented as a standalone Unslop run.
+
+## 28 November: application-lab redesign
+
+Applied UI, Unslop, Clean Slop and Humanizer passes to the new work. Unslop credit: Damir Sokolovsky (@heydamir), https://github.com/heydamir/unslop, CC BY 4.0, source commit 620163eedb3529d9cd23a3994ed8d287d06f760d. Design decisions and official animation/accessibility references are in REDESIGN.md.
+
+The visual audit used distinct identities, deliberate type hierarchy, quiet reading surfaces, real-data figures and finite SVG marker travel. Motion can be paused and follows reduced-motion preferences. Main text stays visible during animation. Small choices use visible buttons; the retrieval application adds a searchable native popover. No artificial writing errors, stock AI imagery or invented results were introduced.
+
+Fresh browser checks covered phone navigation, desktop and phone application scenes, original explorer filters, empty search, six solver-check buttons, six application examples, retrieval entity inspection, metrics, confidence threshold endpoints, manual routing and frozen-rule reset. Search was retested after editor Cancel. Fixed the No-rule shortcut, missing mobile navigation, heading order, toolbar contrast, a 200%-text results-grid overflow and clipped mobile editor Cancel.
+
+Axe-core 4.10.3 reports zero violations in light and dark modes (development harness suppresses CSS transitions to audit settled colors). Automated contrast still flags SVG/overlapping-chart cases for manual review; zero violations is not a claim of complete WCAG conformance or an actual spoken screen-reader audit. Geometry checks and browser accessibility trees supplement it. Full-page and key-state screenshots are kept locally outside Git in /tmp/professor-redesign-proof.
+
+Copy pass: shortened the opening, connected each visual to an actual saved case, made exploratory and authored-policy limits explicit, and retained Codex assistance disclosure. Code pass: native browser animation, event delegation through editor restoration, shared motion controls, no animation dependency or unnecessary framework migration.

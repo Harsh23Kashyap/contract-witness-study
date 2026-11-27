@@ -1,0 +1,139 @@
+<section
+  id="applications"
+  class="application-lab wrap section"
+  aria-labelledby="application-heading"
+>
+  <div class="lab-intro">
+    <div>
+      <p class="lab-kicker">Application lab</p>
+      <h2 id="application-heading">
+        Try a contract<br />on something concrete
+      </h2>
+    </div>
+    <p>
+      A reservation should deduct stock. What happens when its contract checks
+      only that the remaining count is nonnegative?
+    </p>
+  </div>
+  <div class="simulator">
+    <div class="simulator-top">
+      <div>
+        <span class="live-label"
+          ><i aria-hidden="true"></i>Browser policy simulation</span
+        >
+        <h3>The inventory gate</h3>
+      </div>
+      <button data-replay="inventory-scene" class="replay-button">
+        Replay the route
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path d="M5 19 19 5M5 5h14v14" />
+        </svg>
+      </button>
+    </div>
+    <div class="segmented" role="group" aria-label="Inventory contract version">
+      <button data-policy="full" aria-pressed="false">Full contract</button
+      ><button data-policy="missing-update" aria-pressed="true">
+        Missing stock update</button
+      ><button data-policy="restricted-input" aria-pressed="false">
+        Restricted input
+      </button>
+    </div>
+    <div class="inventory-layout">
+      <div>
+        <div id="inventory-scene" data-scene class="inventory-scene"></div>
+        <div
+          id="inventory-verdict"
+          class="inventory-verdict"
+          role="status"
+          aria-live="polite"
+        ></div>
+      </div>
+      <div class="inventory-controls">
+        <div class="stepper-label">
+          <span>Starting stock</span>
+          <div class="stepper">
+            <button data-stock-step="-1" aria-label="Decrease starting stock">
+              −</button
+            ><output id="stock-value">8</output
+            ><button data-stock-step="1" aria-label="Increase starting stock">
+              +
+            </button>
+          </div>
+        </div>
+        <label for="request-units"
+          >Requested units <output id="request-value">3</output></label
+        ><input
+          id="request-units"
+          type="range"
+          min="0"
+          max="12"
+          value="3"
+        /><label for="remaining-units"
+          >Reported remaining <output id="remaining-value">8</output></label
+        ><input
+          id="remaining-units"
+          type="range"
+          min="0"
+          max="12"
+          value="8"
+        /><button id="use-correct-stock">
+          Use the correct remaining count
+        </button>
+        <p class="caption">
+          A simplified authored policy. This runs explicit arithmetic, not a
+          browser solver or a production inventory service.
+        </p>
+      </div>
+    </div>
+    <div class="policy-formulas">
+      <div>
+        <span>Reference needs</span><code>remaining == stock − request</code>
+      </div>
+      <div>
+        <span id="candidate-rule-label">Edited contract checks</span
+        ><code id="candidate-rule">remaining &gt;= 0</code>
+      </div>
+    </div>
+  </div>
+  <div class="application-results">
+    <div class="application-results-heading">
+      <h3>Beyond the original fixtures</h3>
+      <p><!-- APPLICATION_SUMMARY --></p>
+    </div>
+    <div
+      class="application-picker"
+      role="group"
+      aria-label="Application contract"
+    >
+      <!-- APPLICATION_BUTTONS -->
+    </div>
+    <div class="application-evidence">
+      <div id="application-chart"><!-- APPLICATION_CHART --></div>
+      <div id="application-detail"></div>
+    </div>
+    <details>
+      <summary>Study scope and all application counts</summary>
+      <p>
+        Six simplified, authored integer policies; the same frozen domain and
+        behavior checks. No production integration, no model-quality evaluation.
+        Original 101 fixtures remain a separate study.
+        <a href="./downloads/application-protocol.md"
+          >Read the extension protocol</a
+        >
+        or
+        <a href="./downloads/applications.json" download
+          >download all formulas, statuses and witnesses</a
+        >.
+      </p>
+      <!-- APPLICATION_TABLE -->
+    <p><a href="./downloads/application-findings.md">Read the application findings</a></p></details>
+  </div>
+</section>
