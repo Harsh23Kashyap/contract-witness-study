@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+sources/
+website/qa/
+node_modules/
+EMAIL.md
+.DS_Store
+
+PROFILE.md

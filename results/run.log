@@ -1,0 +1,147 @@
+absolute                 original             equivalent
+absolute                 true-and             equivalent
+absolute                 double-negation      equivalent
+absolute                 drop-conjunct        changed
+absolute                 bump-constant        changed
+absolute                 tighten-boundary     changed
+absolute                 negate               changed
+absolute                 restrict-input       changed
+absolute                 tautology            changed
+maximum                  original             equivalent
+maximum                  true-and             equivalent
+maximum                  double-negation      equivalent
+maximum                  drop-conjunct        changed
+maximum                  tighten-boundary     changed
+maximum                  negate               changed
+maximum                  restrict-input       changed
+maximum                  tautology            changed
+minimum                  original             equivalent
+minimum                  true-and             equivalent
+minimum                  double-negation      equivalent
+minimum                  drop-conjunct        changed
+minimum                  tighten-boundary     changed
+minimum                  negate               changed
+minimum                  restrict-input       changed
+minimum                  tautology            changed
+clamp                    original             equivalent
+clamp                    true-and             equivalent
+clamp                    double-negation      equivalent
+clamp                    drop-conjunct        equivalent
+clamp                    tighten-boundary     changed
+clamp                    negate               changed
+clamp                    restrict-input       changed
+clamp                    tautology            changed
+swap                     original             equivalent
+swap                     true-and             equivalent
+swap                     double-negation      equivalent
+swap                     drop-conjunct        changed
+swap                     negate               changed
+swap                     restrict-input       changed
+swap                     tautology            changed
+square-root              original             equivalent
+square-root              true-and             equivalent
+square-root              double-negation      equivalent
+square-root              drop-conjunct        equivalent
+square-root              bump-constant        changed
+square-root              tighten-boundary     changed
+square-root              negate               changed
+square-root              restrict-input       changed
+square-root              tautology            changed
+division                 original             equivalent
+division                 true-and             equivalent
+division                 double-negation      equivalent
+division                 drop-conjunct        changed
+division                 bump-constant        changed
+division                 tighten-boundary     changed
+division                 negate               changed
+division                 restrict-input       changed
+division                 tautology            changed
+distance                 original             equivalent
+distance                 true-and             equivalent
+distance                 double-negation      equivalent
+distance                 drop-conjunct        changed
+distance                 bump-constant        changed
+distance                 tighten-boundary     changed
+distance                 negate               changed
+distance                 restrict-input       changed
+distance                 tautology            changed
+sign                     original             equivalent
+sign                     true-and             equivalent
+sign                     double-negation      equivalent
+sign                     drop-conjunct        equivalent
+sign                     bump-constant        equivalent
+sign                     tighten-boundary     changed
+sign                     negate               changed
+sign                     restrict-input       changed
+sign                     tautology            changed
+next-even                original             equivalent
+next-even                true-and             equivalent
+next-even                double-negation      equivalent
+next-even                drop-conjunct        changed
+next-even                bump-constant        changed
+next-even                tighten-boundary     changed
+next-even                negate               changed
+next-even                restrict-input       changed
+next-even                tautology            changed
+sum-difference           original             equivalent
+sum-difference           true-and             equivalent
+sum-difference           double-negation      equivalent
+sum-difference           drop-conjunct        changed
+sum-difference           negate               changed
+sum-difference           restrict-input       changed
+sum-difference           tautology            changed
+saturating-increment     original             equivalent
+saturating-increment     true-and             equivalent
+saturating-increment     double-negation      equivalent
+saturating-increment     drop-conjunct        equivalent
+saturating-increment     bump-constant        equivalent
+saturating-increment     tighten-boundary     equivalent
+saturating-increment     negate               changed
+saturating-increment     restrict-input       changed
+saturating-increment     tautology            changed
+{
+  "tasks": 12,
+  "planned": 108,
+  "evaluated": 101,
+  "skipped": 7,
+  "classifications": {
+    "equivalent": 43,
+    "changed": 58
+  },
+  "by_operator": {
+    "original": {
+      "equivalent": 12
+    },
+    "true-and": {
+      "equivalent": 12
+    },
+    "double-negation": {
+      "equivalent": 12
+    },
+    "drop-conjunct": {
+      "changed": 8,
+      "equivalent": 4
+    },
+    "bump-constant": {
+      "changed": 5,
+      "equivalent": 2
+    },
+    "tighten-boundary": {
+      "changed": 9,
+      "equivalent": 1
+    },
+    "negate": {
+      "changed": 12
+    },
+    "restrict-input": {
+      "changed": 12
+    },
+    "tautology": {
+      "changed": 12
+    }
+  },
+  "domain_only_changes": 12,
+  "unresolved_queries": 4,
+  "outputless_candidates": 13,
+  "sat_witnesses": 185
+}

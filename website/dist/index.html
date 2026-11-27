@@ -1,0 +1,2089 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eef3f5"><meta name="description" content="A solver-backed follow-up to claimcheck. Inspect 101 authored integer contracts, exact mutations, equivalence checks and concrete counterexamples."><title>Contract Witness | What did the edit change?</title><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="preload" href="./fonts/sora.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:Sora;src:url('./fonts/sora.woff2') format('woff2');font-weight:400 600;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('./fonts/mono.woff2') format('woff2');font-weight:400;font-display:swap}
+:root{--font-scale:1;--paper:#eef3f5;--surface:#fbfcfd;--raised:#e1e9ee;--ink:#263641;--text:#263641;--secondary:#52636f;--muted:#52636f;--line:#c9d3d9;--accent:#46677c;--positive:#356955;--negative:#8a423e;--control:#718491;color-scheme:light}
+:root.dark{--paper:#202b33;--surface:#293740;--raised:#344650;--ink:#edf3f6;--text:#edf3f6;--secondary:#c2cfd7;--muted:#c2cfd7;--line:#516671;--accent:#afccdf;--positive:#afd5be;--negative:#efb6ab;--control:#9aadb8;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px;scrollbar-color:var(--control) var(--paper)}body{margin:0;background:var(--paper);color:var(--text);font-family:Sora,sans-serif;font-size:calc(16px * var(--font-scale));line-height:1.65}button,input,select{font:inherit;color:inherit}button,a,input,select,summary{touch-action:manipulation}button,a{transition:background .16s,color .16s}button{cursor:pointer}a{color:inherit;text-underline-offset:4px}a:hover{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:4px}::selection{background:var(--raised)}h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.15;font-weight:500;letter-spacing:-.035em}h1{font-size:calc(56px * var(--font-scale));max-width:12ch}h2{font-size:calc(32px * var(--font-scale))}h3{font-size:calc(20px * var(--font-scale));letter-spacing:-.02em}p{max-width:72ch}small,.caption{font-size:calc(13px * var(--font-scale));color:var(--secondary)}code,pre,.assignment{font-family:'IBM Plex Mono',monospace;font-weight:400}code{font-size:calc(13px * var(--font-scale))}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font-size:calc(13px * var(--font-scale));line-height:1.8}button,select,input{min-height:44px}button{border:1px solid var(--control);background:var(--surface);border-radius:8px;padding:8px 16px}button:hover{background:var(--raised)}select,input{border:1px solid var(--control);border-radius:8px;background:var(--surface);padding:8px 16px;width:100%}.wrap{width:calc(100% - 96px);max-width:1280px;margin:auto}.skip{position:absolute;left:24px;top:-100px;z-index:20000;background:var(--surface);padding:16px}.skip:focus{top:8px}.header{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:96px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:16px;text-decoration:none;font-weight:600}.brand svg{width:32px;height:32px}.header nav{display:flex;align-items:center;gap:24px;font-size:calc(13px * var(--font-scale))}.header nav a{text-decoration:none}.header button{background:transparent}.hero{display:grid;grid-template-columns: .9fr 1.1fr;gap:64px;align-items:center;padding-block:64px}.hero-copy>p{margin-top:24px;color:var(--secondary)}.hero-copy .credit{font-size:calc(13px * var(--font-scale));margin-top:24px}.actions{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:32px}.button{display:inline-flex;gap:24px;align-items:center;min-height:48px;padding:8px 24px;border-radius:8px;text-decoration:none;font-size:calc(13px * var(--font-scale));font-weight:500}.primary{background:var(--ink);color:var(--paper)}.primary:hover{background:var(--accent);color:var(--paper)}.text-link{font-size:calc(13px * var(--font-scale));min-height:44px;display:inline-flex;align-items:center}.witness-board{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:32px;min-width:0;box-shadow:0 16px 48px #26364108}.board-top{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:calc(13px * var(--font-scale))}.badge{display:inline-block;border-radius:32px;padding:4px 8px;font-size:calc(13px * var(--font-scale));font-weight:500;white-space:nowrap}.changed{color:var(--negative);background:color-mix(in srgb,var(--negative) 8%,var(--surface))}.equivalent{color:var(--positive);background:color-mix(in srgb,var(--positive) 8%,var(--surface))}.unresolved{color:var(--secondary);background:var(--raised)}.witness-board svg{width:100%;display:block;height:auto;margin-block:24px;color:var(--ink)}.witness-board svg text{font-family:Sora,sans-serif;font-size:calc(13px * var(--font-scale))}.board-contract{padding-top:24px;border-top:1px solid var(--line)}.board-contract p{font-size:calc(13px * var(--font-scale));margin-bottom:8px}.board-contract del{color:var(--negative);text-decoration-thickness:1px}.board-contract code{display:block;overflow-wrap:anywhere}.board-caption{display:flex;justify-content:space-between;gap:16px;padding-top:24px;color:var(--secondary);font-size:calc(13px * var(--font-scale))}.scope-strip{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);padding-block:24px;gap:32px}.scope-strip strong{display:block;font-size:calc(32px * var(--font-scale));font-weight:500;line-height:1.3}.scope-strip span{color:var(--secondary);font-size:calc(13px * var(--font-scale))}.scope-note{margin-top:16px;font-size:calc(13px * var(--font-scale));color:var(--secondary)}.section{padding-block:64px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:48px;margin-bottom:32px}.section-head>p{max-width:48ch;color:var(--secondary);font-size:calc(13px * var(--font-scale))}.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.case{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:24px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}.case p{font-size:calc(13px * var(--font-scale));color:var(--secondary)}.case code{padding:16px;border-radius:8px;background:var(--paper);display:block;width:100%;overflow-wrap:anywhere}.case a{margin-top:auto}.workbench{background:var(--surface);border-block:1px solid var(--line)}.filters{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:16px;align-items:end;margin-bottom:24px}label{display:block;font-size:calc(13px * var(--font-scale));color:var(--secondary)}label select,label input{margin-top:8px;color:var(--ink)}.workbench-grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:32px}.list-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:8px}.case-list{display:flex;flex-direction:column;gap:8px;max-height:720px;overflow:auto;padding:4px}.case-list button{text-align:left;border-color:var(--line);padding:16px;display:block}.case-list button[aria-pressed=true]{border-color:var(--accent);background:var(--raised)}.case-list strong{font-size:calc(13px * var(--font-scale));font-weight:500;display:block}.case-list span{display:block;font-size:calc(13px * var(--font-scale));color:var(--secondary);margin-top:8px}.detail{min-width:0}.detail-head{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:24px}.detail-head h3{margin-block:8px}.detail-head p{font-size:calc(13px * var(--font-scale));color:var(--secondary)}.formula-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.formula{padding:24px;border:1px solid var(--line);border-radius:8px;min-width:0}.formula h4{font-size:calc(13px * var(--font-scale));font-weight:500;margin:0 0 16px}.formula .caption{margin-top:16px;margin-bottom:8px;display:block}.formula code{color:var(--secondary)}.probe{margin-top:24px;padding:24px;background:var(--paper);border-radius:16px}.probe-top{display:flex;gap:24px;justify-content:space-between;align-items:center;margin-bottom:16px}.probe-top label{flex:1;max-width:400px}.probe>p{font-size:calc(13px * var(--font-scale));color:var(--secondary)}.assignments{display:flex;flex-wrap:wrap;gap:16px;margin-block:24px}.assignment{padding:16px 24px;background:var(--surface);border:1px solid var(--line);border-radius:8px;font-size:calc(20px * var(--font-scale))}.assignment small{font-family:Sora,sans-serif;display:block;margin-bottom:8px}.probe .probe-message{font-size:calc(16px * var(--font-scale));color:var(--ink)}.probe-status{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:24px}.probe-status small{max-width:50ch}.check-summary{margin-top:24px}.check-summary summary{font-size:calc(13px * var(--font-scale))}.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-block:16px}.check-grid p{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-block:8px;font-size:calc(13px * var(--font-scale))}.chart-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:start}.chart-box{min-width:0}.chart-box svg{display:block;width:100%;height:auto;color:var(--ink)}.chart-box svg text{font-family:Sora,sans-serif;font-size:calc(13px * var(--font-scale))}.chart-key{display:flex;gap:24px;font-size:calc(13px * var(--font-scale));margin-bottom:24px}.chart-key span{display:flex;align-items:center;gap:8px}.key-dot{width:12px;height:12px;border-radius:3px;background:var(--positive);display:inline-block}.key-dot.negative{background:var(--negative)}.result-aside{background:var(--raised);border-radius:24px;padding:32px}.result-aside h3{margin-bottom:24px}.result-aside p{font-size:calc(13px * var(--font-scale));margin-top:16px}.ablation{display:flex;align-items:baseline;gap:16px;margin-top:24px}.ablation strong{font-size:calc(56px * var(--font-scale));font-weight:500;line-height:1.1}.ablation span{font-size:calc(13px * var(--font-scale));color:var(--secondary)}.table-scroll{overflow:auto;max-width:100%}table{width:100%;border-collapse:collapse;text-align:left;font-size:calc(13px * var(--font-scale));font-variant-numeric:tabular-nums}th,td{padding:16px 8px;border-bottom:1px solid var(--line)}th{font-weight:500}.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}.method-grid p{font-size:calc(13px * var(--font-scale));color:var(--secondary);margin-top:16px}details{margin-top:16px}summary{cursor:pointer;min-height:44px;align-content:center;color:var(--ink)}details p{margin-block:16px}.downloads{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}.downloads a{display:flex;flex-direction:column;gap:8px;border:1px solid var(--control);border-radius:8px;padding:24px;text-decoration:none;background:var(--surface);font-size:calc(13px * var(--font-scale))}.downloads a:hover{background:var(--raised)}.next{padding:48px;border:1px solid var(--line);border-radius:24px;display:grid;grid-template-columns:1fr 1fr;gap:48px;background:var(--surface)}.next p{font-size:calc(13px * var(--font-scale));color:var(--secondary);margin-bottom:16px}.footer{display:flex;justify-content:space-between;gap:32px;padding-block:48px 96px;font-size:calc(13px * var(--font-scale));color:var(--secondary)}.footer p{max-width:65ch}.notice{font-size:calc(13px * var(--font-scale));margin:16px 0;color:var(--negative)}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#ui-toolbar button{min-height:44px;min-width:44px}#ui-toolbar #size-label,#ui-toolbar button{color:var(--ink)!important}.witness-path{animation:draw .8s ease-out both;stroke-dasharray:400;stroke-dashoffset:0}@keyframes draw{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
+@media(max-width:1050px){.hero{grid-template-columns:1fr 1fr;gap:32px}h1{font-size:calc(44px * var(--font-scale))}.witness-board{padding:24px}.workbench-grid{grid-template-columns:240px minmax(0,1fr)}.formula-grid{grid-template-columns:1fr}.case-grid{grid-template-columns:1fr}.case{display:grid;grid-template-columns:1fr 1fr;align-items:start}.case p{grid-column:1}.case code{grid-column:2;grid-row:1/4;align-self:center}.case a{grid-column:1}.chart-grid{grid-template-columns:1fr}.result-aside{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.result-aside h3{grid-column:1/-1}.method-grid{gap:32px}}
+@media(max-width:760px){.wrap{width:calc(100% - 40px)}.header{min-height:80px}.header nav{gap:16px}.header nav>a{display:none}.hero{grid-template-columns:1fr;padding-block:48px;gap:32px}h1{max-width:15ch;font-size:calc(44px * var(--font-scale))}.hero-copy>p{max-width:60ch}.witness-board{max-width:640px}.scope-strip{gap:16px}.scope-strip strong{font-size:calc(28px * var(--font-scale))}.section{padding-block:48px}.section-head{display:block}.section-head>p{margin-top:16px}.filters{grid-template-columns:1fr 1fr}.workbench-grid{grid-template-columns:1fr}.case-list{max-height:240px}.case-list button{padding:16px}.case-list span{margin-top:0}.detail-head{flex-wrap:wrap}.probe-top{flex-wrap:wrap}.probe-top label{max-width:none;flex-basis:100%}.check-grid{grid-template-columns:1fr}.method-grid,.next{grid-template-columns:1fr;gap:32px}.downloads{grid-template-columns:1fr}.next{padding:32px}.footer{display:block}.footer>a{display:inline-block;margin-top:24px}.result-aside{display:block}}
+@media(max-width:480px){.brand{gap:8px;font-size:calc(13px * var(--font-scale))}.header button{font-size:calc(13px * var(--font-scale));padding:8px}.case{display:flex}.case code{width:100%}.witness-board{padding:24px 16px}.board-top{align-items:start;flex-wrap:wrap}.board-caption{display:block}.filters{grid-template-columns:1fr}.formula{padding:16px}.probe{padding:24px 16px}.scope-strip strong{font-size:calc(24px * var(--font-scale))}.scope-strip span{font-size:calc(13px * var(--font-scale))}.assignment{padding:16px}.chart-box svg{min-width:520px}.chart-scroll{overflow-x:auto}.actions{gap:16px}.result-aside{padding:24px}.next{padding:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{#ui-toolbar,#ui-edit-bar,#ui-editor-modal,.filters,.case-list,.header nav,#copy-link{display:none!important}body{background:white;color:#263641}.wrap{width:100%}.hero,.section{padding-block:24px}.hero{grid-template-columns:1fr 1fr}.workbench-grid{display:block}.detail,.formula,.probe,.case,.result-aside{break-inside:avoid}.case-grid,.chart-grid,.method-grid{grid-template-columns:1fr}.case-list{max-height:none}.witness-path{animation:none}details>*{display:block!important}details::details-content{content-visibility:visible!important;height:auto!important}.footer{padding-bottom:24px}}
+.bar-equivalent{fill:var(--positive)}.bar-changed{fill:var(--negative)}
+
+.code-block{position:relative;min-height:48px;padding-right:56px}.code-block button{position:absolute;top:0;right:0;min-width:44px;padding:8px;border:0;background:var(--paper);font-size:calc(13px * var(--font-scale))}.code-block svg{width:18px;height:18px;vertical-align:middle}
+@media print{:root,:root.dark{--paper:#eef3f5;--surface:#fbfcfd;--raised:#e1e9ee;--ink:#263641;--text:#263641;--secondary:#52636f;--line:#c9d3d9;--positive:#356955;--negative:#8a423e}.code-block button{display:none}.code-block{padding-right:0}}
+</style></head>
+<body><a class="skip" href="#explorer">Skip to contract explorer</a><main id="ui-content">
+<header class="header wrap" role="banner"><a class="brand" href="#"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5H8v8l-4 3 4 3v8h4M20 5h4v8l4 3-4 3v8h-4"/><path d="m12 16 3 3 5-6"/></svg>Contract Witness</a><nav aria-label="Main"><a href="#explorer">Explore</a><a href="#results">Findings</a><a href="#evidence">Evidence</a><button id="theme" aria-label="Switch to dark theme">Light / dark</button></nav></header>
+<section class="hero wrap" aria-labelledby="headline"><div class="hero-copy"><h1 id="headline">An edited contract can mean the same thing.</h1><p>In this small solver study, <strong>7 of 65 mutation candidates</strong> kept the original guarantee. Inspect the formulas, the legal inputs, and the counterexamples behind each decision.</p><div class="actions"><a class="button primary" href="#explorer">Inspect the mutations <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="text-link" href="./downloads/findings.md">Read the study</a></div><p class="credit">By <a href="mailto:harsh.kashyap2001@gmail.com">Harsh Kashyap</a>. A follow-up motivated by <a href="https://arxiv.org/abs/2610.17358v1">claimcheck</a>.</p></div>
+<figure class="witness-board"><div class="board-top"><span>Absolute value / dropped condition</span><span class="badge changed">Meaning changed</span></div>
+<svg viewBox="0 0 520 278" role="img" aria-labelledby="hero-title hero-desc"><title id="hero-title">A concrete counterexample: x equals minus one, r equals minus one</title><desc id="hero-desc">The candidate accepts r=-1 for input x=-1. The reference rejects this negative output; the correct absolute value is 1. The candidate dropped the r greater than or equal to zero condition.</desc>
+<rect x="0" y="0" width="520" height="278" rx="16" fill="currentColor" opacity=".035"/>
+<text x="24" y="34" fill="currentColor">Same input</text><text x="24" y="72" fill="currentColor" style="font-size:calc(28px * var(--font-scale))">x = −1</text>
+<path class="witness-path" d="M118 61h56v59h36M174 120v84h36" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".6"/>
+<circle cx="118" cy="61" r="4" fill="currentColor"/><circle cx="174" cy="120" r="4" fill="currentColor"/>
+<rect x="210" y="87" width="286" height="66" rx="12" fill="currentColor" opacity=".06"/>
+<text x="226" y="111" fill="currentColor">Candidate permits</text><text x="226" y="139" fill="currentColor" style="font-size:calc(20px * var(--font-scale))">r = −1</text>
+<path d="m458 121 7 7 12-14" fill="none" stroke="currentColor" stroke-width="2"/>
+<rect x="210" y="171" width="286" height="66" rx="12" fill="none" stroke="currentColor" opacity=".3"/>
+<text x="226" y="195" fill="currentColor">Reference rejects</text><text x="226" y="223" fill="currentColor" style="font-size:calc(20px * var(--font-scale))">r = −1</text>
+<path d="m459 204 14 14m0-14-14 14" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="24" y="257" fill="currentColor">Expected output: 1</text></svg>
+<div class="board-contract"><p>The candidate removed one condition</p><code><del>r &gt;= 0 and</del> (r == x or r == -x)</code></div><figcaption class="board-caption"><span>Saved Z3 witness, independently checked</span><a href="#case=absolute--drop-conjunct">Open this case</a></figcaption></figure></section>
+<div class="wrap"><div class="scope-strip"><p><strong>12</strong><span>authored integer tasks</span></p><p><strong>101</strong><span>contracts checked</span></p><p><strong>58</strong><span>changed, each with a witness</span></p></div><p class="scope-note">Seven combinations were inapplicable. Four auxiliary square-root totality checks remain unresolved. This study does not rerun claimcheck’s models or use its benchmark rows.</p></div>
+<section class="wrap section" aria-labelledby="examples-heading"><div class="section-head"><h2 id="examples-heading">Three cases worth opening</h2><p>An edit, a guarantee, and an input domain are different things. These selected cases show why the checks are separate.</p></div><div class="case-grid">
+<article class="case"><span class="badge changed">Extra output</span><h3>A negative absolute value</h3><p>Remove non-negativity and the candidate can return −1 for x = −1.</p><code>r == x or r == -x</code><a class="text-link" href="#case=absolute--drop-conjunct">Inspect the witness</a></article>
+<article class="case"><span class="badge equivalent">Same meaning</span><h3>A stricter-looking bound</h3><p>Saturating increment already returns at least 1. Changing r ≥ 0 to r &gt; 0 adds no restriction.</p><code>r &gt; 0</code><a class="text-link" href="#case=saturating-increment--tighten-boundary">Inspect equivalence</a></article>
+<article class="case"><span class="badge changed">Lost input</span><h3>The same outputs, less scope</h3><p>A maximum contract restricted to x = 0 agrees on shared inputs, but excludes other legal calls.</p><code>requires x == 0</code><a class="text-link" href="#case=maximum--restrict-input">Inspect the lost input</a></article>
+</div></section>
+<section id="explorer" class="workbench section" aria-labelledby="explorer-heading"><div class="wrap"><div class="section-head"><h2 id="explorer-heading">What changed, exactly?</h2><p>Browse the saved run. “Equivalent” means the four domain/behavior checks found no difference in the encoded formulas.</p></div><div class="filters"><label>Task<select id="task-filter"><option value="all">All tasks</option><option value="absolute">Absolute value</option><option value="maximum">Maximum</option><option value="minimum">Minimum</option><option value="clamp">Clamp</option><option value="swap">Swap</option><option value="square-root">Integer square root</option><option value="division">Division by three</option><option value="distance">Integer distance</option><option value="sign">Sign</option><option value="next-even">Next even integer</option><option value="sum-difference">Sum and difference</option><option value="saturating-increment">Saturating increment</option></select></label><label>Mutation<select id="operator-filter"><option value="all">All mutations</option><option value="original">Original</option><option value="true-and">Conjoin True</option><option value="double-negation">Double negation</option><option value="drop-conjunct">Drop a conjunct</option><option value="bump-constant">Bump a numeral</option><option value="tighten-boundary">Tighten a boundary</option><option value="negate">Negate the guarantee</option><option value="restrict-input">Restrict an input</option><option value="tautology">Replace with True</option></select></label><label>Result<select id="result-filter"><option value="all">All results</option><option value="changed">Meaning changed</option><option value="equivalent">Equivalent</option></select></label><button id="reset">Reset filters</button></div><p id="notice" class="notice" hidden></p><p id="status" class="sr-only" role="status" aria-live="polite"></p><div class="workbench-grid"><aside aria-label="Contract list"><div class="list-top"><span class="caption" id="result-count">101 contracts</span><a class="caption" href="#detail">Skip to selected contract</a></div><div id="case-list" class="case-list"><button data-case="absolute--original" aria-pressed="false"><strong>Absolute value</strong><span>Original / equivalent</span></button><button data-case="absolute--true-and" aria-pressed="false"><strong>Absolute value</strong><span>Conjoin True / equivalent</span></button><button data-case="absolute--double-negation" aria-pressed="false"><strong>Absolute value</strong><span>Double negation / equivalent</span></button><button data-case="absolute--drop-conjunct" aria-pressed="true"><strong>Absolute value</strong><span>Drop a conjunct / changed</span></button><button data-case="absolute--bump-constant" aria-pressed="false"><strong>Absolute value</strong><span>Bump a numeral / changed</span></button><button data-case="absolute--tighten-boundary" aria-pressed="false"><strong>Absolute value</strong><span>Tighten a boundary / changed</span></button><button data-case="absolute--negate" aria-pressed="false"><strong>Absolute value</strong><span>Negate the guarantee / changed</span></button><button data-case="absolute--restrict-input" aria-pressed="false"><strong>Absolute value</strong><span>Restrict an input / changed</span></button><button data-case="absolute--tautology" aria-pressed="false"><strong>Absolute value</strong><span>Replace with True / changed</span></button><button data-case="maximum--original" aria-pressed="false"><strong>Maximum</strong><span>Original / equivalent</span></button><button data-case="maximum--true-and" aria-pressed="false"><strong>Maximum</strong><span>Conjoin True / equivalent</span></button><button data-case="maximum--double-negation" aria-pressed="false"><strong>Maximum</strong><span>Double negation / equivalent</span></button><button data-case="maximum--drop-conjunct" aria-pressed="false"><strong>Maximum</strong><span>Drop a conjunct / changed</span></button><button data-case="maximum--tighten-boundary" aria-pressed="false"><strong>Maximum</strong><span>Tighten a boundary / changed</span></button><button data-case="maximum--negate" aria-pressed="false"><strong>Maximum</strong><span>Negate the guarantee / changed</span></button><button data-case="maximum--restrict-input" aria-pressed="false"><strong>Maximum</strong><span>Restrict an input / changed</span></button><button data-case="maximum--tautology" aria-pressed="false"><strong>Maximum</strong><span>Replace with True / changed</span></button><button data-case="minimum--original" aria-pressed="false"><strong>Minimum</strong><span>Original / equivalent</span></button><button data-case="minimum--true-and" aria-pressed="false"><strong>Minimum</strong><span>Conjoin True / equivalent</span></button><button data-case="minimum--double-negation" aria-pressed="false"><strong>Minimum</strong><span>Double negation / equivalent</span></button><button data-case="minimum--drop-conjunct" aria-pressed="false"><strong>Minimum</strong><span>Drop a conjunct / changed</span></button><button data-case="minimum--tighten-boundary" aria-pressed="false"><strong>Minimum</strong><span>Tighten a boundary / changed</span></button><button data-case="minimum--negate" aria-pressed="false"><strong>Minimum</strong><span>Negate the guarantee / changed</span></button><button data-case="minimum--restrict-input" aria-pressed="false"><strong>Minimum</strong><span>Restrict an input / changed</span></button><button data-case="minimum--tautology" aria-pressed="false"><strong>Minimum</strong><span>Replace with True / changed</span></button><button data-case="clamp--original" aria-pressed="false"><strong>Clamp</strong><span>Original / equivalent</span></button><button data-case="clamp--true-and" aria-pressed="false"><strong>Clamp</strong><span>Conjoin True / equivalent</span></button><button data-case="clamp--double-negation" aria-pressed="false"><strong>Clamp</strong><span>Double negation / equivalent</span></button><button data-case="clamp--drop-conjunct" aria-pressed="false"><strong>Clamp</strong><span>Drop a conjunct / equivalent</span></button><button data-case="clamp--tighten-boundary" aria-pressed="false"><strong>Clamp</strong><span>Tighten a boundary / changed</span></button><button data-case="clamp--negate" aria-pressed="false"><strong>Clamp</strong><span>Negate the guarantee / changed</span></button><button data-case="clamp--restrict-input" aria-pressed="false"><strong>Clamp</strong><span>Restrict an input / changed</span></button><button data-case="clamp--tautology" aria-pressed="false"><strong>Clamp</strong><span>Replace with True / changed</span></button><button data-case="swap--original" aria-pressed="false"><strong>Swap</strong><span>Original / equivalent</span></button><button data-case="swap--true-and" aria-pressed="false"><strong>Swap</strong><span>Conjoin True / equivalent</span></button><button data-case="swap--double-negation" aria-pressed="false"><strong>Swap</strong><span>Double negation / equivalent</span></button><button data-case="swap--drop-conjunct" aria-pressed="false"><strong>Swap</strong><span>Drop a conjunct / changed</span></button><button data-case="swap--negate" aria-pressed="false"><strong>Swap</strong><span>Negate the guarantee / changed</span></button><button data-case="swap--restrict-input" aria-pressed="false"><strong>Swap</strong><span>Restrict an input / changed</span></button><button data-case="swap--tautology" aria-pressed="false"><strong>Swap</strong><span>Replace with True / changed</span></button><button data-case="square-root--original" aria-pressed="false"><strong>Integer square root</strong><span>Original / equivalent</span></button><button data-case="square-root--true-and" aria-pressed="false"><strong>Integer square root</strong><span>Conjoin True / equivalent</span></button><button data-case="square-root--double-negation" aria-pressed="false"><strong>Integer square root</strong><span>Double negation / equivalent</span></button><button data-case="square-root--drop-conjunct" aria-pressed="false"><strong>Integer square root</strong><span>Drop a conjunct / equivalent</span></button><button data-case="square-root--bump-constant" aria-pressed="false"><strong>Integer square root</strong><span>Bump a numeral / changed</span></button><button data-case="square-root--tighten-boundary" aria-pressed="false"><strong>Integer square root</strong><span>Tighten a boundary / changed</span></button><button data-case="square-root--negate" aria-pressed="false"><strong>Integer square root</strong><span>Negate the guarantee / changed</span></button><button data-case="square-root--restrict-input" aria-pressed="false"><strong>Integer square root</strong><span>Restrict an input / changed</span></button><button data-case="square-root--tautology" aria-pressed="false"><strong>Integer square root</strong><span>Replace with True / changed</span></button><button data-case="division--original" aria-pressed="false"><strong>Division by three</strong><span>Original / equivalent</span></button><button data-case="division--true-and" aria-pressed="false"><strong>Division by three</strong><span>Conjoin True / equivalent</span></button><button data-case="division--double-negation" aria-pressed="false"><strong>Division by three</strong><span>Double negation / equivalent</span></button><button data-case="division--drop-conjunct" aria-pressed="false"><strong>Division by three</strong><span>Drop a conjunct / changed</span></button><button data-case="division--bump-constant" aria-pressed="false"><strong>Division by three</strong><span>Bump a numeral / changed</span></button><button data-case="division--tighten-boundary" aria-pressed="false"><strong>Division by three</strong><span>Tighten a boundary / changed</span></button><button data-case="division--negate" aria-pressed="false"><strong>Division by three</strong><span>Negate the guarantee / changed</span></button><button data-case="division--restrict-input" aria-pressed="false"><strong>Division by three</strong><span>Restrict an input / changed</span></button><button data-case="division--tautology" aria-pressed="false"><strong>Division by three</strong><span>Replace with True / changed</span></button><button data-case="distance--original" aria-pressed="false"><strong>Integer distance</strong><span>Original / equivalent</span></button><button data-case="distance--true-and" aria-pressed="false"><strong>Integer distance</strong><span>Conjoin True / equivalent</span></button><button data-case="distance--double-negation" aria-pressed="false"><strong>Integer distance</strong><span>Double negation / equivalent</span></button><button data-case="distance--drop-conjunct" aria-pressed="false"><strong>Integer distance</strong><span>Drop a conjunct / changed</span></button><button data-case="distance--bump-constant" aria-pressed="false"><strong>Integer distance</strong><span>Bump a numeral / changed</span></button><button data-case="distance--tighten-boundary" aria-pressed="false"><strong>Integer distance</strong><span>Tighten a boundary / changed</span></button><button data-case="distance--negate" aria-pressed="false"><strong>Integer distance</strong><span>Negate the guarantee / changed</span></button><button data-case="distance--restrict-input" aria-pressed="false"><strong>Integer distance</strong><span>Restrict an input / changed</span></button><button data-case="distance--tautology" aria-pressed="false"><strong>Integer distance</strong><span>Replace with True / changed</span></button><button data-case="sign--original" aria-pressed="false"><strong>Sign</strong><span>Original / equivalent</span></button><button data-case="sign--true-and" aria-pressed="false"><strong>Sign</strong><span>Conjoin True / equivalent</span></button><button data-case="sign--double-negation" aria-pressed="false"><strong>Sign</strong><span>Double negation / equivalent</span></button><button data-case="sign--drop-conjunct" aria-pressed="false"><strong>Sign</strong><span>Drop a conjunct / equivalent</span></button><button data-case="sign--bump-constant" aria-pressed="false"><strong>Sign</strong><span>Bump a numeral / equivalent</span></button><button data-case="sign--tighten-boundary" aria-pressed="false"><strong>Sign</strong><span>Tighten a boundary / changed</span></button><button data-case="sign--negate" aria-pressed="false"><strong>Sign</strong><span>Negate the guarantee / changed</span></button><button data-case="sign--restrict-input" aria-pressed="false"><strong>Sign</strong><span>Restrict an input / changed</span></button><button data-case="sign--tautology" aria-pressed="false"><strong>Sign</strong><span>Replace with True / changed</span></button><button data-case="next-even--original" aria-pressed="false"><strong>Next even integer</strong><span>Original / equivalent</span></button><button data-case="next-even--true-and" aria-pressed="false"><strong>Next even integer</strong><span>Conjoin True / equivalent</span></button><button data-case="next-even--double-negation" aria-pressed="false"><strong>Next even integer</strong><span>Double negation / equivalent</span></button><button data-case="next-even--drop-conjunct" aria-pressed="false"><strong>Next even integer</strong><span>Drop a conjunct / changed</span></button><button data-case="next-even--bump-constant" aria-pressed="false"><strong>Next even integer</strong><span>Bump a numeral / changed</span></button><button data-case="next-even--tighten-boundary" aria-pressed="false"><strong>Next even integer</strong><span>Tighten a boundary / changed</span></button><button data-case="next-even--negate" aria-pressed="false"><strong>Next even integer</strong><span>Negate the guarantee / changed</span></button><button data-case="next-even--restrict-input" aria-pressed="false"><strong>Next even integer</strong><span>Restrict an input / changed</span></button><button data-case="next-even--tautology" aria-pressed="false"><strong>Next even integer</strong><span>Replace with True / changed</span></button><button data-case="sum-difference--original" aria-pressed="false"><strong>Sum and difference</strong><span>Original / equivalent</span></button><button data-case="sum-difference--true-and" aria-pressed="false"><strong>Sum and difference</strong><span>Conjoin True / equivalent</span></button><button data-case="sum-difference--double-negation" aria-pressed="false"><strong>Sum and difference</strong><span>Double negation / equivalent</span></button><button data-case="sum-difference--drop-conjunct" aria-pressed="false"><strong>Sum and difference</strong><span>Drop a conjunct / changed</span></button><button data-case="sum-difference--negate" aria-pressed="false"><strong>Sum and difference</strong><span>Negate the guarantee / changed</span></button><button data-case="sum-difference--restrict-input" aria-pressed="false"><strong>Sum and difference</strong><span>Restrict an input / changed</span></button><button data-case="sum-difference--tautology" aria-pressed="false"><strong>Sum and difference</strong><span>Replace with True / changed</span></button><button data-case="saturating-increment--original" aria-pressed="false"><strong>Saturating increment</strong><span>Original / equivalent</span></button><button data-case="saturating-increment--true-and" aria-pressed="false"><strong>Saturating increment</strong><span>Conjoin True / equivalent</span></button><button data-case="saturating-increment--double-negation" aria-pressed="false"><strong>Saturating increment</strong><span>Double negation / equivalent</span></button><button data-case="saturating-increment--drop-conjunct" aria-pressed="false"><strong>Saturating increment</strong><span>Drop a conjunct / equivalent</span></button><button data-case="saturating-increment--bump-constant" aria-pressed="false"><strong>Saturating increment</strong><span>Bump a numeral / equivalent</span></button><button data-case="saturating-increment--tighten-boundary" aria-pressed="false"><strong>Saturating increment</strong><span>Tighten a boundary / equivalent</span></button><button data-case="saturating-increment--negate" aria-pressed="false"><strong>Saturating increment</strong><span>Negate the guarantee / changed</span></button><button data-case="saturating-increment--restrict-input" aria-pressed="false"><strong>Saturating increment</strong><span>Restrict an input / changed</span></button><button data-case="saturating-increment--tautology" aria-pressed="false"><strong>Saturating increment</strong><span>Replace with True / changed</span></button></div></aside><div id="detail" class="detail" role="region" aria-label="Selected contract" tabindex="-1"><h3>Absolute value / Drop a conjunct</h3><p>Input x = −1, output r = −1. The candidate permits this output; the reference requires non-negativity.</p><pre>Reference: r &gt;= 0 and (r == x or r == -x)
+Candidate: r == x or r == -x</pre></div></div><noscript><p>JavaScript is needed to change the selected case. All results are available in the downloadable JSON.</p></noscript></div></section>
+<section id="results" class="wrap section" aria-labelledby="results-heading"><div class="section-head"><h2 id="results-heading">Which edits preserved meaning?</h2><p>Counts describe this authored suite. They are not estimates of real-world defect rates or model accuracy.</p></div><div class="chart-grid"><div class="chart-box"><div class="chart-key"><span><i class="key-dot" aria-hidden="true"></i>Equivalent</span><span><i class="key-dot negative" aria-hidden="true"></i>Changed</span></div><div class="chart-scroll" role="region" aria-label="Mutation outcomes chart" tabindex="0"><svg viewBox="0 0 640 472" role="img" aria-labelledby="operator-title"><title id="operator-title">Equivalent and changed contracts by operator. Exact values follow in the data table.</title><text x="0" y="37" fill="currentColor">Original</text><rect x="210" y="16" width="336" height="32" rx="3" class="bar-equivalent"/><rect x="546" y="16" width="0" height="32" rx="3" class="bar-changed"/><text x="562" y="37" fill="currentColor">12</text><text x="0" y="85" fill="currentColor">Conjoin True</text><rect x="210" y="64" width="336" height="32" rx="3" class="bar-equivalent"/><rect x="546" y="64" width="0" height="32" rx="3" class="bar-changed"/><text x="562" y="85" fill="currentColor">12</text><text x="0" y="133" fill="currentColor">Double negation</text><rect x="210" y="112" width="336" height="32" rx="3" class="bar-equivalent"/><rect x="546" y="112" width="0" height="32" rx="3" class="bar-changed"/><text x="562" y="133" fill="currentColor">12</text><text x="0" y="181" fill="currentColor">Drop a conjunct</text><rect x="210" y="160" width="112" height="32" rx="3" class="bar-equivalent"/><rect x="322" y="160" width="224" height="32" rx="3" class="bar-changed"/><text x="562" y="181" fill="currentColor">12</text><text x="0" y="229" fill="currentColor">Bump a numeral</text><rect x="210" y="208" width="56" height="32" rx="3" class="bar-equivalent"/><rect x="266" y="208" width="140" height="32" rx="3" class="bar-changed"/><text x="422" y="229" fill="currentColor">7</text><text x="0" y="277" fill="currentColor">Tighten a boundary</text><rect x="210" y="256" width="28" height="32" rx="3" class="bar-equivalent"/><rect x="238" y="256" width="252" height="32" rx="3" class="bar-changed"/><text x="506" y="277" fill="currentColor">10</text><text x="0" y="325" fill="currentColor">Negate the guarantee</text><rect x="210" y="304" width="0" height="32" rx="3" class="bar-equivalent"/><rect x="210" y="304" width="336" height="32" rx="3" class="bar-changed"/><text x="562" y="325" fill="currentColor">12</text><text x="0" y="373" fill="currentColor">Restrict an input</text><rect x="210" y="352" width="0" height="32" rx="3" class="bar-equivalent"/><rect x="210" y="352" width="336" height="32" rx="3" class="bar-changed"/><text x="562" y="373" fill="currentColor">12</text><text x="0" y="421" fill="currentColor">Replace with True</text><rect x="210" y="400" width="0" height="32" rx="3" class="bar-equivalent"/><rect x="210" y="400" width="336" height="32" rx="3" class="bar-changed"/><text x="562" y="421" fill="currentColor">12</text></svg></div><p class="caption">Each bar counts applicable contracts. Original, Conjoin True and Double negation are the expected-equivalent arms. Seven planned combinations were skipped.</p><details><summary>Read the counts as a table</summary><div class="table-scroll"><table><caption>Applicable contracts by operator</caption><thead><tr><th scope="col">Operator</th><th scope="col">Equivalent</th><th scope="col">Changed</th><th scope="col">Skipped</th></tr></thead><tbody><tr><th scope="row">Original</th><td>12</td><td>0</td><td>0</td></tr><tr><th scope="row">Conjoin True</th><td>12</td><td>0</td><td>0</td></tr><tr><th scope="row">Double negation</th><td>12</td><td>0</td><td>0</td></tr><tr><th scope="row">Drop a conjunct</th><td>4</td><td>8</td><td>0</td></tr><tr><th scope="row">Bump a numeral</th><td>2</td><td>5</td><td>5</td></tr><tr><th scope="row">Tighten a boundary</th><td>1</td><td>9</td><td>2</td></tr><tr><th scope="row">Negate the guarantee</th><td>0</td><td>12</td><td>0</td></tr><tr><th scope="row">Restrict an input</th><td>0</td><td>12</td><td>0</td></tr><tr><th scope="row">Replace with True</th><td>0</td><td>12</td><td>0</td></tr></tbody></table></div></details></div><aside class="result-aside"><h3>Input domains change the verdict</h3><div><div class="ablation"><strong>12</strong><span>changed contracts look equivalent if only shared-input outputs are checked</span></div><p>All twelve input restrictions preserve the reference outputs where both contracts accept the input.</p></div><div><p>Checking the domain finds what that comparison omits: valid reference inputs that the candidate refuses.</p><p>This is an ablation of our checker, not an LLM comparison.</p><a class="text-link" href="#case=maximum--restrict-input">See a domain witness</a></div></aside></div></section>
+<section id="evidence" class="wrap section" aria-labelledby="evidence-heading"><div class="section-head"><h2 id="evidence-heading">Small enough to inspect.<br>Complete enough to rerun.</h2><p>A restricted expression language, pinned solver, saved queries and a separate interpreter. Every displayed result comes from the local run.</p></div><div class="method-grid"><div><h3>Four questions per comparison</h3><p>Does the candidate lose legal inputs? Admit new ones? Add permitted outputs? Remove permitted outputs? A distinguishing assignment establishes a change. Four UNSAT answers establish equivalence of these encoded relations.</p><details><summary>Read the formulas and decision rule</summary><p>Reference precondition P and postcondition Q; candidate P′ and Q′. Check P ∧ ¬P′, P′ ∧ ¬P, P ∧ P′ ∧ Q′ ∧ ¬Q, and P ∧ P′ ∧ Q ∧ ¬Q′. SAT gives a witness, UNSAT rules out that difference, UNKNOWN leaves that query unresolved.</p><p>The run also checks domain satisfiability and whether a legal input has no possible output. These are auxiliary checks, not silently folded into the equivalence label.</p></details><details><summary>Reproduction commands</summary><div class="code-block"><pre><code>uv sync --frozen
+uv run python scripts/run_study.py
+uv run python scripts/validate.py
+uv run python -m unittest discover -s tests -v</code></pre><button data-copy-code aria-label="Copy reproduction commands">Copy</button></div><p>Python and z3-solver versions, time limits, source hashes, formulas, statuses and runtime are included in the raw export.</p></details></div><div><h3>What this does not establish</h3><p>The English requirements were formalized by hand. Z3 checks those formulas; it cannot establish that they capture arbitrary human intent. No model, Dafny compiler or Lean prover was evaluated.</p><details><summary>Read the remaining limits</summary><p>Twelve authored tasks, unbounded mathematical integers, no heap or array reasoning, and no held-out evaluation. No source benchmark labels were audited. A changed contract can still be useful under another requirement.</p><p>Four square-root totality checks returned UNKNOWN at the five-second limit. Those cases’ four equivalence queries resolved, but totality was not established by this run. Thirteen candidates have a legal input with no output satisfying their guarantee.</p><p>The independent interpreter verified 71 domain/behavior assignments and found bounded witnesses for all 58 changed rows over [−2,2]. Finite enumeration does not prove equivalence outside that range.</p></details><details><summary>Research sources and attribution</summary><p>Motivated by <a href="https://arxiv.org/abs/2610.17358v1">claimcheck: Measuring and Improving Specification Faithfulness</a>, by Martin Amster, One An, Holly Baker, Fernanda Graciolli, Simon Henniger and Nada Amin. See the paper’s limitations and equivalent-mutation discussion.</p><p><a href="https://github.com/metareflection/claimcheck">Upstream code</a> was inspected for context; this study is independently implemented. These are authored fixtures, not the paper’s 3,234 rows. <a href="https://github.com/Z3Prover/z3">Z3</a> supplies the solver.</p></details></div></div><div class="downloads"><a href="https://github.com/Harsh23Kashyap/contract-witness-study">Code and research<span class="caption">Protocol, tests and reproduction instructions</span></a><a href="./downloads/study.json" download>Raw results<span class="caption">101 contracts, statuses, assignments and timings</span></a><a href="./downloads/source.zip" download>Download the study<span class="caption">Code, protocol, findings and validation</span></a></div></section>
+<section class="next wrap" aria-labelledby="next-heading"><h2 id="next-heading">Could a witness help a judge?</h2><div><p>The next experiment is to give a faithfulness judge a distinguishing assignment alongside a mutation, using real benchmark artifacts with known references. That experiment has not been run.</p><p>I’d like to help with a small specification-audit, evaluation or tooling task in this area.</p><a class="text-link" href="mailto:harsh.kashyap2001@gmail.com?subject=Contract%20Witness%20study">Write to Harsh</a></div></section>
+<footer class="footer wrap"><p>Harsh Kashyap. Independent study, with Codex assistance.<br>No Harvard or Midspiral affiliation or endorsement implied.<br>Implementation: MIT. Fonts: SIL Open Font License.</p><a href="./downloads/sources.md">Sources and revisions</a></footer>
+</main><div
+  id="ui-edit-bar"
+  style="
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10000;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    flex-direction: column;
+    gap: 8px;
+    font-family: &quot;Libre Franklin&quot;, sans-serif;
+    box-shadow:
+      0 1px 3px rgba(0, 0, 0, 0.08),
+      0 4px 12px rgba(0, 0, 0, 0.04);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  "
+>
+  <div
+    style="display: flex; align-items: center; justify-content: space-between"
+  >
+    <div style="display: flex; align-items: center; gap: 10px">
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#286348"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+      </svg>
+      <span
+        style="
+          color: #1a2b3d;
+          font-size: calc(13px * var(--font-scale));
+          font-weight: 600;
+        "
+        >Edit Mode</span
+      >
+      <span style="color: #6b7b8d; font-size: calc(12px * var(--font-scale))"
+        >Click any text to edit directly</span
+      >
+    </div>
+    <div style="display: flex; gap: 6px">
+      <button
+        onclick="openSourceEditor()"
+        style="
+          padding: 5px 12px;
+          border-radius: 6px;
+          border: 1px solid #e5e7eb;
+          font-size: calc(12px * var(--font-scale));
+          font-weight: 600;
+          cursor: pointer;
+          background: #ffffff;
+          color: #374151;
+        "
+      >
+        Source
+      </button>
+      <button
+        onclick="saveEdits()"
+        style="
+          padding: 5px 12px;
+          border-radius: 6px;
+          border: none;
+          font-size: calc(12px * var(--font-scale));
+          font-weight: 600;
+          cursor: pointer;
+          background: #286348;
+          color: #ffffff;
+        "
+      >
+        Save
+      </button>
+      <button
+        onclick="downloadEdits()"
+        style="
+          padding: 5px 12px;
+          border-radius: 6px;
+          border: none;
+          font-size: calc(12px * var(--font-scale));
+          font-weight: 600;
+          cursor: pointer;
+          background: #286348;
+          color: #ffffff;
+        "
+      >
+        Download
+      </button>
+      <button
+        onclick="cancelEdits()"
+        style="
+          padding: 5px 12px;
+          border-radius: 6px;
+          border: 1px solid #e5e7eb;
+          font-size: calc(12px * var(--font-scale));
+          font-weight: 600;
+          cursor: pointer;
+          background: #ffffff;
+          color: #374151;
+        "
+      >
+        Cancel
+      </button>
+    </div>
+  </div>
+  <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap">
+    <button
+      onclick="document.execCommand('undo')"
+      title="Undo"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <path d="M3 7v6h6" />
+        <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" />
+      </svg>
+    </button>
+    <button
+      onclick="document.execCommand('redo')"
+      title="Redo"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <path d="M21 7v6h-6" />
+        <path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13" />
+      </svg>
+    </button>
+    <div
+      style="
+        width: 1px;
+        height: 20px;
+        background: rgba(0, 0, 0, 0.1);
+        margin: 0 4px;
+      "
+    ></div>
+    <button
+      onclick="document.execCommand('bold')"
+      title="Bold"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        font-weight: 600;
+        font-size: calc(14px * var(--font-scale));
+      "
+    >
+      B
+    </button>
+    <button
+      onclick="document.execCommand('italic')"
+      title="Italic"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        font-style: italic;
+        font-size: calc(14px * var(--font-scale));
+        font-family: serif;
+      "
+    >
+      I
+    </button>
+    <div
+      style="
+        width: 1px;
+        height: 20px;
+        background: rgba(0, 0, 0, 0.1);
+        margin: 0 4px;
+      "
+    ></div>
+    <button
+      onclick="changeFontSize(-2)"
+      title="Decrease font size (selected text)"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        font-size: calc(11px * var(--font-scale));
+        font-weight: 600;
+      "
+    >
+      A-
+    </button>
+    <button
+      onclick="changeFontSize(2)"
+      title="Increase font size (selected text)"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        font-size: calc(16px * var(--font-scale));
+        font-weight: 600;
+      "
+    >
+      A+
+    </button>
+    <div
+      style="
+        width: 1px;
+        height: 20px;
+        background: rgba(0, 0, 0, 0.1);
+        margin: 0 4px;
+      "
+    ></div>
+    <button
+      onclick="document.execCommand('justifyLeft')"
+      title="Align left"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+      >
+        <path d="M3 6h18M3 12h12M3 18h16" />
+      </svg>
+    </button>
+    <button
+      onclick="document.execCommand('justifyCenter')"
+      title="Align center"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+      >
+        <path d="M3 6h18M6 12h12M4 18h16" />
+      </svg>
+    </button>
+    <button
+      onclick="document.execCommand('justifyRight')"
+      title="Align right"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+      >
+        <path d="M3 6h18M9 12h12M5 18h16" />
+      </svg>
+    </button>
+    <div
+      style="
+        width: 1px;
+        height: 20px;
+        background: rgba(0, 0, 0, 0.1);
+        margin: 0 4px;
+      "
+    ></div>
+    <div style="position: relative; display: inline-block">
+      <button
+        onclick="togglePanel('text-color-panel')"
+        title="Text color"
+        style="
+          width: 28px;
+          height: 28px;
+          border: none;
+          border-radius: 6px;
+          background: rgba(0, 0, 0, 0.04);
+          cursor: pointer;
+          color: #374151;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-direction: column;
+          gap: 1px;
+        "
+      >
+        <span
+          style="
+            font-size: calc(13px * var(--font-scale));
+            font-weight: 600;
+            line-height: 1;
+          "
+          >A</span
+        >
+        <div
+          style="
+            width: 14px;
+            height: 3px;
+            background: linear-gradient(90deg, #ff3b30, #286348, #286348);
+            border-radius: 1px;
+          "
+        ></div>
+      </button>
+      <div
+        id="text-color-panel"
+        style="
+          display: none;
+          position: absolute;
+          top: 32px;
+          left: 0;
+          background: #ffffff;
+          border-radius: 8px;
+          padding: 8px;
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+          border: 1px solid rgba(0, 0, 0, 0.08);
+          z-index: 10001;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 4px;
+        "
+      >
+        <button
+          onclick="applyColor('#1A2B3D')"
+          aria-label="Text color #1A2B3D"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            background: #1a2b3d;
+            cursor: pointer;
+          "
+        ></button>
+        <button
+          onclick="applyColor('#286348')"
+          aria-label="Text color #286348"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            background: #286348;
+            cursor: pointer;
+          "
+        ></button>
+        <button
+          onclick="applyColor('#286348')"
+          aria-label="Text color #286348"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            background: #286348;
+            cursor: pointer;
+          "
+        ></button>
+        <button
+          onclick="applyColor('#FF9500')"
+          aria-label="Text color #FF9500"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            background: #ff9500;
+            cursor: pointer;
+          "
+        ></button>
+        <button
+          onclick="applyColor('#FF3B30')"
+          aria-label="Text color #FF3B30"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            background: #ff3b30;
+            cursor: pointer;
+          "
+        ></button>
+        <button
+          onclick="applyColor('#AF52DE')"
+          aria-label="Text color #AF52DE"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            background: #af52de;
+            cursor: pointer;
+          "
+        ></button>
+        <button
+          onclick="applyColor('#6B7B8D')"
+          aria-label="Text color #6B7B8D"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            background: #6b7b8d;
+            cursor: pointer;
+          "
+        ></button>
+        <button
+          onclick="applyColor('#FFFFFF')"
+          aria-label="Text color #FFFFFF"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #555;
+            background: #ffffff;
+            cursor: pointer;
+          "
+        ></button>
+      </div>
+    </div>
+    <div style="position: relative; display: inline-block">
+      <button
+        onclick="togglePanel('bg-color-panel')"
+        title="Background color"
+        style="
+          width: 28px;
+          height: 28px;
+          border: none;
+          border-radius: 6px;
+          background: rgba(0, 0, 0, 0.04);
+          cursor: pointer;
+          color: #374151;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        "
+      >
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <path d="M3 9h18" />
+        </svg>
+      </button>
+      <div
+        id="bg-color-panel"
+        style="
+          display: none;
+          position: absolute;
+          top: 32px;
+          left: 0;
+          background: #ffffff;
+          border-radius: 8px;
+          padding: 8px;
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+          z-index: 10001;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 4px;
+        "
+      >
+        <button
+          onclick="applyBgColor('#E8F4FD')"
+          aria-label="Background color #E8F4FD"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #286348;
+            background: #e8f4fd;
+            cursor: pointer;
+          "
+        ></button>
+        <button
+          onclick="applyBgColor('#E8FFF5')"
+          aria-label="Background color #E8FFF5"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #286348;
+            background: #e8fff5;
+            cursor: pointer;
+          "
+        ></button>
+        <button
+          onclick="applyBgColor('#FFF8E1')"
+          aria-label="Background color #FFF8E1"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #ff9500;
+            background: #fff8e1;
+            cursor: pointer;
+          "
+        ></button>
+        <button
+          onclick="applyBgColor('#FFF0F1')"
+          aria-label="Background color #FFF0F1"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #ff3b30;
+            background: #fff0f1;
+            cursor: pointer;
+          "
+        ></button>
+        <button
+          onclick="applyBgColor('#F3EEFF')"
+          aria-label="Background color #F3EEFF"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #af52de;
+            background: #f3eeff;
+            cursor: pointer;
+          "
+        ></button>
+        <button
+          onclick="applyBgColor('#F5F6F8')"
+          aria-label="Background color #F5F6F8"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #9ca3af;
+            background: #f5f6f8;
+            cursor: pointer;
+          "
+        ></button>
+        <button
+          onclick="applyBgColor('#FFFFFF')"
+          aria-label="Background color #FFFFFF"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #d1d5db;
+            background: #ffffff;
+            cursor: pointer;
+          "
+        ></button>
+        <button
+          onclick="applyBgColor('transparent')"
+          aria-label="Background color transparent"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #555;
+            background: repeating-conic-gradient(
+                #555 0% 25%,
+                transparent 0% 50%
+              )
+              50%/8px 8px;
+            cursor: pointer;
+          "
+          title="None"
+        ></button>
+      </div>
+    </div>
+    <div
+      style="
+        width: 1px;
+        height: 20px;
+        background: rgba(0, 0, 0, 0.1);
+        margin: 0 4px;
+      "
+    ></div>
+    <select
+      onchange="applyFont(this.value);this.selectedIndex=0;"
+      aria-label="Font family"
+      style="
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.06);
+        color: #cdd6f4;
+        font-size: calc(12px * var(--font-scale));
+        padding: 0 8px;
+        cursor: pointer;
+        outline: none;
+      "
+    >
+      <option value="" disabled selected>Font</option>
+      <option value="'Helvetica Neue',Helvetica,Arial,sans-serif">
+        System
+      </option>
+      <option value="'SF Mono',SFMono-Regular,Menlo,monospace">Mono</option>
+      <option value="Georgia,'Times New Roman',serif">Serif</option>
+    </select>
+    <div
+      style="
+        width: 1px;
+        height: 20px;
+        background: rgba(0, 0, 0, 0.1);
+        margin: 0 4px;
+      "
+    ></div>
+    <div style="position: relative; display: inline-block">
+      <button
+        onclick="togglePanel('badge-panel')"
+        title="Insert badge"
+        style="
+          height: 28px;
+          border: none;
+          border-radius: 6px;
+          background: rgba(0, 0, 0, 0.04);
+          cursor: pointer;
+          color: #374151;
+          padding: 0 8px;
+          font-size: calc(11px * var(--font-scale));
+          font-weight: 600;
+          display: flex;
+          align-items: center;
+          gap: 4px;
+        "
+      >
+        <svg
+          width="12"
+          height="12"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+        >
+          <path d="M12 5v14M5 12h14" /></svg
+        >Badge
+      </button>
+      <div
+        id="badge-panel"
+        style="
+          display: none;
+          position: absolute;
+          top: 32px;
+          left: 0;
+          background: #ffffff;
+          border-radius: 8px;
+          padding: 8px;
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+          z-index: 10001;
+          flex-direction: column;
+          gap: 4px;
+          min-width: 120px;
+        "
+      >
+        <button
+          onclick="insertBadge('NEW','#286348')"
+          style="
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            cursor: pointer;
+            background: #286348;
+            color: #fff;
+            font-size: calc(11px * var(--font-scale));
+            font-weight: 600;
+          "
+        >
+          NEW
+        </button>
+        <button
+          onclick="insertBadge('WIP','#1A2B3D')"
+          style="
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            cursor: pointer;
+            background: #1a2b3d;
+            color: #fff;
+            font-size: calc(11px * var(--font-scale));
+            font-weight: 600;
+          "
+        >
+          WIP
+        </button>
+        <button
+          onclick="insertBadge('DONE','#286348')"
+          style="
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            cursor: pointer;
+            background: #286348;
+            color: #fff;
+            font-size: calc(11px * var(--font-scale));
+            font-weight: 600;
+          "
+        >
+          DONE
+        </button>
+        <button
+          onclick="insertBadge('CRITICAL','#FF3B30')"
+          style="
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            cursor: pointer;
+            background: #ff3b30;
+            color: #fff;
+            font-size: calc(11px * var(--font-scale));
+            font-weight: 600;
+          "
+        >
+          CRITICAL
+        </button>
+        <button
+          onclick="insertBadge('REVIEW','#AF52DE')"
+          style="
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            cursor: pointer;
+            background: #af52de;
+            color: #fff;
+            font-size: calc(11px * var(--font-scale));
+            font-weight: 600;
+          "
+        >
+          REVIEW
+        </button>
+      </div>
+    </div>
+    <div
+      style="
+        width: 1px;
+        height: 20px;
+        background: rgba(0, 0, 0, 0.1);
+        margin: 0 4px;
+      "
+    ></div>
+    <button
+      onclick="duplicateBlock()"
+      title="Duplicate block"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <rect x="9" y="9" width="13" height="13" rx="2" />
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+      </svg>
+    </button>
+    <button
+      onclick="deleteBlock()"
+      title="Delete block"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.06);
+        cursor: pointer;
+        color: #ff6b6b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <path
+          d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+        />
+      </svg>
+    </button>
+    <div
+      style="
+        width: 1px;
+        height: 20px;
+        background: rgba(0, 0, 0, 0.1);
+        margin: 0 4px;
+      "
+    ></div>
+    <div style="position: relative; display: inline-block">
+      <button
+        onclick="togglePanel('border-panel')"
+        title="Border &amp; radius"
+        style="
+          height: 28px;
+          border: none;
+          border-radius: 6px;
+          background: rgba(0, 0, 0, 0.04);
+          cursor: pointer;
+          color: #374151;
+          padding: 0 8px;
+          font-size: calc(11px * var(--font-scale));
+          font-weight: 600;
+          display: flex;
+          align-items: center;
+          gap: 4px;
+        "
+      >
+        <svg
+          width="12"
+          height="12"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        >
+          <rect x="3" y="3" width="18" height="18" rx="4" /></svg
+        >Border
+      </button>
+      <div
+        id="border-panel"
+        style="
+          display: none;
+          position: absolute;
+          top: 32px;
+          right: 0;
+          background: #ffffff;
+          border-radius: 8px;
+          padding: 12px;
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+          z-index: 10001;
+          flex-direction: column;
+          gap: 8px;
+          min-width: 180px;
+        "
+      >
+        <label
+          style="
+            color: #cdd6f4;
+            font-size: calc(11px * var(--font-scale));
+            display: flex;
+            align-items: center;
+            gap: 8px;
+          "
+          >Border
+          <input
+            type="range"
+            min="0"
+            max="4"
+            value="0"
+            oninput="adjustBorder('width',this.value);this.nextElementSibling.textContent=this.value+'px'"
+            style="flex: 1; accent-color: #89b4fa"
+          /><span
+            style="
+              color: #6c7086;
+              font-size: calc(11px * var(--font-scale));
+              min-width: 24px;
+            "
+            >0px</span
+          ></label
+        >
+        <label
+          style="
+            color: #cdd6f4;
+            font-size: calc(11px * var(--font-scale));
+            display: flex;
+            align-items: center;
+            gap: 8px;
+          "
+          >Radius
+          <input
+            type="range"
+            min="0"
+            max="20"
+            value="0"
+            oninput="adjustBorder('radius',this.value);this.nextElementSibling.textContent=this.value+'px'"
+            style="flex: 1; accent-color: #89b4fa"
+          /><span
+            style="
+              color: #6c7086;
+              font-size: calc(11px * var(--font-scale));
+              min-width: 24px;
+            "
+            >0px</span
+          ></label
+        >
+        <div style="display: flex; gap: 4px; margin-top: 4px">
+          <button
+            onclick="adjustBorder('color','#1A2B3D')"
+            aria-label="Border color #1A2B3D"
+            style="
+              width: 20px;
+              height: 20px;
+              border-radius: 50%;
+              border: none;
+              background: #1a2b3d;
+              cursor: pointer;
+            "
+          ></button>
+          <button
+            onclick="adjustBorder('color','#286348')"
+            aria-label="Border color #286348"
+            style="
+              width: 20px;
+              height: 20px;
+              border-radius: 50%;
+              border: none;
+              background: #286348;
+              cursor: pointer;
+            "
+          ></button>
+          <button
+            onclick="adjustBorder('color','#D1D5DB')"
+            aria-label="Border color #D1D5DB"
+            style="
+              width: 20px;
+              height: 20px;
+              border-radius: 50%;
+              border: none;
+              background: #d1d5db;
+              cursor: pointer;
+            "
+          ></button>
+          <button
+            onclick="adjustBorder('color','#FF3B30')"
+            aria-label="Border color #FF3B30"
+            style="
+              width: 20px;
+              height: 20px;
+              border-radius: 50%;
+              border: none;
+              background: #ff3b30;
+              cursor: pointer;
+            "
+          ></button>
+        </div>
+      </div>
+    </div>
+    <div
+      style="
+        width: 1px;
+        height: 20px;
+        background: rgba(0, 0, 0, 0.1);
+        margin: 0 4px;
+      "
+    ></div>
+    <button
+      onclick="document.execCommand('underline')"
+      title="Underline (Ctrl+U)"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        font-size: calc(14px * var(--font-scale));
+        text-decoration: underline;
+        font-weight: 600;
+      "
+    >
+      U
+    </button>
+    <button
+      onclick="document.execCommand('strikethrough')"
+      title="Strikethrough"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        font-size: calc(14px * var(--font-scale));
+        text-decoration: line-through;
+        font-weight: 600;
+      "
+    >
+      S
+    </button>
+    <div
+      style="
+        width: 1px;
+        height: 20px;
+        background: rgba(0, 0, 0, 0.1);
+        margin: 0 4px;
+      "
+    ></div>
+    <select
+      onchange="applyHeading(this.value);this.selectedIndex=0;"
+      title="Heading level"
+      style="
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.06);
+        color: #cdd6f4;
+        font-size: calc(12px * var(--font-scale));
+        padding: 0 8px;
+        cursor: pointer;
+        outline: none;
+      "
+    >
+      <option value="" disabled selected>H</option>
+      <option value="p">Paragraph</option>
+      <option value="h1">H1</option>
+      <option value="h2">H2</option>
+      <option value="h3">H3</option>
+      <option value="h4">H4</option>
+    </select>
+    <div
+      style="
+        width: 1px;
+        height: 20px;
+        background: rgba(0, 0, 0, 0.1);
+        margin: 0 4px;
+      "
+    ></div>
+    <button
+      onclick="insertLink()"
+      title="Insert link (Ctrl+K)"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+        <path
+          d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
+        />
+      </svg>
+    </button>
+    <button
+      onclick="document.execCommand('insertUnorderedList')"
+      title="Bullet list"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <line x1="9" y1="6" x2="20" y2="6" />
+        <line x1="9" y1="12" x2="20" y2="12" />
+        <line x1="9" y1="18" x2="20" y2="18" />
+        <circle cx="4" cy="6" r="1.5" fill="currentColor" />
+        <circle cx="4" cy="12" r="1.5" fill="currentColor" />
+        <circle cx="4" cy="18" r="1.5" fill="currentColor" />
+      </svg>
+    </button>
+    <button
+      onclick="document.execCommand('insertOrderedList')"
+      title="Numbered list"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <line x1="10" y1="6" x2="20" y2="6" />
+        <line x1="10" y1="12" x2="20" y2="12" />
+        <line x1="10" y1="18" x2="20" y2="18" />
+        <text
+          x="2"
+          y="8"
+          font-size="7"
+          fill="currentColor"
+          stroke="none"
+          font-weight="700"
+        >
+          1
+        </text>
+        <text
+          x="2"
+          y="14"
+          font-size="7"
+          fill="currentColor"
+          stroke="none"
+          font-weight="700"
+        >
+          2
+        </text>
+        <text
+          x="2"
+          y="20"
+          font-size="7"
+          fill="currentColor"
+          stroke="none"
+          font-weight="700"
+        >
+          3
+        </text>
+      </svg>
+    </button>
+    <button
+      onclick="document.execCommand('insertHTML',false,'<hr style=&quot;border:none;border-top:2px solid #E5E7EB;margin:16px 0;&quot;>')"
+      title="Insert divider"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+      >
+        <path d="M3 12h18" />
+      </svg>
+    </button>
+    <button
+      onclick="cycleTextTransform()"
+      title="Text transform (UPPER / lower / Capitalize)"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        font-size: calc(12px * var(--font-scale));
+        font-weight: 600;
+      "
+    >
+      Aa
+    </button>
+  </div>
+</div>
+<dialog
+  id="ui-editor-modal"
+  aria-label="Edit page source"
+  style="
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    font-family: &quot;Libre Franklin&quot;, sans-serif;
+  "
+>
+  <div
+    style="
+      position: absolute;
+      inset: 16px;
+      background: #1e1e2e;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+    "
+  >
+    <div
+      style="
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        background: #181825;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      "
+    >
+      <div style="display: flex; gap: 2px">
+        <button
+          onclick="switchEditorTab('content')"
+          id="tab-content"
+          style="
+            padding: 6px 14px;
+            border-radius: 6px;
+            border: none;
+            font-size: calc(13px * var(--font-scale));
+            font-weight: 600;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.1);
+            color: #cdd6f4;
+          "
+        >
+          Content
+        </button>
+        <button
+          onclick="switchEditorTab('styles')"
+          id="tab-styles"
+          style="
+            padding: 6px 14px;
+            border-radius: 6px;
+            border: none;
+            font-size: calc(13px * var(--font-scale));
+            font-weight: 600;
+            cursor: pointer;
+            background: transparent;
+            color: #6c7086;
+          "
+        >
+          Styles
+        </button>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <button
+          onclick="saveSource()"
+          style="
+            padding: 6px 14px;
+            border-radius: 6px;
+            border: none;
+            font-size: calc(13px * var(--font-scale));
+            font-weight: 600;
+            cursor: pointer;
+            background: #a6e3a1;
+            color: #1e1e2e;
+          "
+        >
+          Apply
+        </button>
+        <button
+          onclick="closeSourceEditor()"
+          style="
+            padding: 6px 14px;
+            border-radius: 6px;
+            border: none;
+            font-size: calc(13px * var(--font-scale));
+            font-weight: 600;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.06);
+            color: #cdd6f4;
+          "
+        >
+          Back
+        </button>
+      </div>
+    </div>
+    <div style="flex: 1; position: relative; overflow: hidden">
+      <textarea
+        id="editor-area"
+        aria-label="Page source"
+        spellcheck="false"
+        style="
+          width: 100%;
+          height: 100%;
+          resize: none;
+          border: none;
+          outline: none;
+          padding: 16px 16px 16px 56px;
+          font-family:
+            &quot;SF Mono&quot;, SFMono-Regular, Menlo, Consolas, monospace;
+          font-size: calc(13px * var(--font-scale));
+          line-height: 1.6;
+          background: #1e1e2e;
+          color: #cdd6f4;
+          tab-size: 2;
+          white-space: pre;
+          overflow: auto;
+          box-sizing: border-box;
+        "
+      ></textarea>
+      <div
+        id="editor-lines"
+        style="
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 44px;
+          height: 100%;
+          padding: 16px 8px 16px 0;
+          text-align: right;
+          font-family:
+            &quot;SF Mono&quot;, SFMono-Regular, Menlo, Consolas, monospace;
+          font-size: calc(13px * var(--font-scale));
+          line-height: 1.6;
+          color: #45475a;
+          pointer-events: none;
+          overflow: hidden;
+          background: #181825;
+          border-right: 1px solid rgba(255, 255, 255, 0.05);
+          user-select: none;
+        "
+      ></div>
+    </div>
+  </div>
+</dialog>
+<div
+  id="ui-toolbar"
+  style="
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    background: rgba(0, 0, 0, 0.06);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 4px 6px;
+    border-radius: 100px;
+    font-family: &quot;Libre Franklin&quot;, sans-serif;
+    user-select: none;
+    cursor: grab;
+    touch-action: none;
+    transition:
+      bottom 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      top 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      left 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      right 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  "
+>
+  <button
+    onclick="adjSize(-0.1)"
+    style="
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    "
+    title="Smaller text"
+  >
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linecap="round"
+    >
+      <path d="M5 12h14" />
+    </svg>
+  </button>
+  <span
+    id="size-label"
+    style="
+      font-size: calc(11px * var(--font-scale));
+      font-weight: 600;
+      min-width: 32px;
+      text-align: center;
+      opacity: 1;
+      pointer-events: none;
+    "
+    >100%</span
+  >
+  <button
+    onclick="adjSize(0.1)"
+    style="
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    "
+    title="Larger text"
+  >
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linecap="round"
+    >
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+  </button>
+  <div
+    style="
+      width: 1px;
+      height: 16px;
+      background: currentColor;
+      opacity: 0.15;
+      margin: 0 2px;
+    "
+  ></div>
+  <button
+    onclick="openEditor()"
+    id="edit-btn"
+    style="
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    "
+    title="Edit page (Ctrl+E)"
+  >
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+      <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+    </svg>
+  </button>
+  <div
+    style="
+      width: 1px;
+      height: 16px;
+      background: currentColor;
+      opacity: 0.15;
+      margin: 0 2px;
+    "
+  ></div>
+  <div
+    style="
+      padding: 0 4px;
+      cursor: grab;
+      opacity: 0.3;
+      display: flex;
+      align-items: center;
+    "
+    title="Drag to reposition"
+  >
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+      <circle cx="6" cy="6" r="2" />
+      <circle cx="14" cy="6" r="2" />
+      <circle cx="6" cy="14" r="2" />
+      <circle cx="14" cy="14" r="2" />
+      <circle cx="6" cy="22" r="2" />
+      <circle cx="14" cy="22" r="2" />
+    </svg>
+  </div>
+</div>
+
+<script>
+  let fs = parseFloat(localStorage.getItem("ui-font-scale") || "1");
+  document.documentElement.style.setProperty("--font-scale", fs);
+  document.getElementById("size-label").textContent =
+    Math.round(fs * 100) + "%";
+
+  function adjSize(d) {
+    fs = Math.max(0.5, Math.min(2.5, +(fs + d).toFixed(1)));
+    document.documentElement.style.setProperty("--font-scale", fs);
+    document.getElementById("size-label").textContent =
+      Math.round(fs * 100) + "%";
+    localStorage.setItem("ui-font-scale", fs);
+    document.dispatchEvent(new Event("ui-font-scale"));
+  }
+
+  (function () {
+    const el = document.getElementById("ui-toolbar");
+    let dragging = false,
+      startX,
+      startY,
+      elX,
+      elY;
+    const M = 16;
+    const saved = JSON.parse(localStorage.getItem("ui-toolbar-pos") || "null");
+    if (saved) applyPos(saved);
+    function applyPos(p) {
+      el.style.transition = "none";
+      el.style.top = p.top != null ? p.top + "px" : "auto";
+      el.style.bottom = p.bottom != null ? p.bottom + "px" : "auto";
+      el.style.left = p.left != null ? p.left + "px" : "auto";
+      el.style.right = p.right != null ? p.right + "px" : "auto";
+      void el.offsetHeight;
+      el.style.transition = "";
+    }
+    function snapToCorner() {
+      const r = el.getBoundingClientRect();
+      const cx = r.left + r.width / 2,
+        cy = r.top + r.height / 2;
+      const pos = {};
+      if (cy < innerHeight / 2) {
+        pos.top = M;
+        pos.bottom = null;
+      } else {
+        pos.bottom = M;
+        pos.top = null;
+      }
+      if (cx < innerWidth / 2) {
+        pos.left = M;
+        pos.right = null;
+      } else {
+        pos.right = M;
+        pos.left = null;
+      }
+      el.style.transition =
+        "top 0.3s cubic-bezier(0.25,0.46,0.45,0.94), right 0.3s cubic-bezier(0.25,0.46,0.45,0.94), bottom 0.3s cubic-bezier(0.25,0.46,0.45,0.94), left 0.3s cubic-bezier(0.25,0.46,0.45,0.94)";
+      applyPos(pos);
+      localStorage.setItem("ui-toolbar-pos", JSON.stringify(pos));
+    }
+    el.addEventListener("pointerdown", function (e) {
+      if (e.target.closest("button")) return;
+      dragging = true;
+      el.style.cursor = "grabbing";
+      el.style.transition = "none";
+      const r = el.getBoundingClientRect();
+      startX = e.clientX;
+      startY = e.clientY;
+      elX = r.left;
+      elY = r.top;
+      el.setPointerCapture(e.pointerId);
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      el.style.top = elY + e.clientY - startY + "px";
+      el.style.bottom = "auto";
+      el.style.left = elX + e.clientX - startX + "px";
+      el.style.right = "auto";
+    });
+    window.addEventListener("pointerup", function () {
+      if (!dragging) return;
+      dragging = false;
+      el.style.cursor = "grab";
+      snapToCorner();
+    });
+  })();
+
+  let isEditing = false,
+    editSnapshot = "",
+    editStylesSnapshot = "",
+    editControls = [],
+    lastFocusedBlock = null;
+
+  function restoreEditControls(disable = false) {
+    for (const state of editControls) {
+      const control = document.getElementById(state.id);
+      if (!control) continue;
+      control.value = state.value;
+      if (state.checked !== undefined) control.checked = state.checked;
+      control.disabled = disable || state.disabled;
+    }
+  }
+
+  function openEditor() {
+    if (isEditing) {
+      cancelEdits();
+      return;
+    }
+    isEditing = true;
+    const content = document.getElementById("ui-content");
+    editSnapshot = content.innerHTML;
+    editStylesSnapshot = document.querySelector("head style").textContent;
+    editControls = [...content.querySelectorAll("input, select, textarea")].map(
+      (control) => ({
+        id: control.id,
+        value: control.value,
+        checked: control.checked,
+        disabled: control.disabled,
+      }),
+    );
+    restoreEditControls(true);
+    content.contentEditable = "true";
+    content.style.outline = "2px dashed rgba(166,227,161,0.3)";
+    content.style.outlineOffset = "-2px";
+    document.getElementById("ui-edit-bar").style.display = "flex";
+    document.getElementById("edit-btn").style.background =
+      "rgba(166,227,161,0.2)";
+    content.addEventListener("click", trackFocusedBlock);
+  }
+
+  function trackFocusedBlock(e) {
+    lastFocusedBlock = e.target.closest(
+      "div,section,article,li,tr,p,h1,h2,h3,h4,h5,h6",
+    );
+  }
+
+  function saveEdits() {
+    restoreEditControls();
+    const content = document.getElementById("ui-content");
+    content.contentEditable = "false";
+    content.style.outline = "";
+    content.style.outlineOffset = "";
+    content.removeEventListener("click", trackFocusedBlock);
+    document.getElementById("ui-edit-bar").style.display = "none";
+    document.getElementById("edit-btn").style.background = "transparent";
+    editSnapshot = "";
+    isEditing = false;
+    document.dispatchEvent(new Event("ui-content-restored"));
+    document.getElementById("edit-btn").focus({ preventScroll: true });
+  }
+
+  function cancelEdits() {
+    const content = document.getElementById("ui-content");
+    content.innerHTML = editSnapshot;
+    document.querySelector("head style").textContent = editStylesSnapshot;
+    restoreEditControls();
+    content.contentEditable = "false";
+    content.style.outline = "";
+    content.style.outlineOffset = "";
+    content.removeEventListener("click", trackFocusedBlock);
+    document.getElementById("ui-edit-bar").style.display = "none";
+    document.getElementById("edit-btn").style.background = "transparent";
+    isEditing = false;
+    document.dispatchEvent(new Event("ui-content-restored"));
+    document.getElementById("edit-btn").focus({ preventScroll: true });
+  }
+
+  function downloadEdits() {
+    const content = document.getElementById("ui-content");
+    const styleEl = document.querySelector("head style");
+    const html =
+      '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>' +
+      document.title +
+      "</title>\n<style>\n" +
+      (styleEl ? styleEl.textContent : "") +
+      "\n</style>\n</head>\n<body>\n" +
+      content.innerHTML +
+      "\n</body>\n</html>";
+    const blob = new Blob([html], { type: "text/html" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download =
+      (document.title || "page").replace(/[^a-z0-9-]/gi, "-").toLowerCase() +
+      ".html";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function togglePanel(id) {
+    const panel = document.getElementById(id);
+    const visible = panel.style.display !== "none";
+    document
+      .querySelectorAll('#ui-edit-bar [id$="-panel"]')
+      .forEach((p) => (p.style.display = "none"));
+    if (!visible)
+      panel.style.display =
+        id === "badge-panel" || id === "border-panel" ? "flex" : "grid";
+  }
+  document.addEventListener("click", (e) => {
+    if (
+      !e.target.closest('[id$="-panel"]') &&
+      !e.target.closest('[onclick*="togglePanel"]')
+    )
+      document
+        .querySelectorAll('#ui-edit-bar [id$="-panel"]')
+        .forEach((p) => (p.style.display = "none"));
+  });
+
+  function applyColor(hex) {
+    document.execCommand("foreColor", false, hex);
+    togglePanel("text-color-panel");
+  }
+  function applyBgColor(hex) {
+    document.execCommand("hiliteColor", false, hex);
+    togglePanel("bg-color-panel");
+  }
+  function applyFont(family) {
+    document.execCommand("fontName", false, family);
+  }
+  function applyHeading(tag) {
+    document.execCommand("formatBlock", false, "<" + tag + ">");
+  }
+
+  function insertLink() {
+    const url = prompt("Enter URL:");
+    if (url) document.execCommand("createLink", false, url);
+  }
+
+  function cycleTextTransform() {
+    const sel = window.getSelection();
+    if (!sel.rangeCount || sel.isCollapsed) return;
+    const text = sel.toString();
+    let transformed;
+    if (text === text.toLowerCase()) transformed = text.toUpperCase();
+    else if (text === text.toUpperCase())
+      transformed = text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+    else transformed = text.toLowerCase();
+    document.execCommand("insertText", false, transformed);
+  }
+
+  function changeFontSize(delta) {
+    const sel = window.getSelection();
+    if (!sel.rangeCount || sel.isCollapsed) return;
+    try {
+      const range = sel.getRangeAt(0);
+      const span = document.createElement("span");
+      const parent = sel.anchorNode.parentElement;
+      const current = parseFloat(getComputedStyle(parent).fontSize) || 16;
+      span.style.fontSize = Math.max(8, Math.min(120, current + delta)) + "px";
+      range.surroundContents(span);
+    } catch (e) {
+      // Fallback for cross-element selections: use execCommand fontSize
+      const size = delta > 0 ? "5" : "2";
+      document.execCommand("fontSize", false, size);
+    }
+  }
+
+  function insertBadge(text, color) {
+    const html =
+      '<span style="display:inline-block;font-size:calc(14px * var(--font-scale));font-weight:600;text-transform:uppercase;letter-spacing:0.08em;padding:2px 8px;border-radius:100px;background:' +
+      color +
+      ';color:#FFFFFF;">' +
+      text +
+      "</span>&nbsp;";
+    document.execCommand("insertHTML", false, html);
+    togglePanel("badge-panel");
+  }
+
+  function duplicateBlock() {
+    const block =
+      lastFocusedBlock || document.getSelection()?.anchorNode?.parentElement;
+    if (block && block.closest("#ui-content")) {
+      const clone = block.cloneNode(true);
+      block.parentNode.insertBefore(clone, block.nextSibling);
+    }
+  }
+
+  let deletedBlock = null;
+  function deleteBlock() {
+    const block =
+      lastFocusedBlock || document.getSelection()?.anchorNode?.parentElement;
+    if (
+      block &&
+      block.closest("#ui-content") &&
+      block !== document.getElementById("ui-content")
+    ) {
+      deletedBlock = {
+        el: block.cloneNode(true),
+        parent: block.parentNode,
+        next: block.nextSibling,
+      };
+      block.remove();
+    }
+  }
+
+  let borderTarget = null;
+  document
+    .getElementById("ui-content")
+    ?.addEventListener("click", function (e) {
+      if (isEditing)
+        borderTarget = e.target.closest(
+          "div,section,article,span,p,h1,h2,h3,h4,h5,h6,table,li",
+        );
+    });
+  function adjustBorder(prop, value) {
+    const el = borderTarget || lastFocusedBlock;
+    if (!el) return;
+    if (prop === "width")
+      el.style.border =
+        value + "px solid " + (el.style.borderColor || "#D1D5DB");
+    if (prop === "radius") el.style.borderRadius = value + "px";
+    if (prop === "color") el.style.borderColor = value;
+  }
+
+  let editorTab = "content",
+    editorContentCache = "",
+    editorStylesCache = "";
+
+  function openSourceEditor() {
+    const content = document.getElementById("ui-content");
+    const styleEl = document.querySelector("head style");
+    editorContentCache = content.innerHTML;
+    editorStylesCache = styleEl ? styleEl.textContent : "";
+    editorTab = "content";
+    document.getElementById("editor-area").value = editorContentCache;
+    updateEditorTabs();
+    updateLineNumbers();
+    const modal = document.getElementById("ui-editor-modal");
+    modal.style.display = "block";
+    modal.showModal();
+    document.getElementById("editor-area").focus();
+  }
+  function closeSourceEditor() {
+    const modal = document.getElementById("ui-editor-modal");
+    modal.close();
+    modal.style.display = "none";
+  }
+  function switchEditorTab(tab) {
+    const area = document.getElementById("editor-area");
+    if (editorTab === "content") editorContentCache = area.value;
+    else editorStylesCache = area.value;
+    editorTab = tab;
+    area.value = tab === "content" ? editorContentCache : editorStylesCache;
+    updateEditorTabs();
+    updateLineNumbers();
+  }
+  function updateEditorTabs() {
+    document.getElementById("tab-content").style.background =
+      editorTab === "content" ? "rgba(255,255,255,0.1)" : "transparent";
+    document.getElementById("tab-content").style.color =
+      editorTab === "content" ? "#CDD6F4" : "#6C7086";
+    document.getElementById("tab-styles").style.background =
+      editorTab === "styles" ? "rgba(255,255,255,0.1)" : "transparent";
+    document.getElementById("tab-styles").style.color =
+      editorTab === "styles" ? "#CDD6F4" : "#6C7086";
+  }
+  function updateLineNumbers() {
+    const area = document.getElementById("editor-area");
+    document.getElementById("editor-lines").innerHTML = Array.from(
+      { length: area.value.split("\n").length },
+      (_, i) => i + 1,
+    ).join("<br>");
+  }
+  function saveSource() {
+    const area = document.getElementById("editor-area");
+    if (editorTab === "content") editorContentCache = area.value;
+    else editorStylesCache = area.value;
+    document.getElementById("ui-content").innerHTML = editorContentCache;
+    const styleEl = document.querySelector("head style");
+    if (styleEl) styleEl.textContent = editorStylesCache;
+    restoreEditControls(isEditing);
+    closeSourceEditor();
+  }
+  document
+    .getElementById("editor-area")
+    .addEventListener("keydown", function (e) {
+      if (e.key === "Tab") {
+        e.preventDefault();
+        const s = this.selectionStart;
+        this.value =
+          this.value.substring(0, s) +
+          "  " +
+          this.value.substring(this.selectionEnd);
+        this.selectionStart = this.selectionEnd = s + 2;
+        updateLineNumbers();
+      }
+    });
+  document
+    .getElementById("editor-area")
+    .addEventListener("input", updateLineNumbers);
+  document
+    .getElementById("editor-area")
+    .addEventListener("scroll", function () {
+      document.getElementById("editor-lines").scrollTop = this.scrollTop;
+    });
+</script>
+<script>
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "e") {
+      e.preventDefault();
+      openEditor();
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key === "0") {
+      e.preventDefault();
+      fs = 1;
+      adjSize(0);
+    }
+    if (e.key === "Escape") {
+      if (document.getElementById("ui-editor-modal").style.display !== "none")
+        closeSourceEditor();
+      else if (isEditing) cancelEdits();
+    }
+  });
+  document.querySelectorAll("pre").forEach((pre) => {
+    const copy = document.createElement("button");
+    copy.textContent = "Copy";
+    copy.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(
+        pre.querySelector("code")?.textContent || pre.textContent,
+      );
+      copy.textContent = "Copied";
+      setTimeout(() => {
+        copy.textContent = "Copy";
+      }, 1500);
+    });
+    pre.before(copy);
+  });
+</script>
+<script id="study-data" type="application/json">{"study":"Contract Witness","date":"2026-11-28","provenance":"Fresh local Z3 checks on authored integer fixtures; no model calls or upstream benchmark rows","environment":{"python":"3.14.7","z3":"4.15.4","platform":"macOS-26.6-arm64-arm-64bit-Mach-O","timeout_ms":5000},"source_hashes":{"PROTOCOL.md":"fc8540a8543ee4b0dbba6cac8db40dea3dedcbb99bd792babeddfbd9713930fd","scripts/contracts.py":"5a963d5ca7c6549268017928fc033747cb699ce839fd8c6ceaf47093afbccb30","scripts/run_study.py":"08aa550863007c0c73c9c7e4f477e051283b0c2984532b3fa7a17a924630ae79"},"elapsed_seconds":3.599,"summary":{"tasks":12,"planned":108,"evaluated":101,"skipped":7,"classifications":{"equivalent":43,"changed":58},"by_operator":{"original":{"equivalent":12},"true-and":{"equivalent":12},"double-negation":{"equivalent":12},"drop-conjunct":{"changed":8,"equivalent":4},"bump-constant":{"changed":5,"equivalent":2},"tighten-boundary":{"changed":9,"equivalent":1},"negate":{"changed":12},"restrict-input":{"changed":12},"tautology":{"changed":12}},"domain_only_changes":12,"unresolved_queries":4,"outputless_candidates":13,"sat_witnesses":185},"skipped":[{"task":"maximum","operator":"bump-constant","reason":"No integer numeral in the postcondition"},{"task":"minimum","operator":"bump-constant","reason":"No integer numeral in the postcondition"},{"task":"clamp","operator":"bump-constant","reason":"No integer numeral in the postcondition"},{"task":"swap","operator":"bump-constant","reason":"No integer numeral in the postcondition"},{"task":"swap","operator":"tighten-boundary","reason":"No inclusive inequality in the postcondition"},{"task":"sum-difference","operator":"bump-constant","reason":"No integer numeral in the postcondition"},{"task":"sum-difference","operator":"tighten-boundary","reason":"No inclusive inequality in the postcondition"}],"rows":[{"id":"absolute--original","task":"absolute","title":"Absolute value","requirement":"Return the absolute value of x.","inputs":["x"],"outputs":["r"],"operator":"original","operator_label":"Original","pre":"True","post":"r >= 0 and (r == x or r == -x)","reference_pre":"True","reference_post":"r >= 0 and (r == x or r == -x)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.485},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"unsat","milliseconds":3.03},"missing_behavior":{"status":"unsat","milliseconds":0.526},"domain_satisfiable":{"status":"sat","milliseconds":0.306,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":11.63}}},{"id":"absolute--true-and","task":"absolute","title":"Absolute value","requirement":"Return the absolute value of x.","inputs":["x"],"outputs":["r"],"operator":"true-and","operator_label":"Conjoin True","pre":"True","post":"(r >= 0 and (r == x or r == -x)) and True","reference_pre":"True","reference_post":"r >= 0 and (r == x or r == -x)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.029},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"unsat","milliseconds":0.567},"missing_behavior":{"status":"unsat","milliseconds":0.541},"domain_satisfiable":{"status":"sat","milliseconds":0.051,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":1.169}}},{"id":"absolute--double-negation","task":"absolute","title":"Absolute value","requirement":"Return the absolute value of x.","inputs":["x"],"outputs":["r"],"operator":"double-negation","operator_label":"Double negation","pre":"True","post":"not (not (r >= 0 and (r == x or r == -x)))","reference_pre":"True","reference_post":"r >= 0 and (r == x or r == -x)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.029},"domain_gain":{"status":"unsat","milliseconds":0.027},"extra_behavior":{"status":"unsat","milliseconds":0.547},"missing_behavior":{"status":"unsat","milliseconds":0.576},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.792}}},{"id":"absolute--drop-conjunct","task":"absolute","title":"Absolute value","requirement":"Return the absolute value of x.","inputs":["x"],"outputs":["r"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","pre":"True","post":"r == x or r == -x","reference_pre":"True","reference_post":"r >= 0 and (r == x or r == -x)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.028},"domain_gain":{"status":"unsat","milliseconds":0.019},"extra_behavior":{"status":"sat","milliseconds":1.535,"witness":{"x":-1,"r":-1},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.481},"domain_satisfiable":{"status":"sat","milliseconds":0.025,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.118}}},{"id":"absolute--bump-constant","task":"absolute","title":"Absolute value","requirement":"Return the absolute value of x.","inputs":["x"],"outputs":["r"],"operator":"bump-constant","operator_label":"Bump a numeral","pre":"True","post":"r >= 1 and (r == x or r == -x)","reference_pre":"True","reference_post":"r >= 0 and (r == x or r == -x)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.027},"domain_gain":{"status":"unsat","milliseconds":0.017},"extra_behavior":{"status":"unsat","milliseconds":0.667},"missing_behavior":{"status":"sat","milliseconds":0.63,"witness":{"x":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.02,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":1.017,"witness":{"x":0},"witness_verified":true}}},{"id":"absolute--tighten-boundary","task":"absolute","title":"Absolute value","requirement":"Return the absolute value of x.","inputs":["x"],"outputs":["r"],"operator":"tighten-boundary","operator_label":"Tighten a boundary","pre":"True","post":"r > 0 and (r == x or r == -x)","reference_pre":"True","reference_post":"r >= 0 and (r == x or r == -x)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.02},"domain_gain":{"status":"unsat","milliseconds":0.016},"extra_behavior":{"status":"unsat","milliseconds":0.711},"missing_behavior":{"status":"sat","milliseconds":0.585,"witness":{"x":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.021,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":0.815,"witness":{"x":0},"witness_verified":true}}},{"id":"absolute--negate","task":"absolute","title":"Absolute value","requirement":"Return the absolute value of x.","inputs":["x"],"outputs":["r"],"operator":"negate","operator_label":"Negate the guarantee","pre":"True","post":"not (r >= 0 and (r == x or r == -x))","reference_pre":"True","reference_post":"r >= 0 and (r == x or r == -x)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.018},"extra_behavior":{"status":"sat","milliseconds":0.778,"witness":{"x":-1,"r":-1},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":0.721,"witness":{"x":1,"r":1},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.02,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.125}}},{"id":"absolute--restrict-input","task":"absolute","title":"Absolute value","requirement":"Return the absolute value of x.","inputs":["x"],"outputs":["r"],"operator":"restrict-input","operator_label":"Restrict an input","pre":"(True) and x == 0","post":"r >= 0 and (r == x or r == -x)","reference_pre":"True","reference_post":"r >= 0 and (r == x or r == -x)","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":0.841,"witness":{"x":1,"r":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.019},"extra_behavior":{"status":"unsat","milliseconds":0.547},"missing_behavior":{"status":"unsat","milliseconds":0.528},"domain_satisfiable":{"status":"sat","milliseconds":0.54,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.11}}},{"id":"absolute--tautology","task":"absolute","title":"Absolute value","requirement":"Return the absolute value of x.","inputs":["x"],"outputs":["r"],"operator":"tautology","operator_label":"Replace with True","pre":"True","post":"True","reference_pre":"True","reference_post":"r >= 0 and (r == x or r == -x)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.02},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"sat","milliseconds":0.732,"witness":{"x":-1,"r":-1},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.023},"domain_satisfiable":{"status":"sat","milliseconds":0.022,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.019}}},{"id":"maximum--original","task":"maximum","title":"Maximum","requirement":"Return the larger of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"original","operator_label":"Original","pre":"True","post":"r >= x and r >= y and (r == x or r == y)","reference_pre":"True","reference_post":"r >= x and r >= y and (r == x or r == y)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.019},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"unsat","milliseconds":0.552},"missing_behavior":{"status":"unsat","milliseconds":0.535},"domain_satisfiable":{"status":"sat","milliseconds":0.019,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":1.303}}},{"id":"maximum--true-and","task":"maximum","title":"Maximum","requirement":"Return the larger of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"true-and","operator_label":"Conjoin True","pre":"True","post":"(r >= x and r >= y and (r == x or r == y)) and True","reference_pre":"True","reference_post":"r >= x and r >= y and (r == x or r == y)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.032},"domain_gain":{"status":"unsat","milliseconds":0.023},"extra_behavior":{"status":"unsat","milliseconds":0.493},"missing_behavior":{"status":"unsat","milliseconds":0.47},"domain_satisfiable":{"status":"sat","milliseconds":0.026,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":1.083}}},{"id":"maximum--double-negation","task":"maximum","title":"Maximum","requirement":"Return the larger of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"double-negation","operator_label":"Double negation","pre":"True","post":"not (not (r >= x and r >= y and (r == x or r == y)))","reference_pre":"True","reference_post":"r >= x and r >= y and (r == x or r == y)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.023},"domain_gain":{"status":"unsat","milliseconds":0.019},"extra_behavior":{"status":"unsat","milliseconds":0.551},"missing_behavior":{"status":"unsat","milliseconds":0.539},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.823}}},{"id":"maximum--drop-conjunct","task":"maximum","title":"Maximum","requirement":"Return the larger of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","pre":"True","post":"r >= y and (r == x or r == y)","reference_pre":"True","reference_post":"r >= x and r >= y and (r == x or r == y)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.024},"domain_gain":{"status":"unsat","milliseconds":0.016},"extra_behavior":{"status":"sat","milliseconds":1.718,"witness":{"x":1,"y":0,"r":0},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.488},"domain_satisfiable":{"status":"sat","milliseconds":0.02,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.498}}},{"id":"maximum--tighten-boundary","task":"maximum","title":"Maximum","requirement":"Return the larger of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"tighten-boundary","operator_label":"Tighten a boundary","pre":"True","post":"r > x and r >= y and (r == x or r == y)","reference_pre":"True","reference_post":"r >= x and r >= y and (r == x or r == y)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.026},"domain_gain":{"status":"unsat","milliseconds":0.017},"extra_behavior":{"status":"unsat","milliseconds":0.659},"missing_behavior":{"status":"sat","milliseconds":0.71,"witness":{"x":0,"y":-1,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.019,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":0.625,"witness":{"x":1,"y":1},"witness_verified":true}}},{"id":"maximum--negate","task":"maximum","title":"Maximum","requirement":"Return the larger of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"negate","operator_label":"Negate the guarantee","pre":"True","post":"not (r >= x and r >= y and (r == x or r == y))","reference_pre":"True","reference_post":"r >= x and r >= y and (r == x or r == y)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.021},"domain_gain":{"status":"unsat","milliseconds":0.017},"extra_behavior":{"status":"sat","milliseconds":0.788,"witness":{"x":-1,"y":-1,"r":0},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":0.755,"witness":{"x":-1,"y":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.02,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":1.413}}},{"id":"maximum--restrict-input","task":"maximum","title":"Maximum","requirement":"Return the larger of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"restrict-input","operator_label":"Restrict an input","pre":"(True) and x == 0","post":"r >= x and r >= y and (r == x or r == y)","reference_pre":"True","reference_post":"r >= x and r >= y and (r == x or r == y)","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":0.642,"witness":{"x":1,"y":0,"r":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.022},"extra_behavior":{"status":"unsat","milliseconds":0.545},"missing_behavior":{"status":"unsat","milliseconds":0.535},"domain_satisfiable":{"status":"sat","milliseconds":0.526,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.74}}},{"id":"maximum--tautology","task":"maximum","title":"Maximum","requirement":"Return the larger of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"tautology","operator_label":"Replace with True","pre":"True","post":"True","reference_pre":"True","reference_post":"r >= x and r >= y and (r == x or r == y)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.021},"domain_gain":{"status":"unsat","milliseconds":0.016},"extra_behavior":{"status":"sat","milliseconds":0.696,"witness":{"x":-1,"y":-1,"r":0},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.02},"domain_satisfiable":{"status":"sat","milliseconds":0.017,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.017}}},{"id":"minimum--original","task":"minimum","title":"Minimum","requirement":"Return the smaller of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"original","operator_label":"Original","pre":"True","post":"r \u003c= x and r \u003c= y and (r == x or r == y)","reference_pre":"True","reference_post":"r \u003c= x and r \u003c= y and (r == x or r == y)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.02},"domain_gain":{"status":"unsat","milliseconds":0.016},"extra_behavior":{"status":"unsat","milliseconds":0.562},"missing_behavior":{"status":"unsat","milliseconds":0.524},"domain_satisfiable":{"status":"sat","milliseconds":0.017,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.636}}},{"id":"minimum--true-and","task":"minimum","title":"Minimum","requirement":"Return the smaller of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"true-and","operator_label":"Conjoin True","pre":"True","post":"(r \u003c= x and r \u003c= y and (r == x or r == y)) and True","reference_pre":"True","reference_post":"r \u003c= x and r \u003c= y and (r == x or r == y)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.023},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"unsat","milliseconds":0.479},"missing_behavior":{"status":"unsat","milliseconds":0.496},"domain_satisfiable":{"status":"sat","milliseconds":0.019,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.634}}},{"id":"minimum--double-negation","task":"minimum","title":"Minimum","requirement":"Return the smaller of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"double-negation","operator_label":"Double negation","pre":"True","post":"not (not (r \u003c= x and r \u003c= y and (r == x or r == y)))","reference_pre":"True","reference_post":"r \u003c= x and r \u003c= y and (r == x or r == y)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.024},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"unsat","milliseconds":0.467},"missing_behavior":{"status":"unsat","milliseconds":0.46},"domain_satisfiable":{"status":"sat","milliseconds":0.026,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.638}}},{"id":"minimum--drop-conjunct","task":"minimum","title":"Minimum","requirement":"Return the smaller of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","pre":"True","post":"r \u003c= y and (r == x or r == y)","reference_pre":"True","reference_post":"r \u003c= x and r \u003c= y and (r == x or r == y)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.024},"domain_gain":{"status":"unsat","milliseconds":0.027},"extra_behavior":{"status":"sat","milliseconds":0.671,"witness":{"x":-1,"y":0,"r":0},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.51},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.461}}},{"id":"minimum--tighten-boundary","task":"minimum","title":"Minimum","requirement":"Return the smaller of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"tighten-boundary","operator_label":"Tighten a boundary","pre":"True","post":"r \u003c x and r \u003c= y and (r == x or r == y)","reference_pre":"True","reference_post":"r \u003c= x and r \u003c= y and (r == x or r == y)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.023},"domain_gain":{"status":"unsat","milliseconds":0.022},"extra_behavior":{"status":"unsat","milliseconds":0.635},"missing_behavior":{"status":"sat","milliseconds":0.644,"witness":{"x":0,"y":1,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.022,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":0.555,"witness":{"x":1,"y":1},"witness_verified":true}}},{"id":"minimum--negate","task":"minimum","title":"Minimum","requirement":"Return the smaller of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"negate","operator_label":"Negate the guarantee","pre":"True","post":"not (r \u003c= x and r \u003c= y and (r == x or r == y))","reference_pre":"True","reference_post":"r \u003c= x and r \u003c= y and (r == x or r == y)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"sat","milliseconds":0.661,"witness":{"x":-1,"y":1,"r":0},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":0.647,"witness":{"x":0,"y":1,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.554}}},{"id":"minimum--restrict-input","task":"minimum","title":"Minimum","requirement":"Return the smaller of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"restrict-input","operator_label":"Restrict an input","pre":"(True) and x == 0","post":"r \u003c= x and r \u003c= y and (r == x or r == y)","reference_pre":"True","reference_post":"r \u003c= x and r \u003c= y and (r == x or r == y)","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":0.535,"witness":{"x":1,"y":0,"r":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.022},"extra_behavior":{"status":"unsat","milliseconds":0.507},"missing_behavior":{"status":"unsat","milliseconds":0.475},"domain_satisfiable":{"status":"sat","milliseconds":0.487,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.627}}},{"id":"minimum--tautology","task":"minimum","title":"Minimum","requirement":"Return the smaller of x and y.","inputs":["x","y"],"outputs":["r"],"operator":"tautology","operator_label":"Replace with True","pre":"True","post":"True","reference_pre":"True","reference_post":"r \u003c= x and r \u003c= y and (r == x or r == y)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.024},"domain_gain":{"status":"unsat","milliseconds":0.022},"extra_behavior":{"status":"sat","milliseconds":0.671,"witness":{"x":1,"y":1,"r":0},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.026},"domain_satisfiable":{"status":"sat","milliseconds":0.027,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.024}}},{"id":"clamp--original","task":"clamp","title":"Clamp","requirement":"Clamp x to the inclusive interval [lo, hi], where lo \u003c= hi.","inputs":["x","lo","hi"],"outputs":["r"],"operator":"original","operator_label":"Original","pre":"lo \u003c= hi","post":"r >= lo and r \u003c= hi and r == (lo if x \u003c lo else (hi if x > hi else x))","reference_pre":"lo \u003c= hi","reference_post":"r >= lo and r \u003c= hi and r == (lo if x \u003c lo else (hi if x > hi else x))","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.028},"domain_gain":{"status":"unsat","milliseconds":0.024},"extra_behavior":{"status":"unsat","milliseconds":0.499},"missing_behavior":{"status":"unsat","milliseconds":0.52},"domain_satisfiable":{"status":"sat","milliseconds":0.539,"witness":{"x":0,"lo":0,"hi":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.726}}},{"id":"clamp--true-and","task":"clamp","title":"Clamp","requirement":"Clamp x to the inclusive interval [lo, hi], where lo \u003c= hi.","inputs":["x","lo","hi"],"outputs":["r"],"operator":"true-and","operator_label":"Conjoin True","pre":"lo \u003c= hi","post":"(r >= lo and r \u003c= hi and r == (lo if x \u003c lo else (hi if x > hi else x))) and True","reference_pre":"lo \u003c= hi","reference_post":"r >= lo and r \u003c= hi and r == (lo if x \u003c lo else (hi if x > hi else x))","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.026},"domain_gain":{"status":"unsat","milliseconds":0.034},"extra_behavior":{"status":"unsat","milliseconds":0.604},"missing_behavior":{"status":"unsat","milliseconds":0.527},"domain_satisfiable":{"status":"sat","milliseconds":0.586,"witness":{"x":0,"lo":0,"hi":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.763}}},{"id":"clamp--double-negation","task":"clamp","title":"Clamp","requirement":"Clamp x to the inclusive interval [lo, hi], where lo \u003c= hi.","inputs":["x","lo","hi"],"outputs":["r"],"operator":"double-negation","operator_label":"Double negation","pre":"lo \u003c= hi","post":"not (not (r >= lo and r \u003c= hi and r == (lo if x \u003c lo else (hi if x > hi else x))))","reference_pre":"lo \u003c= hi","reference_post":"r >= lo and r \u003c= hi and r == (lo if x \u003c lo else (hi if x > hi else x))","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.029},"domain_gain":{"status":"unsat","milliseconds":0.025},"extra_behavior":{"status":"unsat","milliseconds":0.503},"missing_behavior":{"status":"unsat","milliseconds":0.481},"domain_satisfiable":{"status":"sat","milliseconds":0.594,"witness":{"x":0,"lo":0,"hi":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.79}}},{"id":"clamp--drop-conjunct","task":"clamp","title":"Clamp","requirement":"Clamp x to the inclusive interval [lo, hi], where lo \u003c= hi.","inputs":["x","lo","hi"],"outputs":["r"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","pre":"lo \u003c= hi","post":"r \u003c= hi and r == (lo if x \u003c lo else hi if x > hi else x)","reference_pre":"lo \u003c= hi","reference_post":"r >= lo and r \u003c= hi and r == (lo if x \u003c lo else (hi if x > hi else x))","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.031},"domain_gain":{"status":"unsat","milliseconds":0.022},"extra_behavior":{"status":"unsat","milliseconds":0.684},"missing_behavior":{"status":"unsat","milliseconds":0.502},"domain_satisfiable":{"status":"sat","milliseconds":0.519,"witness":{"x":0,"lo":0,"hi":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.662}}},{"id":"clamp--tighten-boundary","task":"clamp","title":"Clamp","requirement":"Clamp x to the inclusive interval [lo, hi], where lo \u003c= hi.","inputs":["x","lo","hi"],"outputs":["r"],"operator":"tighten-boundary","operator_label":"Tighten a boundary","pre":"lo \u003c= hi","post":"r > lo and r \u003c= hi and (r == (lo if x \u003c lo else hi if x > hi else x))","reference_pre":"lo \u003c= hi","reference_post":"r >= lo and r \u003c= hi and r == (lo if x \u003c lo else (hi if x > hi else x))","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.027},"domain_gain":{"status":"unsat","milliseconds":0.026},"extra_behavior":{"status":"unsat","milliseconds":0.648},"missing_behavior":{"status":"sat","milliseconds":0.793,"witness":{"x":-1,"lo":0,"hi":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.521,"witness":{"x":0,"lo":0,"hi":0,"r":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":0.77,"witness":{"x":-1,"lo":0,"hi":0},"witness_verified":true}}},{"id":"clamp--negate","task":"clamp","title":"Clamp","requirement":"Clamp x to the inclusive interval [lo, hi], where lo \u003c= hi.","inputs":["x","lo","hi"],"outputs":["r"],"operator":"negate","operator_label":"Negate the guarantee","pre":"lo \u003c= hi","post":"not (r >= lo and r \u003c= hi and r == (lo if x \u003c lo else (hi if x > hi else x)))","reference_pre":"lo \u003c= hi","reference_post":"r >= lo and r \u003c= hi and r == (lo if x \u003c lo else (hi if x > hi else x))","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.028},"domain_gain":{"status":"unsat","milliseconds":0.024},"extra_behavior":{"status":"sat","milliseconds":0.802,"witness":{"x":2,"lo":0,"hi":1,"r":2},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":0.664,"witness":{"x":1,"lo":0,"hi":2,"r":1},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.523,"witness":{"x":0,"lo":0,"hi":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.134}}},{"id":"clamp--restrict-input","task":"clamp","title":"Clamp","requirement":"Clamp x to the inclusive interval [lo, hi], where lo \u003c= hi.","inputs":["x","lo","hi"],"outputs":["r"],"operator":"restrict-input","operator_label":"Restrict an input","pre":"(lo \u003c= hi) and x == 0","post":"r >= lo and r \u003c= hi and r == (lo if x \u003c lo else (hi if x > hi else x))","reference_pre":"lo \u003c= hi","reference_post":"r >= lo and r \u003c= hi and r == (lo if x \u003c lo else (hi if x > hi else x))","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":0.551,"witness":{"x":1,"lo":0,"hi":0,"r":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.027},"extra_behavior":{"status":"unsat","milliseconds":0.478},"missing_behavior":{"status":"unsat","milliseconds":0.469},"domain_satisfiable":{"status":"sat","milliseconds":0.552,"witness":{"x":0,"lo":0,"hi":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.714}}},{"id":"clamp--tautology","task":"clamp","title":"Clamp","requirement":"Clamp x to the inclusive interval [lo, hi], where lo \u003c= hi.","inputs":["x","lo","hi"],"outputs":["r"],"operator":"tautology","operator_label":"Replace with True","pre":"lo \u003c= hi","post":"True","reference_pre":"lo \u003c= hi","reference_post":"r >= lo and r \u003c= hi and r == (lo if x \u003c lo else (hi if x > hi else x))","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.029},"domain_gain":{"status":"unsat","milliseconds":0.022},"extra_behavior":{"status":"sat","milliseconds":0.855,"witness":{"x":2,"lo":0,"hi":1,"r":-1},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.028},"domain_satisfiable":{"status":"sat","milliseconds":0.646,"witness":{"x":0,"lo":0,"hi":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.026}}},{"id":"swap--original","task":"swap","title":"Swap","requirement":"Return the two integers in the opposite order.","inputs":["x","y"],"outputs":["a","b"],"operator":"original","operator_label":"Original","pre":"True","post":"a == y and b == x","reference_pre":"True","reference_post":"a == y and b == x","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.021},"domain_gain":{"status":"unsat","milliseconds":0.028},"extra_behavior":{"status":"unsat","milliseconds":0.496},"missing_behavior":{"status":"unsat","milliseconds":0.549},"domain_satisfiable":{"status":"sat","milliseconds":0.028,"witness":{"x":0,"y":0,"a":0,"b":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.03}}},{"id":"swap--true-and","task":"swap","title":"Swap","requirement":"Return the two integers in the opposite order.","inputs":["x","y"],"outputs":["a","b"],"operator":"true-and","operator_label":"Conjoin True","pre":"True","post":"(a == y and b == x) and True","reference_pre":"True","reference_post":"a == y and b == x","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.028},"domain_gain":{"status":"unsat","milliseconds":0.025},"extra_behavior":{"status":"unsat","milliseconds":0.573},"missing_behavior":{"status":"unsat","milliseconds":0.521},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"y":0,"a":0,"b":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.028}}},{"id":"swap--double-negation","task":"swap","title":"Swap","requirement":"Return the two integers in the opposite order.","inputs":["x","y"],"outputs":["a","b"],"operator":"double-negation","operator_label":"Double negation","pre":"True","post":"not (not (a == y and b == x))","reference_pre":"True","reference_post":"a == y and b == x","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"unsat","milliseconds":0.47},"missing_behavior":{"status":"unsat","milliseconds":0.486},"domain_satisfiable":{"status":"sat","milliseconds":0.022,"witness":{"x":0,"y":0,"a":0,"b":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.027}}},{"id":"swap--drop-conjunct","task":"swap","title":"Swap","requirement":"Return the two integers in the opposite order.","inputs":["x","y"],"outputs":["a","b"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","pre":"True","post":"b == x","reference_pre":"True","reference_post":"a == y and b == x","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.019},"extra_behavior":{"status":"sat","milliseconds":0.54,"witness":{"x":0,"y":0,"a":1,"b":0},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.021},"domain_satisfiable":{"status":"sat","milliseconds":0.025,"witness":{"x":0,"y":0,"a":0,"b":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.025}}},{"id":"swap--negate","task":"swap","title":"Swap","requirement":"Return the two integers in the opposite order.","inputs":["x","y"],"outputs":["a","b"],"operator":"negate","operator_label":"Negate the guarantee","pre":"True","post":"not (a == y and b == x)","reference_pre":"True","reference_post":"a == y and b == x","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"sat","milliseconds":0.527,"witness":{"x":0,"y":0,"a":1,"b":0},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":0.498,"witness":{"x":0,"y":0,"a":0,"b":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"y":0,"a":0,"b":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.117}}},{"id":"swap--restrict-input","task":"swap","title":"Swap","requirement":"Return the two integers in the opposite order.","inputs":["x","y"],"outputs":["a","b"],"operator":"restrict-input","operator_label":"Restrict an input","pre":"(True) and x == 0","post":"a == y and b == x","reference_pre":"True","reference_post":"a == y and b == x","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":0.522,"witness":{"x":1,"y":0,"a":0,"b":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.022},"extra_behavior":{"status":"unsat","milliseconds":0.492},"missing_behavior":{"status":"unsat","milliseconds":0.484},"domain_satisfiable":{"status":"sat","milliseconds":0.505,"witness":{"x":0,"y":0,"a":0,"b":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.029}}},{"id":"swap--tautology","task":"swap","title":"Swap","requirement":"Return the two integers in the opposite order.","inputs":["x","y"],"outputs":["a","b"],"operator":"tautology","operator_label":"Replace with True","pre":"True","post":"True","reference_pre":"True","reference_post":"a == y and b == x","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.026},"domain_gain":{"status":"unsat","milliseconds":0.024},"extra_behavior":{"status":"sat","milliseconds":0.513,"witness":{"x":0,"y":0,"a":1,"b":0},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.021},"domain_satisfiable":{"status":"sat","milliseconds":0.025,"witness":{"x":0,"y":0,"a":0,"b":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.022}}},{"id":"square-root--original","task":"square-root","title":"Integer square root","requirement":"For n >= 0, return floor(sqrt(n)).","inputs":["n"],"outputs":["r"],"operator":"original","operator_label":"Original","pre":"n >= 0","post":"r >= 0 and r*r \u003c= n and (r+1)*(r+1) > n","reference_pre":"n >= 0","reference_post":"r >= 0 and r*r \u003c= n and (r+1)*(r+1) > n","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.027},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"unsat","milliseconds":1.975},"missing_behavior":{"status":"unsat","milliseconds":0.173},"domain_satisfiable":{"status":"sat","milliseconds":0.504,"witness":{"n":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unknown","milliseconds":1507.512,"reason":"smt tactic failed to show goal to be sat/unsat (incomplete quantifiers)"}}},{"id":"square-root--true-and","task":"square-root","title":"Integer square root","requirement":"For n >= 0, return floor(sqrt(n)).","inputs":["n"],"outputs":["r"],"operator":"true-and","operator_label":"Conjoin True","pre":"n >= 0","post":"(r >= 0 and r*r \u003c= n and (r+1)*(r+1) > n) and True","reference_pre":"n >= 0","reference_post":"r >= 0 and r*r \u003c= n and (r+1)*(r+1) > n","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.027},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"unsat","milliseconds":0.194},"missing_behavior":{"status":"unsat","milliseconds":0.169},"domain_satisfiable":{"status":"sat","milliseconds":0.596,"witness":{"n":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unknown","milliseconds":1508.471,"reason":"smt tactic failed to show goal to be sat/unsat (incomplete quantifiers)"}}},{"id":"square-root--double-negation","task":"square-root","title":"Integer square root","requirement":"For n >= 0, return floor(sqrt(n)).","inputs":["n"],"outputs":["r"],"operator":"double-negation","operator_label":"Double negation","pre":"n >= 0","post":"not (not (r >= 0 and r*r \u003c= n and (r+1)*(r+1) > n))","reference_pre":"n >= 0","reference_post":"r >= 0 and r*r \u003c= n and (r+1)*(r+1) > n","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.029},"domain_gain":{"status":"unsat","milliseconds":0.019},"extra_behavior":{"status":"unsat","milliseconds":0.194},"missing_behavior":{"status":"unsat","milliseconds":0.17},"domain_satisfiable":{"status":"sat","milliseconds":0.585,"witness":{"n":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unknown","milliseconds":87.791,"reason":"smt tactic failed to show goal to be sat/unsat (incomplete quantifiers)"}}},{"id":"square-root--drop-conjunct","task":"square-root","title":"Integer square root","requirement":"For n >= 0, return floor(sqrt(n)).","inputs":["n"],"outputs":["r"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","pre":"n >= 0","post":"r * r \u003c= n and (r + 1) * (r + 1) > n","reference_pre":"n >= 0","reference_post":"r >= 0 and r*r \u003c= n and (r+1)*(r+1) > n","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.039},"domain_gain":{"status":"unsat","milliseconds":0.033},"extra_behavior":{"status":"unsat","milliseconds":7.637},"missing_behavior":{"status":"unsat","milliseconds":0.222},"domain_satisfiable":{"status":"sat","milliseconds":0.642,"witness":{"n":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unknown","milliseconds":86.78,"reason":"smt tactic failed to show goal to be sat/unsat (incomplete quantifiers)"}}},{"id":"square-root--bump-constant","task":"square-root","title":"Integer square root","requirement":"For n >= 0, return floor(sqrt(n)).","inputs":["n"],"outputs":["r"],"operator":"bump-constant","operator_label":"Bump a numeral","pre":"n >= 0","post":"r >= 1 and r * r \u003c= n and ((r + 1) * (r + 1) > n)","reference_pre":"n >= 0","reference_post":"r >= 0 and r*r \u003c= n and (r+1)*(r+1) > n","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.035},"domain_gain":{"status":"unsat","milliseconds":0.027},"extra_behavior":{"status":"unsat","milliseconds":1.072},"missing_behavior":{"status":"sat","milliseconds":0.609,"witness":{"n":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.6,"witness":{"n":0,"r":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":0.835,"witness":{"n":0},"witness_verified":true}}},{"id":"square-root--tighten-boundary","task":"square-root","title":"Integer square root","requirement":"For n >= 0, return floor(sqrt(n)).","inputs":["n"],"outputs":["r"],"operator":"tighten-boundary","operator_label":"Tighten a boundary","pre":"n >= 0","post":"r > 0 and r * r \u003c= n and ((r + 1) * (r + 1) > n)","reference_pre":"n >= 0","reference_post":"r >= 0 and r*r \u003c= n and (r+1)*(r+1) > n","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.026},"domain_gain":{"status":"unsat","milliseconds":0.024},"extra_behavior":{"status":"unsat","milliseconds":0.841},"missing_behavior":{"status":"sat","milliseconds":0.594,"witness":{"n":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.643,"witness":{"n":0,"r":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":0.771,"witness":{"n":0},"witness_verified":true}}},{"id":"square-root--negate","task":"square-root","title":"Integer square root","requirement":"For n >= 0, return floor(sqrt(n)).","inputs":["n"],"outputs":["r"],"operator":"negate","operator_label":"Negate the guarantee","pre":"n >= 0","post":"not (r >= 0 and r*r \u003c= n and (r+1)*(r+1) > n)","reference_pre":"n >= 0","reference_post":"r >= 0 and r*r \u003c= n and (r+1)*(r+1) > n","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.028},"domain_gain":{"status":"unsat","milliseconds":0.023},"extra_behavior":{"status":"sat","milliseconds":1.166,"witness":{"n":3,"r":-3},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":0.993,"witness":{"n":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.549,"witness":{"n":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.761}}},{"id":"square-root--restrict-input","task":"square-root","title":"Integer square root","requirement":"For n >= 0, return floor(sqrt(n)).","inputs":["n"],"outputs":["r"],"operator":"restrict-input","operator_label":"Restrict an input","pre":"(n >= 0) and n == 0","post":"r >= 0 and r*r \u003c= n and (r+1)*(r+1) > n","reference_pre":"n >= 0","reference_post":"r >= 0 and r*r \u003c= n and (r+1)*(r+1) > n","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":0.636,"witness":{"n":1,"r":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.024},"extra_behavior":{"status":"unsat","milliseconds":0.186},"missing_behavior":{"status":"unsat","milliseconds":0.177},"domain_satisfiable":{"status":"sat","milliseconds":0.553,"witness":{"n":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.091}}},{"id":"square-root--tautology","task":"square-root","title":"Integer square root","requirement":"For n >= 0, return floor(sqrt(n)).","inputs":["n"],"outputs":["r"],"operator":"tautology","operator_label":"Replace with True","pre":"n >= 0","post":"True","reference_pre":"n >= 0","reference_post":"r >= 0 and r*r \u003c= n and (r+1)*(r+1) > n","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.023},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"sat","milliseconds":0.997,"witness":{"n":15,"r":-7},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.025},"domain_satisfiable":{"status":"sat","milliseconds":0.536,"witness":{"n":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.022}}},{"id":"division--original","task":"division","title":"Division by three","requirement":"Return the Euclidean quotient and remainder of x divided by three.","inputs":["x"],"outputs":["q","r"],"operator":"original","operator_label":"Original","pre":"True","post":"x == 3*q+r and r >= 0 and r \u003c 3","reference_pre":"True","reference_post":"x == 3*q+r and r >= 0 and r \u003c 3","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.023},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"unsat","milliseconds":0.514},"missing_behavior":{"status":"unsat","milliseconds":0.498},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"q":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.688}}},{"id":"division--true-and","task":"division","title":"Division by three","requirement":"Return the Euclidean quotient and remainder of x divided by three.","inputs":["x"],"outputs":["q","r"],"operator":"true-and","operator_label":"Conjoin True","pre":"True","post":"(x == 3*q+r and r >= 0 and r \u003c 3) and True","reference_pre":"True","reference_post":"x == 3*q+r and r >= 0 and r \u003c 3","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.021},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"unsat","milliseconds":0.468},"missing_behavior":{"status":"unsat","milliseconds":0.476},"domain_satisfiable":{"status":"sat","milliseconds":0.022,"witness":{"x":0,"q":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.596}}},{"id":"division--double-negation","task":"division","title":"Division by three","requirement":"Return the Euclidean quotient and remainder of x divided by three.","inputs":["x"],"outputs":["q","r"],"operator":"double-negation","operator_label":"Double negation","pre":"True","post":"not (not (x == 3*q+r and r >= 0 and r \u003c 3))","reference_pre":"True","reference_post":"x == 3*q+r and r >= 0 and r \u003c 3","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.029},"domain_gain":{"status":"unsat","milliseconds":0.023},"extra_behavior":{"status":"unsat","milliseconds":0.486},"missing_behavior":{"status":"unsat","milliseconds":0.495},"domain_satisfiable":{"status":"sat","milliseconds":0.025,"witness":{"x":0,"q":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.597}}},{"id":"division--drop-conjunct","task":"division","title":"Division by three","requirement":"Return the Euclidean quotient and remainder of x divided by three.","inputs":["x"],"outputs":["q","r"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","pre":"True","post":"r >= 0 and r \u003c 3","reference_pre":"True","reference_post":"x == 3*q+r and r >= 0 and r \u003c 3","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.023},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"sat","milliseconds":2.279,"witness":{"x":1,"q":0,"r":0},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.479},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"q":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.474}}},{"id":"division--bump-constant","task":"division","title":"Division by three","requirement":"Return the Euclidean quotient and remainder of x divided by three.","inputs":["x"],"outputs":["q","r"],"operator":"bump-constant","operator_label":"Bump a numeral","pre":"True","post":"x == 3 * q + r and r >= 1 and (r \u003c 3)","reference_pre":"True","reference_post":"x == 3*q+r and r >= 0 and r \u003c 3","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.025},"domain_gain":{"status":"unsat","milliseconds":0.022},"extra_behavior":{"status":"unsat","milliseconds":1.052},"missing_behavior":{"status":"sat","milliseconds":0.656,"witness":{"x":0,"q":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"q":0,"r":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":1.808,"witness":{"x":0},"witness_verified":true}}},{"id":"division--tighten-boundary","task":"division","title":"Division by three","requirement":"Return the Euclidean quotient and remainder of x divided by three.","inputs":["x"],"outputs":["q","r"],"operator":"tighten-boundary","operator_label":"Tighten a boundary","pre":"True","post":"x == 3 * q + r and r > 0 and (r \u003c 3)","reference_pre":"True","reference_post":"x == 3*q+r and r >= 0 and r \u003c 3","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.02},"domain_gain":{"status":"unsat","milliseconds":0.025},"extra_behavior":{"status":"unsat","milliseconds":0.835},"missing_behavior":{"status":"sat","milliseconds":0.604,"witness":{"x":0,"q":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.017,"witness":{"x":0,"q":0,"r":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":1.341,"witness":{"x":0},"witness_verified":true}}},{"id":"division--negate","task":"division","title":"Division by three","requirement":"Return the Euclidean quotient and remainder of x divided by three.","inputs":["x"],"outputs":["q","r"],"operator":"negate","operator_label":"Negate the guarantee","pre":"True","post":"not (x == 3*q+r and r >= 0 and r \u003c 3)","reference_pre":"True","reference_post":"x == 3*q+r and r >= 0 and r \u003c 3","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.021},"domain_gain":{"status":"unsat","milliseconds":0.019},"extra_behavior":{"status":"sat","milliseconds":0.665,"witness":{"x":-1,"q":0,"r":-1},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":0.933,"witness":{"x":0,"q":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"q":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.13}}},{"id":"division--restrict-input","task":"division","title":"Division by three","requirement":"Return the Euclidean quotient and remainder of x divided by three.","inputs":["x"],"outputs":["q","r"],"operator":"restrict-input","operator_label":"Restrict an input","pre":"(True) and x == 0","post":"x == 3*q+r and r >= 0 and r \u003c 3","reference_pre":"True","reference_post":"x == 3*q+r and r >= 0 and r \u003c 3","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":0.516,"witness":{"x":1,"q":0,"r":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"unsat","milliseconds":0.493},"missing_behavior":{"status":"unsat","milliseconds":0.489},"domain_satisfiable":{"status":"sat","milliseconds":0.521,"witness":{"x":0,"q":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.144}}},{"id":"division--tautology","task":"division","title":"Division by three","requirement":"Return the Euclidean quotient and remainder of x divided by three.","inputs":["x"],"outputs":["q","r"],"operator":"tautology","operator_label":"Replace with True","pre":"True","post":"True","reference_pre":"True","reference_post":"x == 3*q+r and r >= 0 and r \u003c 3","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.025},"domain_gain":{"status":"unsat","milliseconds":0.024},"extra_behavior":{"status":"sat","milliseconds":0.615,"witness":{"x":-1,"q":0,"r":-1},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.027},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"q":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.025}}},{"id":"distance--original","task":"distance","title":"Integer distance","requirement":"Return the absolute distance between x and y.","inputs":["x","y"],"outputs":["r"],"operator":"original","operator_label":"Original","pre":"True","post":"r >= 0 and (r == x-y or r == y-x)","reference_pre":"True","reference_post":"r >= 0 and (r == x-y or r == y-x)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"unsat","milliseconds":0.482},"missing_behavior":{"status":"unsat","milliseconds":0.476},"domain_satisfiable":{"status":"sat","milliseconds":0.021,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.688}}},{"id":"distance--true-and","task":"distance","title":"Integer distance","requirement":"Return the absolute distance between x and y.","inputs":["x","y"],"outputs":["r"],"operator":"true-and","operator_label":"Conjoin True","pre":"True","post":"(r >= 0 and (r == x-y or r == y-x)) and True","reference_pre":"True","reference_post":"r >= 0 and (r == x-y or r == y-x)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"unsat","milliseconds":0.48},"missing_behavior":{"status":"unsat","milliseconds":0.49},"domain_satisfiable":{"status":"sat","milliseconds":0.022,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.669}}},{"id":"distance--double-negation","task":"distance","title":"Integer distance","requirement":"Return the absolute distance between x and y.","inputs":["x","y"],"outputs":["r"],"operator":"double-negation","operator_label":"Double negation","pre":"True","post":"not (not (r >= 0 and (r == x-y or r == y-x)))","reference_pre":"True","reference_post":"r >= 0 and (r == x-y or r == y-x)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"unsat","milliseconds":0.464},"missing_behavior":{"status":"unsat","milliseconds":0.5},"domain_satisfiable":{"status":"sat","milliseconds":0.022,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.687}}},{"id":"distance--drop-conjunct","task":"distance","title":"Integer distance","requirement":"Return the absolute distance between x and y.","inputs":["x","y"],"outputs":["r"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","pre":"True","post":"r == x - y or r == y - x","reference_pre":"True","reference_post":"r >= 0 and (r == x-y or r == y-x)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"sat","milliseconds":0.713,"witness":{"x":0,"y":1,"r":-1},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.504},"domain_satisfiable":{"status":"sat","milliseconds":0.022,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.12}}},{"id":"distance--bump-constant","task":"distance","title":"Integer distance","requirement":"Return the absolute distance between x and y.","inputs":["x","y"],"outputs":["r"],"operator":"bump-constant","operator_label":"Bump a numeral","pre":"True","post":"r >= 1 and (r == x - y or r == y - x)","reference_pre":"True","reference_post":"r >= 0 and (r == x-y or r == y-x)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.021},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"unsat","milliseconds":0.674},"missing_behavior":{"status":"sat","milliseconds":0.677,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.025,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":0.862,"witness":{"x":0,"y":0},"witness_verified":true}}},{"id":"distance--tighten-boundary","task":"distance","title":"Integer distance","requirement":"Return the absolute distance between x and y.","inputs":["x","y"],"outputs":["r"],"operator":"tighten-boundary","operator_label":"Tighten a boundary","pre":"True","post":"r > 0 and (r == x - y or r == y - x)","reference_pre":"True","reference_post":"r >= 0 and (r == x-y or r == y-x)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.024},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"unsat","milliseconds":0.775},"missing_behavior":{"status":"sat","milliseconds":0.725,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.03,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":0.908,"witness":{"x":0,"y":0},"witness_verified":true}}},{"id":"distance--negate","task":"distance","title":"Integer distance","requirement":"Return the absolute distance between x and y.","inputs":["x","y"],"outputs":["r"],"operator":"negate","operator_label":"Negate the guarantee","pre":"True","post":"not (r >= 0 and (r == x-y or r == y-x))","reference_pre":"True","reference_post":"r >= 0 and (r == x-y or r == y-x)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.033},"domain_gain":{"status":"unsat","milliseconds":0.024},"extra_behavior":{"status":"sat","milliseconds":0.721,"witness":{"x":0,"y":2,"r":-1},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":0.718,"witness":{"x":0,"y":-1,"r":1},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.022,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.121}}},{"id":"distance--restrict-input","task":"distance","title":"Integer distance","requirement":"Return the absolute distance between x and y.","inputs":["x","y"],"outputs":["r"],"operator":"restrict-input","operator_label":"Restrict an input","pre":"(True) and x == 0","post":"r >= 0 and (r == x-y or r == y-x)","reference_pre":"True","reference_post":"r >= 0 and (r == x-y or r == y-x)","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":0.538,"witness":{"x":1,"y":0,"r":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"unsat","milliseconds":0.499},"missing_behavior":{"status":"unsat","milliseconds":0.496},"domain_satisfiable":{"status":"sat","milliseconds":0.483,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.701}}},{"id":"distance--tautology","task":"distance","title":"Integer distance","requirement":"Return the absolute distance between x and y.","inputs":["x","y"],"outputs":["r"],"operator":"tautology","operator_label":"Replace with True","pre":"True","post":"True","reference_pre":"True","reference_post":"r >= 0 and (r == x-y or r == y-x)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"sat","milliseconds":0.674,"witness":{"x":0,"y":2,"r":-1},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.024},"domain_satisfiable":{"status":"sat","milliseconds":0.024,"witness":{"x":0,"y":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.021}}},{"id":"sign--original","task":"sign","title":"Sign","requirement":"Return -1 for negative x, 0 for zero, and 1 for positive x.","inputs":["x"],"outputs":["r"],"operator":"original","operator_label":"Original","pre":"True","post":"r >= -1 and r \u003c= 1 and r == (-1 if x \u003c 0 else (0 if x == 0 else 1))","reference_pre":"True","reference_post":"r >= -1 and r \u003c= 1 and r == (-1 if x \u003c 0 else (0 if x == 0 else 1))","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.025},"domain_gain":{"status":"unsat","milliseconds":0.024},"extra_behavior":{"status":"unsat","milliseconds":0.502},"missing_behavior":{"status":"unsat","milliseconds":0.469},"domain_satisfiable":{"status":"sat","milliseconds":0.027,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.039}}},{"id":"sign--true-and","task":"sign","title":"Sign","requirement":"Return -1 for negative x, 0 for zero, and 1 for positive x.","inputs":["x"],"outputs":["r"],"operator":"true-and","operator_label":"Conjoin True","pre":"True","post":"(r >= -1 and r \u003c= 1 and r == (-1 if x \u003c 0 else (0 if x == 0 else 1))) and True","reference_pre":"True","reference_post":"r >= -1 and r \u003c= 1 and r == (-1 if x \u003c 0 else (0 if x == 0 else 1))","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.025},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"unsat","milliseconds":0.491},"missing_behavior":{"status":"unsat","milliseconds":0.458},"domain_satisfiable":{"status":"sat","milliseconds":0.026,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.041}}},{"id":"sign--double-negation","task":"sign","title":"Sign","requirement":"Return -1 for negative x, 0 for zero, and 1 for positive x.","inputs":["x"],"outputs":["r"],"operator":"double-negation","operator_label":"Double negation","pre":"True","post":"not (not (r >= -1 and r \u003c= 1 and r == (-1 if x \u003c 0 else (0 if x == 0 else 1))))","reference_pre":"True","reference_post":"r >= -1 and r \u003c= 1 and r == (-1 if x \u003c 0 else (0 if x == 0 else 1))","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.027},"domain_gain":{"status":"unsat","milliseconds":0.022},"extra_behavior":{"status":"unsat","milliseconds":0.488},"missing_behavior":{"status":"unsat","milliseconds":0.472},"domain_satisfiable":{"status":"sat","milliseconds":0.022,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.046}}},{"id":"sign--drop-conjunct","task":"sign","title":"Sign","requirement":"Return -1 for negative x, 0 for zero, and 1 for positive x.","inputs":["x"],"outputs":["r"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","pre":"True","post":"r \u003c= 1 and r == (-1 if x \u003c 0 else 0 if x == 0 else 1)","reference_pre":"True","reference_post":"r >= -1 and r \u003c= 1 and r == (-1 if x \u003c 0 else (0 if x == 0 else 1))","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.023},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"unsat","milliseconds":0.485},"missing_behavior":{"status":"unsat","milliseconds":0.539},"domain_satisfiable":{"status":"sat","milliseconds":0.025,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.033}}},{"id":"sign--bump-constant","task":"sign","title":"Sign","requirement":"Return -1 for negative x, 0 for zero, and 1 for positive x.","inputs":["x"],"outputs":["r"],"operator":"bump-constant","operator_label":"Bump a numeral","pre":"True","post":"r >= -1 and r \u003c= 2 and (r == (-1 if x \u003c 0 else 0 if x == 0 else 1))","reference_pre":"True","reference_post":"r >= -1 and r \u003c= 1 and r == (-1 if x \u003c 0 else (0 if x == 0 else 1))","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"unsat","milliseconds":0.54},"missing_behavior":{"status":"unsat","milliseconds":0.546},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.036}}},{"id":"sign--tighten-boundary","task":"sign","title":"Sign","requirement":"Return -1 for negative x, 0 for zero, and 1 for positive x.","inputs":["x"],"outputs":["r"],"operator":"tighten-boundary","operator_label":"Tighten a boundary","pre":"True","post":"r > -1 and r \u003c= 1 and (r == (-1 if x \u003c 0 else 0 if x == 0 else 1))","reference_pre":"True","reference_post":"r >= -1 and r \u003c= 1 and r == (-1 if x \u003c 0 else (0 if x == 0 else 1))","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.027},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"unsat","milliseconds":0.522},"missing_behavior":{"status":"sat","milliseconds":0.529,"witness":{"x":-1,"r":-1},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":0.577,"witness":{"x":-1},"witness_verified":true}}},{"id":"sign--negate","task":"sign","title":"Sign","requirement":"Return -1 for negative x, 0 for zero, and 1 for positive x.","inputs":["x"],"outputs":["r"],"operator":"negate","operator_label":"Negate the guarantee","pre":"True","post":"not (r >= -1 and r \u003c= 1 and r == (-1 if x \u003c 0 else (0 if x == 0 else 1)))","reference_pre":"True","reference_post":"r >= -1 and r \u003c= 1 and r == (-1 if x \u003c 0 else (0 if x == 0 else 1))","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.025},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"sat","milliseconds":0.808,"witness":{"x":1,"r":-2},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":0.534,"witness":{"x":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.024,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.126}}},{"id":"sign--restrict-input","task":"sign","title":"Sign","requirement":"Return -1 for negative x, 0 for zero, and 1 for positive x.","inputs":["x"],"outputs":["r"],"operator":"restrict-input","operator_label":"Restrict an input","pre":"(True) and x == 0","post":"r >= -1 and r \u003c= 1 and r == (-1 if x \u003c 0 else (0 if x == 0 else 1))","reference_pre":"True","reference_post":"r >= -1 and r \u003c= 1 and r == (-1 if x \u003c 0 else (0 if x == 0 else 1))","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":0.548,"witness":{"x":1,"r":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.025},"extra_behavior":{"status":"unsat","milliseconds":0.489},"missing_behavior":{"status":"unsat","milliseconds":0.47},"domain_satisfiable":{"status":"sat","milliseconds":0.52,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.047}}},{"id":"sign--tautology","task":"sign","title":"Sign","requirement":"Return -1 for negative x, 0 for zero, and 1 for positive x.","inputs":["x"],"outputs":["r"],"operator":"tautology","operator_label":"Replace with True","pre":"True","post":"True","reference_pre":"True","reference_post":"r >= -1 and r \u003c= 1 and r == (-1 if x \u003c 0 else (0 if x == 0 else 1))","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.023},"domain_gain":{"status":"unsat","milliseconds":0.022},"extra_behavior":{"status":"sat","milliseconds":0.946,"witness":{"x":1,"r":2},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.024},"domain_satisfiable":{"status":"sat","milliseconds":0.022,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.021}}},{"id":"next-even--original","task":"next-even","title":"Next even integer","requirement":"Return the smallest even integer greater than or equal to x.","inputs":["x"],"outputs":["r"],"operator":"original","operator_label":"Original","pre":"True","post":"r >= x and r \u003c x+2 and r % 2 == 0","reference_pre":"True","reference_post":"r >= x and r \u003c x+2 and r % 2 == 0","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"unsat","milliseconds":0.102},"missing_behavior":{"status":"unsat","milliseconds":0.102},"domain_satisfiable":{"status":"sat","milliseconds":0.023,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.733}}},{"id":"next-even--true-and","task":"next-even","title":"Next even integer","requirement":"Return the smallest even integer greater than or equal to x.","inputs":["x"],"outputs":["r"],"operator":"true-and","operator_label":"Conjoin True","pre":"True","post":"(r >= x and r \u003c x+2 and r % 2 == 0) and True","reference_pre":"True","reference_post":"r >= x and r \u003c x+2 and r % 2 == 0","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"unsat","milliseconds":0.097},"missing_behavior":{"status":"unsat","milliseconds":0.094},"domain_satisfiable":{"status":"sat","milliseconds":0.025,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.609}}},{"id":"next-even--double-negation","task":"next-even","title":"Next even integer","requirement":"Return the smallest even integer greater than or equal to x.","inputs":["x"],"outputs":["r"],"operator":"double-negation","operator_label":"Double negation","pre":"True","post":"not (not (r >= x and r \u003c x+2 and r % 2 == 0))","reference_pre":"True","reference_post":"r >= x and r \u003c x+2 and r % 2 == 0","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.034},"extra_behavior":{"status":"unsat","milliseconds":0.098},"missing_behavior":{"status":"unsat","milliseconds":0.1},"domain_satisfiable":{"status":"sat","milliseconds":0.022,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.586}}},{"id":"next-even--drop-conjunct","task":"next-even","title":"Next even integer","requirement":"Return the smallest even integer greater than or equal to x.","inputs":["x"],"outputs":["r"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","pre":"True","post":"r \u003c x + 2 and r % 2 == 0","reference_pre":"True","reference_post":"r >= x and r \u003c x+2 and r % 2 == 0","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.025},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"sat","milliseconds":0.268,"witness":{"x":1,"r":0},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.099},"domain_satisfiable":{"status":"sat","milliseconds":0.022,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.57}}},{"id":"next-even--bump-constant","task":"next-even","title":"Next even integer","requirement":"Return the smallest even integer greater than or equal to x.","inputs":["x"],"outputs":["r"],"operator":"bump-constant","operator_label":"Bump a numeral","pre":"True","post":"r >= x and r \u003c x + 2 and (r % 2 == 1)","reference_pre":"True","reference_post":"r >= x and r \u003c x+2 and r % 2 == 0","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.025},"extra_behavior":{"status":"sat","milliseconds":0.261,"witness":{"x":0,"r":1},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":0.238,"witness":{"x":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.021,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.668}}},{"id":"next-even--tighten-boundary","task":"next-even","title":"Next even integer","requirement":"Return the smallest even integer greater than or equal to x.","inputs":["x"],"outputs":["r"],"operator":"tighten-boundary","operator_label":"Tighten a boundary","pre":"True","post":"r > x and r \u003c x + 2 and (r % 2 == 0)","reference_pre":"True","reference_post":"r >= x and r \u003c x+2 and r % 2 == 0","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"unsat","milliseconds":0.222},"missing_behavior":{"status":"sat","milliseconds":0.231,"witness":{"x":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.021,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"sat","milliseconds":0.757,"witness":{"x":0},"witness_verified":true}}},{"id":"next-even--negate","task":"next-even","title":"Next even integer","requirement":"Return the smallest even integer greater than or equal to x.","inputs":["x"],"outputs":["r"],"operator":"negate","operator_label":"Negate the guarantee","pre":"True","post":"not (r >= x and r \u003c x+2 and r % 2 == 0)","reference_pre":"True","reference_post":"r >= x and r \u003c x+2 and r % 2 == 0","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.022},"extra_behavior":{"status":"sat","milliseconds":0.256,"witness":{"x":0,"r":1},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":0.227,"witness":{"x":0,"r":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.021,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.546}}},{"id":"next-even--restrict-input","task":"next-even","title":"Next even integer","requirement":"Return the smallest even integer greater than or equal to x.","inputs":["x"],"outputs":["r"],"operator":"restrict-input","operator_label":"Restrict an input","pre":"(True) and x == 0","post":"r >= x and r \u003c x+2 and r % 2 == 0","reference_pre":"True","reference_post":"r >= x and r \u003c x+2 and r % 2 == 0","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":0.557,"witness":{"x":1,"r":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.025},"extra_behavior":{"status":"unsat","milliseconds":0.102},"missing_behavior":{"status":"unsat","milliseconds":0.105},"domain_satisfiable":{"status":"sat","milliseconds":0.469,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.575}}},{"id":"next-even--tautology","task":"next-even","title":"Next even integer","requirement":"Return the smallest even integer greater than or equal to x.","inputs":["x"],"outputs":["r"],"operator":"tautology","operator_label":"Replace with True","pre":"True","post":"True","reference_pre":"True","reference_post":"r >= x and r \u003c x+2 and r % 2 == 0","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"sat","milliseconds":0.267,"witness":{"x":0,"r":1},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.023},"domain_satisfiable":{"status":"sat","milliseconds":0.021,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.021}}},{"id":"sum-difference--original","task":"sum-difference","title":"Sum and difference","requirement":"Return s = x+y and d = x-y.","inputs":["x","y"],"outputs":["s","d"],"operator":"original","operator_label":"Original","pre":"True","post":"s == x+y and d == x-y","reference_pre":"True","reference_post":"s == x+y and d == x-y","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.021},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"unsat","milliseconds":0.449},"missing_behavior":{"status":"unsat","milliseconds":0.462},"domain_satisfiable":{"status":"sat","milliseconds":0.022,"witness":{"x":0,"y":0,"s":0,"d":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.04}}},{"id":"sum-difference--true-and","task":"sum-difference","title":"Sum and difference","requirement":"Return s = x+y and d = x-y.","inputs":["x","y"],"outputs":["s","d"],"operator":"true-and","operator_label":"Conjoin True","pre":"True","post":"(s == x+y and d == x-y) and True","reference_pre":"True","reference_post":"s == x+y and d == x-y","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.024},"domain_gain":{"status":"unsat","milliseconds":0.023},"extra_behavior":{"status":"unsat","milliseconds":0.49},"missing_behavior":{"status":"unsat","milliseconds":0.526},"domain_satisfiable":{"status":"sat","milliseconds":0.027,"witness":{"x":0,"y":0,"s":0,"d":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.032}}},{"id":"sum-difference--double-negation","task":"sum-difference","title":"Sum and difference","requirement":"Return s = x+y and d = x-y.","inputs":["x","y"],"outputs":["s","d"],"operator":"double-negation","operator_label":"Double negation","pre":"True","post":"not (not (s == x+y and d == x-y))","reference_pre":"True","reference_post":"s == x+y and d == x-y","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.023},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"unsat","milliseconds":0.527},"missing_behavior":{"status":"unsat","milliseconds":0.5},"domain_satisfiable":{"status":"sat","milliseconds":0.024,"witness":{"x":0,"y":0,"s":0,"d":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.034}}},{"id":"sum-difference--drop-conjunct","task":"sum-difference","title":"Sum and difference","requirement":"Return s = x+y and d = x-y.","inputs":["x","y"],"outputs":["s","d"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","pre":"True","post":"d == x - y","reference_pre":"True","reference_post":"s == x+y and d == x-y","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.023},"domain_gain":{"status":"unsat","milliseconds":0.022},"extra_behavior":{"status":"sat","milliseconds":0.646,"witness":{"x":0,"y":0,"s":1,"d":0},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.033},"domain_satisfiable":{"status":"sat","milliseconds":0.025,"witness":{"x":0,"y":0,"s":0,"d":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.035}}},{"id":"sum-difference--negate","task":"sum-difference","title":"Sum and difference","requirement":"Return s = x+y and d = x-y.","inputs":["x","y"],"outputs":["s","d"],"operator":"negate","operator_label":"Negate the guarantee","pre":"True","post":"not (s == x+y and d == x-y)","reference_pre":"True","reference_post":"s == x+y and d == x-y","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.022},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"sat","milliseconds":0.554,"witness":{"x":0,"y":0,"s":1,"d":0},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":0.547,"witness":{"x":0,"y":0,"s":0,"d":0},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.021,"witness":{"x":0,"y":0,"s":0,"d":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.116}}},{"id":"sum-difference--restrict-input","task":"sum-difference","title":"Sum and difference","requirement":"Return s = x+y and d = x-y.","inputs":["x","y"],"outputs":["s","d"],"operator":"restrict-input","operator_label":"Restrict an input","pre":"(True) and x == 0","post":"s == x+y and d == x-y","reference_pre":"True","reference_post":"s == x+y and d == x-y","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":0.527,"witness":{"x":1,"y":0,"s":0,"d":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.021},"extra_behavior":{"status":"unsat","milliseconds":0.488},"missing_behavior":{"status":"unsat","milliseconds":0.511},"domain_satisfiable":{"status":"sat","milliseconds":0.508,"witness":{"x":0,"y":0,"s":0,"d":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.031}}},{"id":"sum-difference--tautology","task":"sum-difference","title":"Sum and difference","requirement":"Return s = x+y and d = x-y.","inputs":["x","y"],"outputs":["s","d"],"operator":"tautology","operator_label":"Replace with True","pre":"True","post":"True","reference_pre":"True","reference_post":"s == x+y and d == x-y","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.025},"domain_gain":{"status":"unsat","milliseconds":0.02},"extra_behavior":{"status":"sat","milliseconds":0.571,"witness":{"x":0,"y":0,"s":1,"d":0},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.023},"domain_satisfiable":{"status":"sat","milliseconds":0.021,"witness":{"x":0,"y":0,"s":0,"d":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.02}}},{"id":"saturating-increment--original","task":"saturating-increment","title":"Saturating increment","requirement":"For 0 \u003c= x \u003c= 9, increment x, saturating at 9.","inputs":["x"],"outputs":["r"],"operator":"original","operator_label":"Original","pre":"x >= 0 and x \u003c= 9","post":"r >= 0 and r \u003c= 9 and r == (x+1 if x \u003c 9 else 9)","reference_pre":"x >= 0 and x \u003c= 9","reference_post":"r >= 0 and r \u003c= 9 and r == (x+1 if x \u003c 9 else 9)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.479},"domain_gain":{"status":"unsat","milliseconds":0.516},"extra_behavior":{"status":"unsat","milliseconds":0.451},"missing_behavior":{"status":"unsat","milliseconds":0.454},"domain_satisfiable":{"status":"sat","milliseconds":0.934,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.676}}},{"id":"saturating-increment--true-and","task":"saturating-increment","title":"Saturating increment","requirement":"For 0 \u003c= x \u003c= 9, increment x, saturating at 9.","inputs":["x"],"outputs":["r"],"operator":"true-and","operator_label":"Conjoin True","pre":"x >= 0 and x \u003c= 9","post":"(r >= 0 and r \u003c= 9 and r == (x+1 if x \u003c 9 else 9)) and True","reference_pre":"x >= 0 and x \u003c= 9","reference_post":"r >= 0 and r \u003c= 9 and r == (x+1 if x \u003c 9 else 9)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.49},"domain_gain":{"status":"unsat","milliseconds":0.447},"extra_behavior":{"status":"unsat","milliseconds":0.483},"missing_behavior":{"status":"unsat","milliseconds":0.521},"domain_satisfiable":{"status":"sat","milliseconds":0.848,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.618}}},{"id":"saturating-increment--double-negation","task":"saturating-increment","title":"Saturating increment","requirement":"For 0 \u003c= x \u003c= 9, increment x, saturating at 9.","inputs":["x"],"outputs":["r"],"operator":"double-negation","operator_label":"Double negation","pre":"x >= 0 and x \u003c= 9","post":"not (not (r >= 0 and r \u003c= 9 and r == (x+1 if x \u003c 9 else 9)))","reference_pre":"x >= 0 and x \u003c= 9","reference_post":"r >= 0 and r \u003c= 9 and r == (x+1 if x \u003c 9 else 9)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.45},"domain_gain":{"status":"unsat","milliseconds":0.442},"extra_behavior":{"status":"unsat","milliseconds":0.447},"missing_behavior":{"status":"unsat","milliseconds":0.463},"domain_satisfiable":{"status":"sat","milliseconds":0.823,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.595}}},{"id":"saturating-increment--drop-conjunct","task":"saturating-increment","title":"Saturating increment","requirement":"For 0 \u003c= x \u003c= 9, increment x, saturating at 9.","inputs":["x"],"outputs":["r"],"operator":"drop-conjunct","operator_label":"Drop a conjunct","pre":"x >= 0 and x \u003c= 9","post":"r \u003c= 9 and r == (x + 1 if x \u003c 9 else 9)","reference_pre":"x >= 0 and x \u003c= 9","reference_post":"r >= 0 and r \u003c= 9 and r == (x+1 if x \u003c 9 else 9)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.462},"domain_gain":{"status":"unsat","milliseconds":0.494},"extra_behavior":{"status":"unsat","milliseconds":0.744},"missing_behavior":{"status":"unsat","milliseconds":0.471},"domain_satisfiable":{"status":"sat","milliseconds":0.925,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.62}}},{"id":"saturating-increment--bump-constant","task":"saturating-increment","title":"Saturating increment","requirement":"For 0 \u003c= x \u003c= 9, increment x, saturating at 9.","inputs":["x"],"outputs":["r"],"operator":"bump-constant","operator_label":"Bump a numeral","pre":"x >= 0 and x \u003c= 9","post":"r >= 1 and r \u003c= 9 and (r == (x + 1 if x \u003c 9 else 9))","reference_pre":"x >= 0 and x \u003c= 9","reference_post":"r >= 0 and r \u003c= 9 and r == (x+1 if x \u003c 9 else 9)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.499},"domain_gain":{"status":"unsat","milliseconds":0.512},"extra_behavior":{"status":"unsat","milliseconds":0.857},"missing_behavior":{"status":"unsat","milliseconds":0.621},"domain_satisfiable":{"status":"sat","milliseconds":1.014,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.506}}},{"id":"saturating-increment--tighten-boundary","task":"saturating-increment","title":"Saturating increment","requirement":"For 0 \u003c= x \u003c= 9, increment x, saturating at 9.","inputs":["x"],"outputs":["r"],"operator":"tighten-boundary","operator_label":"Tighten a boundary","pre":"x >= 0 and x \u003c= 9","post":"r > 0 and r \u003c= 9 and (r == (x + 1 if x \u003c 9 else 9))","reference_pre":"x >= 0 and x \u003c= 9","reference_post":"r >= 0 and r \u003c= 9 and r == (x+1 if x \u003c 9 else 9)","classification":"equivalent","checks":{"domain_loss":{"status":"unsat","milliseconds":0.488},"domain_gain":{"status":"unsat","milliseconds":0.503},"extra_behavior":{"status":"unsat","milliseconds":0.84},"missing_behavior":{"status":"unsat","milliseconds":0.521},"domain_satisfiable":{"status":"sat","milliseconds":0.933,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.597}}},{"id":"saturating-increment--negate","task":"saturating-increment","title":"Saturating increment","requirement":"For 0 \u003c= x \u003c= 9, increment x, saturating at 9.","inputs":["x"],"outputs":["r"],"operator":"negate","operator_label":"Negate the guarantee","pre":"x >= 0 and x \u003c= 9","post":"not (r >= 0 and r \u003c= 9 and r == (x+1 if x \u003c 9 else 9))","reference_pre":"x >= 0 and x \u003c= 9","reference_post":"r >= 0 and r \u003c= 9 and r == (x+1 if x \u003c 9 else 9)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.476},"domain_gain":{"status":"unsat","milliseconds":0.491},"extra_behavior":{"status":"sat","milliseconds":0.776,"witness":{"x":9,"r":-1},"witness_verified":true},"missing_behavior":{"status":"sat","milliseconds":0.933,"witness":{"x":0,"r":1},"witness_verified":true},"domain_satisfiable":{"status":"sat","milliseconds":0.891,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.135}}},{"id":"saturating-increment--restrict-input","task":"saturating-increment","title":"Saturating increment","requirement":"For 0 \u003c= x \u003c= 9, increment x, saturating at 9.","inputs":["x"],"outputs":["r"],"operator":"restrict-input","operator_label":"Restrict an input","pre":"(x >= 0 and x \u003c= 9) and x == 0","post":"r >= 0 and r \u003c= 9 and r == (x+1 if x \u003c 9 else 9)","reference_pre":"x >= 0 and x \u003c= 9","reference_post":"r >= 0 and r \u003c= 9 and r == (x+1 if x \u003c 9 else 9)","classification":"changed","checks":{"domain_loss":{"status":"sat","milliseconds":0.871,"witness":{"x":1,"r":0},"witness_verified":true},"domain_gain":{"status":"unsat","milliseconds":0.472},"extra_behavior":{"status":"unsat","milliseconds":0.474},"missing_behavior":{"status":"unsat","milliseconds":0.472},"domain_satisfiable":{"status":"sat","milliseconds":0.489,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.486}}},{"id":"saturating-increment--tautology","task":"saturating-increment","title":"Saturating increment","requirement":"For 0 \u003c= x \u003c= 9, increment x, saturating at 9.","inputs":["x"],"outputs":["r"],"operator":"tautology","operator_label":"Replace with True","pre":"x >= 0 and x \u003c= 9","post":"True","reference_pre":"x >= 0 and x \u003c= 9","reference_post":"r >= 0 and r \u003c= 9 and r == (x+1 if x \u003c 9 else 9)","classification":"changed","checks":{"domain_loss":{"status":"unsat","milliseconds":0.469},"domain_gain":{"status":"unsat","milliseconds":0.525},"extra_behavior":{"status":"sat","milliseconds":0.759,"witness":{"x":7,"r":-1},"witness_verified":true},"missing_behavior":{"status":"unsat","milliseconds":0.025},"domain_satisfiable":{"status":"sat","milliseconds":0.861,"witness":{"x":0,"r":0},"witness_verified":true},"outputless_input":{"status":"unsat","milliseconds":0.026}}}]}</script><script type="module" src="./app.js?v=5c95ad9fc7c1"></script></body></html>

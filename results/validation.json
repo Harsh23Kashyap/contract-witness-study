@@ -1,0 +1,11 @@
+{
+  "rows": 101,
+  "behavior_and_domain_witnesses_checked": 71,
+  "changed_rows_with_bounded_witness": 58,
+  "equivalent_rows_without_bounded_contradiction": 43,
+  "bounded_range": [
+    -2,
+    2
+  ],
+  "limits": "Finite enumeration corroborates decisions; no bounded witness is not a proof of equivalence."
+}
