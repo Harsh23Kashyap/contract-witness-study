@@ -16,3 +16,13 @@ Total: 18/24. This is a qualitative design review, not an accessibility or resea
 Fixed blockers: enlarged summary overflow, nested landmark roles, theme-change foreground contrast. Replaced SVG stroke motion after a Lighthouse diagnostic; retained one short opacity entrance on the decorative brand mark. No stock illustration, generic AI diagram, decorative number badges, imitation typos or random code spacing added.
 
 Sources reviewed: template.html, style.css, app.js, build.py, inherited local editor infrastructure. UI skill read snapshot recorded in skill-snapshot.json. Standalone Unslop unavailable; do not claim its execution.
+
+## Contract-list overlap correction
+
+28 November 2026, following the owner's screenshot. The earlier review missed a blocker: `.case-list` is a height-limited column flex container, and its buttons retained the default flex-shrink. With 101 items, buttons shrank while their two-line content overflowed into following rows. The prior automated accessibility score did not establish visual correctness.
+
+Fixed `.case-list button` with `flex: 0 0 auto`, explicit wrapping and a zero minimum width. Preserved the scroll container and all mutation/result labels. Formula columns now use `minmax(0,1fr)`; at intermediate widths and enlarged text, reference/candidate and probe controls stack. Tablet section introductions stack and case badges keep their content width.
+
+Rendered the explorer at 1440px, 768px and 390px, including 200% text on desktop and phone. Browser geometry checks found no overlapping buttons or rows with overflowing content; document width matched the viewport. Tested a long task label and filtered selection. Six-pillar review remains 18/24: this fixes a missed spacing/experience blocker rather than establishing a perfect interface. Scientific wording and result values are unchanged.
+
+Cleanup: the change needs no explanatory scaffolding in the CSS or rewritten scientific claims. Clean Slop/Humanizer review found no additional filler to remove from the edited code/labels. Standalone Unslop was searched in installed Codex, Agents, Claude and shared skill folders and was unavailable; the UI critique was used instead, not represented as a standalone Unslop run.

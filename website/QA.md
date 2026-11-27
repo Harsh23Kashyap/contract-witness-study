@@ -18,3 +18,7 @@
 | Local editor | Mobile action wrapping fixed; Cancel returns contenteditable=false; content controls restored |
 
 The inherited edit infrastructure was checked as shipped; it is local editing, not a publication control. Fonts are locally served WOFF2 with retained licenses. Chart values have a semantic table alternative; formulas wrap. See ACCESSIBILITY_PERFORMANCE.md for separate axe, contrast, Lighthouse and unverified screen-reader/print coverage. Final publication checks and hosted report IDs are saved in results/site-publication.json and results/performance.json.
+
+## Row containment regression check
+
+Owner screenshot regression fixed: non-shrinking list buttons, readable secondary labels, and stacked comparisons at constrained widths. Checked 101 rows at 1440px/100%, 1440px/200%, and 390px/200%; zero overflowing rows, zero overlaps, no horizontal document overflow. At 768px/100%, the long Saturating increment task filter returned nine readable rows and the formula comparison stacked. These are browser layout checks; no new Lighthouse or screen-reader speech result is claimed for this CSS patch.

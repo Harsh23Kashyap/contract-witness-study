@@ -435,6 +435,10 @@ label input {
   padding: 4px;
 }
 .case-list button {
+  flex: 0 0 auto;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
   text-align: left;
   border-color: var(--line);
   padding: 16px;
@@ -474,7 +478,7 @@ label input {
 }
 .formula-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 .formula {
@@ -1140,5 +1144,41 @@ details p {
   }
   .witness-board {
     max-width: 640px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1200px) {
+  .formula-grid {
+    grid-template-columns: 1fr;
+  }
+  .probe-top,
+  .detail-head {
+    flex-wrap: wrap;
+  }
+  .probe-top label {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}
+.large-type .formula-grid {
+  grid-template-columns: 1fr;
+}
+.large-type .detail-head,
+.large-type .probe-top {
+  flex-wrap: wrap;
+}
+.large-type .probe-top label {
+  flex-basis: 100%;
+  max-width: none;
+}
+.case > .badge {
+  justify-self: start;
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .section-head {
+    display: block;
+  }
+  .section-head > p {
+    margin-top: 16px;
   }
 }
