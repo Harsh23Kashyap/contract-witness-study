@@ -190,14 +190,17 @@ input {
 .skip {
   position: absolute;
   left: 24px;
-  top: -100px;
+  top: 8px;
   z-index: 20000;
   background: var(--surface);
   padding: 16px;
+
+  max-width: calc(100% - 48px);
+  transform: translateY(calc(-100% - 32px));
 }
 .skip:focus {
   top: 8px;
-}
+ transform: none; }
 .header {
   display: flex;
   align-items: center;
