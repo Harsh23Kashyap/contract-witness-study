@@ -96,7 +96,12 @@ def primary(call, directory):
     command.append("-")
     try:
         result = subprocess.run(
-            command, input=call["prompt"], capture_output=True, text=True, timeout=240
+            command,
+            input=call["prompt"],
+            capture_output=True,
+            text=True,
+            timeout=240,
+            check=False,
         )
     except subprocess.TimeoutExpired as error:
 
@@ -157,7 +162,7 @@ def local(call, directory, data):
             timeout=300,
         ) as response:
             result = json.load(response)
-    except Exception as error:
+    except (OSError, ValueError) as error:
         return {"request": request, "error": str(error), "fatal": True}
     return {
         "request": request,
