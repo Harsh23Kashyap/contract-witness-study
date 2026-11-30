@@ -1,0 +1,13 @@
+# Witness-review sources and scope
+
+Checked 30 November 2026.
+
+- [claimcheck v1](https://arxiv.org/abs/2610.17358v1) and its [official code](https://github.com/metareflection/claimcheck), upstream HEAD `8eb37fedc0acb5bc5f89efc3933cb3955268a4bd`. The original project read the paper; this upgrade rechecked its limitations/related specification-comparison paths. Reference/trace comparison already exists in this line of work. The extension is a matched evidence-handoff check, not an invention of distinguishing executions or a reproduction of the paper's models/data.
+- [Qwen2.5-Coder-14B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct), official model card, Apache 2.0. The installed Ollama artifact is quantized Q4_K_M, 14.8B, digest `9ec8897f747e246e970bc5cfdda85aafd47a5f7ed0c7036ed305929101a4eaf1688`. Its observed runtime version, tag, template, parameters and metadata are frozen under `local_model` in `inputs.json`. Weights are not redistributed.
+- [Ollama chat API](https://docs.ollama.com/api/chat): stateless message requests, schema output, seed/temperature/context settings and reported token/duration fields. Raw local response bodies retain those fields. Repeated calls are serial within the provider.
+- Installed Codex CLI 0.153.0 help and generated app-server schema were inspected for ephemeral execution, model catalog discovery and configuration flags. `primary-model-catalog.json` preserves the read-only supported-model listing used before the prospective amendment. A listing is not evidence of successful execution: the original model was unsupported and the amended attempt stopped after five valid responses on HTTP 429. The actual served hosted weight revision is opaque.
+- Original authored integer/application formulas, solver statuses and witnesses remain in their preserved project files. Z3's exact encoded comparison supplies the labels; the model cannot outperform that oracle on its own labels. The English-to-formula correspondence remains an assumption.
+
+The full execution branch contains a machine-local skill-path inventory and raw CLI diagnostics. Those are excluded from public history and source downloads. The released scientific fields have their own public hashes, alongside the original private receipts and an explicit omission statement. This boundary does not hide failed/invalid calls or promote the local replication to primary.
+
+Implementation and analysis by Harsh Kashyap with Codex assistance. The UI review also uses Damir Sokolovsky's [Unslop](https://github.com/heydamir/unslop), CC BY 4.0, revision `620163eedb3529d9cd23a3994ed8d287d06f760d`; project-specific choices and remaining manual gaps are recorded separately. No affiliation, endorsement or outreach send is implied.

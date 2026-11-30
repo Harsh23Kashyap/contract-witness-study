@@ -1,0 +1,454 @@
+{
+  "status": "Primary comparisons incomplete; local replication reported separately",
+  "population": {
+    "cases": 153,
+    "base_tasks": 18,
+    "equivalent": 62,
+    "changed": 91,
+    "scope": "Existing inspected authored fixtures; no held-out task or human-utility claim"
+  },
+  "inputs_sha256": "d873068344a291131c9924fa85aafd47a5f7ed0c7036ed305929101a4eaf1688",
+  "analysis_sha256": "756905ae10d31899449db85e11c9a023d7bb6fb8e7dee7862bf95570c635bde7",
+  "preparation_wall_seconds": 0.18762974999935977,
+  "providers": {
+    "registered_primary": {
+      "model": "gpt-6.1-sol",
+      "attempt": "runs/01/primary",
+      "state": {
+        "status": "stopped",
+        "recorded": 1,
+        "planned": 459,
+        "reason": "client_or_service_failure",
+        "finished_unix": 1796024769.580021
+      },
+      "complete": false,
+      "arms": {
+        "formulas": {
+          "planned": 153,
+          "recorded": 1,
+          "valid": 0,
+          "missing": 152,
+          "invalid": 1,
+          "uncertain": 0,
+          "correct": 0,
+          "equivalent_total": 62,
+          "equivalent_correct": 0,
+          "wrong_equivalence": 0,
+          "wrong_change": 0,
+          "changed_total": 91,
+          "changed_correct": 0,
+          "accuracy": 0.0,
+          "balanced_accuracy": 0.0
+        },
+        "valid_examples": {
+          "planned": 153,
+          "recorded": 0,
+          "valid": 0,
+          "missing": 153,
+          "invalid": 0,
+          "uncertain": 0,
+          "correct": 0,
+          "equivalent_total": 62,
+          "equivalent_correct": 0,
+          "wrong_equivalence": 0,
+          "wrong_change": 0,
+          "changed_total": 91,
+          "changed_correct": 0,
+          "accuracy": 0.0,
+          "balanced_accuracy": 0.0
+        },
+        "selected_evidence": {
+          "planned": 153,
+          "recorded": 0,
+          "valid": 0,
+          "missing": 153,
+          "invalid": 0,
+          "uncertain": 0,
+          "correct": 0,
+          "equivalent_total": 62,
+          "equivalent_correct": 0,
+          "wrong_equivalence": 0,
+          "wrong_change": 0,
+          "changed_total": 91,
+          "changed_correct": 0,
+          "accuracy": 0.0,
+          "balanced_accuracy": 0.0
+        }
+      },
+      "comparisons": {
+        "selected_vs_valid": {
+          "left": "selected_evidence",
+          "right": "valid_examples",
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 153,
+          "balanced_accuracy_difference": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "resamples": 5000,
+          "seed": 20261130,
+          "clusters": 18
+        },
+        "selected_vs_formulas": {
+          "left": "selected_evidence",
+          "right": "formulas",
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 153,
+          "balanced_accuracy_difference": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "resamples": 5000,
+          "seed": 20261130,
+          "clusters": 18
+        },
+        "valid_vs_formulas": {
+          "left": "valid_examples",
+          "right": "formulas",
+          "fixes": 0,
+          "regressions": 0,
+          "ties": 153,
+          "balanced_accuracy_difference": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "resamples": 5000,
+          "seed": 20261130,
+          "clusters": 18
+        }
+      },
+      "favorable_criterion_met": false,
+      "costs": {
+        "formulas": {
+          "recorded_calls": 1,
+          "wall_seconds": 5.2574854159993265,
+          "median_request_seconds": 5.2574854159993265,
+          "input_tokens_reported": 0,
+          "output_tokens_reported": 0,
+          "calls_with_reported_usage": 0,
+          "failed_call_cost_note": "Unreported usage is unknown, not proven zero; wall time includes failures and client overhead."
+        },
+        "valid_examples": {
+          "recorded_calls": 0,
+          "wall_seconds": 0,
+          "median_request_seconds": null,
+          "input_tokens_reported": 0,
+          "output_tokens_reported": 0,
+          "calls_with_reported_usage": 0,
+          "failed_call_cost_note": "Unreported usage is unknown, not proven zero; wall time includes failures and client overhead."
+        },
+        "selected_evidence": {
+          "recorded_calls": 0,
+          "wall_seconds": 0,
+          "median_request_seconds": null,
+          "input_tokens_reported": 0,
+          "output_tokens_reported": 0,
+          "calls_with_reported_usage": 0,
+          "failed_call_cost_note": "Unreported usage is unknown, not proven zero; wall time includes failures and client overhead."
+        }
+      },
+      "manifest_sha256": "7a89f390fb01d825163e62f2734bbe89cd64bcccf3225b14ec0968d84bee8889",
+      "decisions_sha256": "3de6b2cb50947cc9d72427470018a564488501387327a2b3d7862a72da11ddaa"
+    },
+    "amended_primary": {
+      "model": "gpt-6-astra",
+      "attempt": "runs/02/primary",
+      "state": {
+        "status": "stopped",
+        "recorded": 6,
+        "planned": 459,
+        "reason": "client_or_service_failure",
+        "finished_unix": 1796025052.891274
+      },
+      "complete": false,
+      "arms": {
+        "formulas": {
+          "planned": 153,
+          "recorded": 4,
+          "valid": 3,
+          "missing": 149,
+          "invalid": 1,
+          "uncertain": 0,
+          "correct": 3,
+          "equivalent_total": 62,
+          "equivalent_correct": 0,
+          "wrong_equivalence": 0,
+          "wrong_change": 0,
+          "changed_total": 91,
+          "changed_correct": 3,
+          "accuracy": 0.0196078431372549,
+          "balanced_accuracy": 0.016483516483516484
+        },
+        "valid_examples": {
+          "planned": 153,
+          "recorded": 1,
+          "valid": 1,
+          "missing": 152,
+          "invalid": 0,
+          "uncertain": 0,
+          "correct": 1,
+          "equivalent_total": 62,
+          "equivalent_correct": 0,
+          "wrong_equivalence": 0,
+          "wrong_change": 0,
+          "changed_total": 91,
+          "changed_correct": 1,
+          "accuracy": 0.006535947712418301,
+          "balanced_accuracy": 0.005494505494505495
+        },
+        "selected_evidence": {
+          "planned": 153,
+          "recorded": 1,
+          "valid": 1,
+          "missing": 152,
+          "invalid": 0,
+          "uncertain": 0,
+          "correct": 1,
+          "equivalent_total": 62,
+          "equivalent_correct": 0,
+          "wrong_equivalence": 0,
+          "wrong_change": 0,
+          "changed_total": 91,
+          "changed_correct": 1,
+          "accuracy": 0.006535947712418301,
+          "balanced_accuracy": 0.005494505494505495
+        }
+      },
+      "comparisons": {
+        "selected_vs_valid": {
+          "left": "selected_evidence",
+          "right": "valid_examples",
+          "fixes": 1,
+          "regressions": 1,
+          "ties": 151,
+          "balanced_accuracy_difference": 0.0,
+          "cluster_bootstrap_95": [
+            -0.017045454545454544,
+            0.015789473684210527
+          ],
+          "resamples": 5000,
+          "seed": 20261130,
+          "clusters": 18
+        },
+        "selected_vs_formulas": {
+          "left": "selected_evidence",
+          "right": "formulas",
+          "fixes": 1,
+          "regressions": 3,
+          "ties": 149,
+          "balanced_accuracy_difference": -0.010989010989010988,
+          "cluster_bootstrap_95": [
+            -0.03296703296703297,
+            0.010526315789473686
+          ],
+          "resamples": 5000,
+          "seed": 20261130,
+          "clusters": 18
+        },
+        "valid_vs_formulas": {
+          "left": "valid_examples",
+          "right": "formulas",
+          "fixes": 1,
+          "regressions": 3,
+          "ties": 149,
+          "balanced_accuracy_difference": -0.010989010989010988,
+          "cluster_bootstrap_95": [
+            -0.03260869565217391,
+            0.010992063492063449
+          ],
+          "resamples": 5000,
+          "seed": 20261130,
+          "clusters": 18
+        }
+      },
+      "favorable_criterion_met": false,
+      "costs": {
+        "formulas": {
+          "recorded_calls": 4,
+          "wall_seconds": 33.828231541001514,
+          "median_request_seconds": 8.137121562500397,
+          "input_tokens_reported": 25817,
+          "output_tokens_reported": 174,
+          "calls_with_reported_usage": 3,
+          "failed_call_cost_note": "Unreported usage is unknown, not proven zero; wall time includes failures and client overhead."
+        },
+        "valid_examples": {
+          "recorded_calls": 1,
+          "wall_seconds": 6.84674166700006,
+          "median_request_seconds": 6.84674166700006,
+          "input_tokens_reported": 8664,
+          "output_tokens_reported": 66,
+          "calls_with_reported_usage": 1,
+          "failed_call_cost_note": "Unreported usage is unknown, not proven zero; wall time includes failures and client overhead."
+        },
+        "selected_evidence": {
+          "recorded_calls": 1,
+          "wall_seconds": 9.503720499999872,
+          "median_request_seconds": 9.503720499999872,
+          "input_tokens_reported": 8666,
+          "output_tokens_reported": 74,
+          "calls_with_reported_usage": 1,
+          "failed_call_cost_note": "Unreported usage is unknown, not proven zero; wall time includes failures and client overhead."
+        }
+      },
+      "manifest_sha256": "9116060fc6d91790169e2a82e42af5f5e388a0a49193940c887738149479f273",
+      "decisions_sha256": "a80c38f06e0bd00759c34e8f5d50fab8883b20890d874f489a11094567349b40"
+    },
+    "local_replication": {
+      "model": "qwen2.5-coder:14b-instruct",
+      "attempt": "runs/01/local",
+      "state": {
+        "status": "complete",
+        "recorded": 459,
+        "planned": 459,
+        "reason": null,
+        "finished_unix": 1796028500.211006
+      },
+      "complete": true,
+      "arms": {
+        "formulas": {
+          "planned": 153,
+          "recorded": 153,
+          "valid": 153,
+          "missing": 0,
+          "invalid": 0,
+          "uncertain": 0,
+          "correct": 146,
+          "equivalent_total": 62,
+          "equivalent_correct": 57,
+          "wrong_equivalence": 2,
+          "wrong_change": 5,
+          "changed_total": 91,
+          "changed_correct": 89,
+          "accuracy": 0.954248366013072,
+          "balanced_accuracy": 0.9486884083658277
+        },
+        "valid_examples": {
+          "planned": 153,
+          "recorded": 153,
+          "valid": 153,
+          "missing": 0,
+          "invalid": 0,
+          "uncertain": 0,
+          "correct": 146,
+          "equivalent_total": 62,
+          "equivalent_correct": 56,
+          "wrong_equivalence": 1,
+          "wrong_change": 6,
+          "changed_total": 91,
+          "changed_correct": 90,
+          "accuracy": 0.954248366013072,
+          "balanced_accuracy": 0.946118397731301
+        },
+        "selected_evidence": {
+          "planned": 153,
+          "recorded": 153,
+          "valid": 153,
+          "missing": 0,
+          "invalid": 0,
+          "uncertain": 0,
+          "correct": 147,
+          "equivalent_total": 62,
+          "equivalent_correct": 56,
+          "wrong_equivalence": 0,
+          "wrong_change": 6,
+          "changed_total": 91,
+          "changed_correct": 91,
+          "accuracy": 0.9607843137254902,
+          "balanced_accuracy": 0.9516129032258065
+        }
+      },
+      "comparisons": {
+        "selected_vs_valid": {
+          "left": "selected_evidence",
+          "right": "valid_examples",
+          "fixes": 1,
+          "regressions": 0,
+          "ties": 152,
+          "balanced_accuracy_difference": 0.005494505494505475,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.01666666666666672
+          ],
+          "resamples": 5000,
+          "seed": 20261130,
+          "clusters": 18
+        },
+        "selected_vs_formulas": {
+          "left": "selected_evidence",
+          "right": "formulas",
+          "fixes": 2,
+          "regressions": 1,
+          "ties": 150,
+          "balanced_accuracy_difference": 0.00292449485997881,
+          "cluster_bootstrap_95": [
+            -0.019383172955044773,
+            0.022471910112359494
+          ],
+          "resamples": 5000,
+          "seed": 20261130,
+          "clusters": 18
+        },
+        "valid_vs_formulas": {
+          "left": "valid_examples",
+          "right": "formulas",
+          "fixes": 1,
+          "regressions": 1,
+          "ties": 151,
+          "balanced_accuracy_difference": -0.002570010634526665,
+          "cluster_bootstrap_95": [
+            -0.0234375,
+            0.015306122448979664
+          ],
+          "resamples": 5000,
+          "seed": 20261130,
+          "clusters": 18
+        }
+      },
+      "favorable_criterion_met": false,
+      "costs": {
+        "formulas": {
+          "recorded_calls": 153,
+          "wall_seconds": 1209.313576209005,
+          "median_request_seconds": 6.968324584000584,
+          "input_tokens_reported": 67314,
+          "output_tokens_reported": 9394,
+          "calls_with_reported_usage": 153,
+          "failed_call_cost_note": "Unreported usage is unknown, not proven zero; wall time includes failures and client overhead."
+        },
+        "valid_examples": {
+          "recorded_calls": 153,
+          "wall_seconds": 1299.22897741401,
+          "median_request_seconds": 8.023435999999492,
+          "input_tokens_reported": 76454,
+          "output_tokens_reported": 9637,
+          "calls_with_reported_usage": 153,
+          "failed_call_cost_note": "Unreported usage is unknown, not proven zero; wall time includes failures and client overhead."
+        },
+        "selected_evidence": {
+          "recorded_calls": 153,
+          "wall_seconds": 1216.7871225449935,
+          "median_request_seconds": 7.983496417000424,
+          "input_tokens_reported": 76455,
+          "output_tokens_reported": 9558,
+          "calls_with_reported_usage": 153,
+          "failed_call_cost_note": "Unreported usage is unknown, not proven zero; wall time includes failures and client overhead."
+        }
+      },
+      "manifest_sha256": "c261eae6cf6791fb3337c3c2973613c91163e54209a17ad800e2d002a79bd6ab",
+      "decisions_sha256": "b2d7b011dcbe034de7bb0f1071791e303fdc8d9dd4770df995eb739c68e2b164"
+    }
+  },
+  "oracle_control": "The four-query formal checker is the label source. All 153 domain/behavior decisions resolved. A model cannot improve that exact oracle on its own labels.",
+  "limits": [
+    "Incomplete primary cannot establish the registered primary effect",
+    "Quantized local model and authored task mix do not establish frontier or real-world performance",
+    "Cluster intervals do not address shared cross-task templates, reference errors or pretraining exposure",
+    "Tokens and latency are computational cost, not human review effort"
+  ]
+}

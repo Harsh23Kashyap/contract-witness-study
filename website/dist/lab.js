@@ -1,5 +1,5 @@
-import { motionControls } from "./motion.js";
-import { inventoryPolicy } from "./application-model.mjs";
+import { motionControls } from "./motion.js?v=dae642995535";
+import { inventoryPolicy } from "./application-model.mjs?v=5bff6e3f1d1f";
 
 const payload = JSON.parse(
   document.getElementById("application-data").textContent,

@@ -1,0 +1,232 @@
+<section
+  id="policy-review"
+  class="policy-review wrap section"
+  aria-labelledby="policy-heading"
+  tabindex="-1"
+>
+  <div class="section-head">
+    <div>
+      <p class="caption">Policy-change review · authored fixtures</p>
+      <h2 id="policy-heading">
+        Review the edit.<br />Leave an executable example.
+      </h2>
+    </div>
+    <p>
+      Compare the two guarantees, try an execution, and export a decision
+      another researcher can inspect.
+    </p>
+  </div>
+  <p class="policy-boundary">
+    Saved solver evidence and live arithmetic on fixed formulas. Personal
+    reviews never change study results or approve a production policy.
+  </p>
+  <p id="policy-load-status" class="caption" role="status">
+    Preparing the interactive review. Saved formulas remain readable below.
+  </p>
+  <div id="policy-workspace" class="policy-workspace" inert>
+    <div
+      class="policy-queue"
+      role="region"
+      aria-label="Proposed contract changes"
+    >
+      <label for="policy-collection">Collection</label
+      ><select id="policy-collection">
+        <option value="application">52 application-policy changes</option>
+        <option value="integer">101 integer-contract changes</option>
+      </select>
+      <label for="policy-task">Policy or task</label
+      ><select id="policy-task">
+        <option value="all">All policies</option>
+      </select>
+      <label for="policy-search">Find a change</label
+      ><input
+        id="policy-search"
+        type="search"
+        placeholder="Policy, edit or formula"
+      />
+      <label for="policy-filter">Review status</label
+      ><select id="policy-filter">
+        <option value="all">All changes</option>
+        <option value="unreviewed">Unreviewed</option>
+        <option value="reviewed">Reviewed</option>
+      </select>
+      <p id="policy-count" class="caption" role="status">
+        52 saved application changes
+      </p>
+      <a class="caption policy-skip" href="#policy-case-title"
+        >Skip to selected change</a
+      >
+      <div id="policy-list" class="policy-list"><!-- POLICY_QUEUE --></div>
+      <button id="policy-clear">Clear filters</button>
+    </div>
+    <div class="policy-detail">
+      <div class="policy-change-head">
+        <p class="caption" id="policy-case-key">
+          Application policy · saved comparison
+        </p>
+        <h3 id="policy-case-title" tabindex="-1"><!-- POLICY_TITLE --></h3>
+        <p id="policy-requirement"><!-- POLICY_REQUIREMENT --></p>
+      </div>
+      <div class="policy-formula-pair">
+        <section>
+          <h4>Reference guarantee</h4>
+          <pre id="policy-reference"><!-- POLICY_REFERENCE --></pre>
+        </section>
+        <section>
+          <h4>Proposed guarantee</h4>
+          <pre id="policy-candidate"><!-- POLICY_CANDIDATE --></pre>
+        </section>
+      </div>
+      <p id="policy-text-change" class="caption">
+        A textual edit and a semantic change are different questions.
+      </p>
+      <section
+        class="policy-execution"
+        aria-labelledby="policy-execution-heading"
+      >
+        <div class="policy-section-title">
+          <h4 id="policy-execution-heading">Try a complete execution</h4>
+          <span class="caption"
+            >Exact integer arithmetic · up to 40 digits</span
+          >
+        </div>
+        <div
+          id="policy-examples"
+          class="policy-example-choices"
+          role="group"
+          aria-label="Execution examples"
+        >
+          <!-- POLICY_EXAMPLES -->
+        </div>
+        <form id="policy-execution-form">
+          <div id="policy-fields" class="policy-fields">
+            <!-- POLICY_FIELDS -->
+          </div>
+          <button type="submit">Check this execution</button>
+          <p id="policy-input-error" role="alert" hidden></p>
+        </form>
+        <p id="policy-citation" class="caption">
+          Saved examples are checked assignments, not a proof of global
+          equivalence.
+        </p>
+        <figure class="policy-gate-figure">
+          <figcaption>One execution, two contract gates</figcaption>
+          <div id="policy-gates" class="policy-gate-frame"></div>
+        </figure>
+        <div
+          class="policy-table-scroll"
+          role="region"
+          aria-label="Execution truth ledger"
+          tabindex="0"
+        >
+          <table class="policy-truth">
+            <caption id="policy-ledger-caption">
+              This execution's input and output checks
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Contract</th>
+                <th scope="col">Legal input?</th>
+                <th scope="col">Postcondition?</th>
+                <th scope="col">Allows execution?</th>
+              </tr>
+            </thead>
+            <tbody id="policy-ledger">
+              <!-- POLICY_LEDGER -->
+            </tbody>
+          </table>
+        </div>
+        <p
+          id="policy-execution-conclusion"
+          class="policy-execution-conclusion"
+          role="status"
+        >
+          Check an execution to compare the two guarantees.
+        </p>
+        <div
+          class="policy-steps"
+          role="group"
+          aria-label="Review explanation steps"
+        >
+          <button data-policy-step="0" aria-pressed="true">1. Edit</button
+          ><button data-policy-step="1" aria-pressed="false">2. Input</button
+          ><button data-policy-step="2" aria-pressed="false">3. Output</button
+          ><button data-policy-step="3" aria-pressed="false">
+            4. Decision
+          </button>
+        </div>
+        <div class="policy-transport">
+          <button id="policy-previous">Previous step</button
+          ><button id="policy-play">Play explanation</button
+          ><button id="policy-next">Next step</button>
+        </div>
+        <p id="policy-step-description" class="caption" role="status">
+          The explanation has four finite steps.
+        </p>
+      </section>
+      <details id="policy-formal">
+        <summary>Reveal the saved global formal result</summary>
+        <div id="policy-formal-result"></div>
+        <p class="caption">
+          These are saved solver queries. A few agreeing executions do not prove
+          equivalence. Reference formulas are authored assumptions about the
+          intended policy.
+        </p>
+      </details>
+      <form id="policy-decision-form" class="policy-decision-form">
+        <div>
+          <h4>Your review decision</h4>
+          <p class="caption">
+            Cites the execution currently shown. Add what still needs checking.
+          </p>
+        </div>
+        <label for="policy-decision"
+          >Next action<select id="policy-decision" required>
+            <option value="">Choose a decision</option>
+            <option>Needs revision</option>
+            <option>Equivalent change</option>
+            <option>Needs intent review</option>
+          </select></label
+        >
+        <label for="policy-note"
+          >Review note
+          <span class="caption">Optional, up to 2,000 characters</span
+          ><textarea
+            id="policy-note"
+            maxlength="2000"
+            rows="3"
+            placeholder="Which input, output or intended guarantee needs attention?"
+          ></textarea>
+        </label>
+        <div class="policy-save-actions">
+          <button type="submit" class="policy-primary">Save review</button
+          ><button type="button" id="policy-remove" disabled>
+            Remove this review</button
+          ><button type="button" id="policy-undo" hidden>Undo removal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="policy-export">
+    <div>
+      <h3>Your review packet</h3>
+      <p id="policy-saved-count">No saved reviews yet.</p>
+      <p id="policy-storage" class="caption">
+        Stored in this browser. Export a portable copy to keep it.
+      </p>
+    </div>
+    <div class="policy-export-actions">
+      <button id="policy-json" disabled>Export JSON</button
+      ><button id="policy-markdown" disabled>Export Markdown</button>
+    </div>
+  </div>
+  <p id="policy-status" role="status" aria-live="polite" class="caption"></p>
+  <noscript
+    ><p>
+      The interactive inspector needs JavaScript.
+      <a href="./policy-review-data.json"
+        >Download its saved contract evidence.</a
+      >
+    </p></noscript
+  >
+</section>

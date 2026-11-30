@@ -1,0 +1,25 @@
+# Policy-change inspector contract
+
+30 November 2026. The approved upgrade brief calls for a useful review task and a matched witness experiment. Preserve the original study, its scenes, formulas, results and unknown checks. This specification adds the missing decision/export workflow.
+
+The application is an authored policy-change review, not a production pull request or a browser SMT service. A visitor chooses a saved edit, compares its reference and candidate, tries a complete integer execution, inspects the saved global checks, records a personal decision and exports Markdown or JSON. Its exact formal comparison is distinct from the incomplete primary model study and the completed secondary local replication. Human review utility is unmeasured.
+
+Use the established Sora/slate identity and formula-only IBM Plex Mono. Existing light/dark tokens, 8/16/24/32/48px spacing, 44px targets, 8px control corners, restrained borders and visible keyboard focus remain. Keep review notes in plain text. New controls scale with --font-scale. At constrained widths, stack the change list, formulas, execution and decision; reserve diagram geometry before module load. Do not copy Jure's rank correspondence composition.
+
+Signature: one actual execution branches through reference and candidate input/behavior gates. A ledger below it names each side's domain and permitted-output result. These are calculated truths of the fixed formulas, never inferred biomedical links or decorative nodes. Desktop SVG and adjacent semantic table tell the same story. On small screens or enlarged text the table takes priority; do not shrink a desktop diagram into unreadable labels.
+
+Four finite, user-started stages: inspect edit, check legal inputs, check output, record decision. Provide direct steps, Previous/Next, Play/Pause/Resume and a finite endpoint. Stop when hidden/offscreen; preserve page-level pause and reduced-motion static stepping. Keep text visible throughout. An example where both sides agree is not evidence of global equivalence.
+
+Filters: application/integer collection, policy/task, search, all/unreviewed/reviewed. Buttons in the bounded change list must never shrink or overlap, including 200% text. Preserve the selected case and draft when searching. Zero matches offers Clear filters. The first application case is the saved inventory conservation edit. Its counterexample and two independently checked valid reference executions are available explicitly.
+
+Inputs: signed mathematical integers, up to 40 digits per field. Evaluate only the exported restricted AST, using BigInt; never eval or Number arithmetic. Explain invalid/missing fields in place and preserve the user's entry. Negative modulo follows the positive-divisor mathematical convention used by the original interpreter. Saved global equivalence is established by the preserved solver queries, not finite browser examples.
+
+Decision: Needs revision / Equivalent change / Needs intent review. Cite a saved or newly checked execution and write an optional note. Save locally, remove with Undo, export JSON or readable Markdown. Record source hashes, formulas, exact values, reference/candidate checks, reviewer decision, note, and whether the formal result was revealed. An elapsed-open-time field is personal metadata, includes idle time, and is not a usability measurement. Never add reviews to model scores or scientific totals.
+
+Store unsupported or stale local notes without overwriting them; offer an in-memory session and export. If storage is unavailable, explain tab-only persistence. If embedded evidence is malformed, keep the review controls inert and leave original evidence downloads usable. Source/editor Cancel restoration must rebind the component and preserve drafts. No accounts, external writes, model calls, arbitrary policy uploads or deployment actions are part of this flow.
+
+Acceptance: independent Python-to-JavaScript truth parity, including integers beyond Number precision; source-to-export equality; native desktop/tablet/phone, both themes, enlarged text, keyboard, invalid/empty/storage states, finite/reduced motion, actual exports and editor restoration; whole-document axe with incompletes retained; exact-head publication/artifact equality and first official performance reports. Spoken-reader testing and human study claims remain separate.
+
+Unslop: Damir Sokolovsky (@heydamir), https://github.com/heydamir/unslop, CC BY 4.0, revision 620163eedb3529d9cd23a3994ed8d287d06f760d. UI, Clean Slop, Humanizer and prompt guidance apply without artificial mistakes or inflated authorship.
+
+Reading order: question, concrete distinguishing example and review action lead the page. Keep the local single-correction finding and uncertainty visible. Four exclusive disclosures provide the review workspace, judge comparison, original solver studies and reproduction evidence. Legacy case links reveal their target section. Preserve this hierarchy after editor Cancel. Recorded per-case model judgments are escaped text with source hashes, and exported reviews carry them separately from executable truth.

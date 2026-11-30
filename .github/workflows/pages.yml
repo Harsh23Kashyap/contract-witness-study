@@ -7,6 +7,7 @@ on:
       - 'website/**'
       - 'scripts/**'
       - 'tests/**'
+      - 'experiments/witness-review-v2/**'
       - 'results/applications.json'
       - 'results/study.json'
       - 'results/validation.json'
@@ -35,6 +36,10 @@ jobs:
       - run: uv run python scripts/check_applications.py
       - run: uv run python scripts/validate.py
       - run: uv run python website/build.py
+      - run: uv run python website/verify_review.py
+      - run: node --test website/review-model.test.mjs
+      - run: uv run python experiments/witness-review-v2/validate_inputs.py
+      - run: uv run python experiments/witness-review-v2/validate_public.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

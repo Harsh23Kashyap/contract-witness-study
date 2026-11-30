@@ -22,7 +22,7 @@
     </style>
   </head>
   <body>
-    <a class="skip" href="#explorer">Skip to contract explorer</a>
+    <a class="skip" href="#policy-review">Skip to policy review</a>
     <main id="ui-content">
       <header class="header wrap">
         <a class="brand" href="#"
@@ -38,8 +38,10 @@
           >Contract Witness</a
         >
         <nav aria-label="Main">
-          <a href="#applications">Applications</a><a href="#explorer">Explore</a
-          ><a href="#results">Findings</a><a href="#evidence">Evidence</a
+          <a href="#policy-review">Review an edit</a
+          ><a href="#judge-study">Judge check</a
+          ><a href="#original-study">Original study</a
+          ><a href="#evidence">Evidence</a
           ><button
             data-motion-toggle
             class="motion-toggle"
@@ -53,15 +55,15 @@
       </header>
       <section class="hero wrap" aria-labelledby="headline">
         <div class="hero-copy">
-          <h1 id="headline">Make the loophole visible</h1>
-          <p>
-            Seven of 65 edits kept the original guarantee. Others admitted the
-            wrong output or excluded valid inputs. See the difference, then try
-            an inventory policy yourself.
+          <h1 id="headline">What does<br />this edit allow?</h1>
+          <p class="lead">
+            Drop nonnegativity from an absolute-value contract and it allows −1
+            for an input of −1. Compare the guarantees, test an execution, and
+            export your review.
           </p>
           <div class="actions">
-            <a class="button primary" href="#applications"
-              >Try the inventory gate
+            <a class="button primary" href="#policy-review"
+              >Review a policy change
               <svg
                 width="18"
                 height="18"
@@ -72,10 +74,15 @@
                 aria-hidden="true"
               >
                 <path d="M4 12h16m-6-6 6 6-6 6" /></svg></a
-            ><a class="text-link" href="./downloads/findings.md"
-              >Read the study</a
+            ><a class="text-link" href="#judge-study"
+              >Inspect the judge check</a
             >
           </div>
+          <p class="hero-finding"><!-- JUDGE_TOPLINE --></p>
+          <p class="hero-limit">
+            Selected evidence versus ordinary examples on authored fixtures.
+            Primary attempts incomplete; human usefulness unmeasured.
+          </p>
           <p class="credit">
             By <a href="mailto:harsh.kashyap2001@gmail.com">Harsh Kashyap</a>. A
             follow-up motivated by
@@ -129,332 +136,421 @@
           </figcaption>
         </figure>
       </section>
-      <div class="wrap">
-        <div class="scope-strip">
-          <p><strong>12</strong><span>authored integer tasks</span></p>
-          <p><strong>101</strong><span>contracts checked</span></p>
-          <p><strong>58</strong><span>changed, each with a witness</span></p>
-        </div>
-        <p class="scope-note">
-          Seven combinations were inapplicable. Four auxiliary square-root
-          totality checks remain unresolved. This study does not rerun
-          claimcheck’s models or use its benchmark rows.
-        </p>
-      </div>
-      <section class="wrap section" aria-labelledby="examples-heading">
-        <div class="section-head">
-          <h2 id="examples-heading">Three cases worth opening</h2>
+      <section class="wrap reading-path" aria-labelledby="reading-heading">
+        <div class="reading-intro">
+          <h2 id="reading-heading">Inspect the guarantee</h2>
           <p>
-            An edit, a guarantee, and an input domain are different things.
-            These selected cases show why the checks are separate.
+            Try one edit first. Open the study and methods when you want the
+            detail.
           </p>
         </div>
-        <div class="case-grid">
-          <article class="case">
-            <span class="badge changed">Extra output</span>
-            <h3>A negative absolute value</h3>
-            <p>
-              Remove non-negativity and the candidate can return −1 for x = −1.
-            </p>
-            <code>r == x or r == -x</code
-            ><a class="text-link" href="#case=absolute--drop-conjunct"
-              >Inspect the witness</a
-            >
-          </article>
-          <article class="case">
-            <span class="badge equivalent">Same meaning</span>
-            <h3>A stricter-looking bound</h3>
-            <p>
-              Saturating increment already returns at least 1. Changing r ≥ 0 to
-              r &gt; 0 adds no restriction.
-            </p>
-            <code>r &gt; 0</code
-            ><a
-              class="text-link"
-              href="#case=saturating-increment--tighten-boundary"
-              >Inspect equivalence</a
-            >
-          </article>
-          <article class="case">
-            <span class="badge changed">Lost input</span>
-            <h3>The same outputs, less scope</h3>
-            <p>
-              A maximum contract restricted to x = 0 agrees on shared inputs,
-              but excludes other legal calls.
-            </p>
-            <code>requires x == 0</code
-            ><a class="text-link" href="#case=maximum--restrict-input"
-              >Inspect the lost input</a
-            >
-          </article>
-        </div>
-      </section>
-      <!-- APPLICATION_LAB -->
-      <section
-        id="explorer"
-        class="workbench section"
-        aria-labelledby="explorer-heading"
-      >
-        <div class="wrap">
-          <div class="section-head">
-            <h2 id="explorer-heading">What changed, exactly?</h2>
-            <p>
-              Browse the saved run. “Equivalent” means the four domain/behavior
-              checks found no difference in the encoded formulas.
-            </p>
-          </div>
-          <div class="filters">
-            <label
-              >Task<select id="task-filter">
-                <option value="all">All tasks</option>
-                <!-- TASK_OPTIONS -->
-              </select></label
-            ><label
-              >Mutation<select id="operator-filter">
-                <option value="all">All mutations</option>
-                <!-- OPERATOR_OPTIONS -->
-              </select></label
-            ><label
-              >Result<select id="result-filter">
-                <option value="all">All results</option>
-                <option value="changed">Meaning changed</option>
-                <option value="equivalent">Equivalent</option>
-              </select></label
-            ><button id="reset">Reset filters</button>
-          </div>
-          <p id="notice" class="notice" hidden></p>
-          <p id="status" class="sr-only" role="status" aria-live="polite"></p>
-          <div class="workbench-grid">
-            <aside role="region" aria-label="Contract list">
-              <div class="list-top">
-                <span class="caption" id="result-count">101 contracts</span
-                ><a class="caption" href="#detail">Skip to selected contract</a>
-              </div>
-              <div id="case-list" class="case-list"><!-- INITIAL_LIST --></div>
-            </aside>
-            <div
-              id="detail"
-              class="detail"
-              role="region"
-              aria-label="Selected contract"
-              tabindex="-1"
-            >
-              <!-- INITIAL_DETAIL -->
+        <details class="study-depth" name="contract-depth" id="review-tool">
+          <summary>
+            <span class="depth-number">01</span
+            ><span
+              ><strong>Review a policy change</strong
+              ><small
+                >Try exact executions, inspect the formal result, export a
+                decision.</small
+              ></span
+            ><span class="depth-action">Open workspace</span>
+          </summary>
+          <!-- POLICY_REVIEW -->
+        </details>
+        <details class="study-depth" name="contract-depth" id="judge-study">
+          <summary>
+            <span class="depth-number">02</span
+            ><span
+              ><strong>Inspect the witness-assisted judge check</strong
+              ><small
+                >One extra local correction; uncertain effect, incomplete
+                primary attempts.</small
+              ></span
+            ><span class="depth-action">Read findings</span>
+          </summary>
+          <!-- WITNESS_STUDY -->
+        </details>
+        <details class="study-depth" name="contract-depth" id="original-study">
+          <summary>
+            <span class="depth-number">03</span
+            ><span
+              ><strong>Explore the preserved solver studies</strong
+              ><small
+                >101 integer contracts, 52 policy comparisons, and the cases
+                behind them.</small
+              ></span
+            ><span class="depth-action">Explore evidence</span>
+          </summary>
+          <div class="wrap">
+            <div class="scope-strip">
+              <p><strong>12</strong><span>authored integer tasks</span></p>
+              <p><strong>101</strong><span>contracts checked</span></p>
+              <p>
+                <strong>58</strong><span>changed, each with a witness</span>
+              </p>
             </div>
-          </div>
-          <noscript
-            ><p>
-              JavaScript is needed to change the selected case. All results are
-              available in the downloadable JSON.
-            </p></noscript
-          >
-        </div>
-      </section>
-      <section
-        id="results"
-        class="wrap section"
-        aria-labelledby="results-heading"
-      >
-        <div class="section-head">
-          <h2 id="results-heading">Which edits preserved meaning?</h2>
-          <p>
-            Counts describe this authored suite. They are not estimates of
-            real-world defect rates or model accuracy.
-          </p>
-        </div>
-        <div class="chart-grid">
-          <div class="chart-box">
-            <div class="chart-key">
-              <span><i class="key-dot" aria-hidden="true"></i>Equivalent</span
-              ><span
-                ><i class="key-dot negative" aria-hidden="true"></i
-                >Changed</span
-              >
-            </div>
-            <div
-              class="chart-scroll"
-              role="region"
-              aria-label="Mutation outcomes chart"
-              tabindex="0"
-            >
-              <!-- OPERATOR_CHART -->
-            </div>
-            <p class="caption">
-              Each bar counts applicable contracts. Original, Conjoin True and
-              Double negation are the expected-equivalent arms. Seven planned
-              combinations were skipped.
+            <p class="scope-note">
+              Seven combinations were inapplicable. Four auxiliary square-root
+              totality checks remain unresolved. This study does not rerun
+              claimcheck’s models or use its benchmark rows.
             </p>
-            <details>
-              <summary>Read the counts as a table</summary>
-              <div class="table-scroll"><!-- OPERATOR_TABLE --></div>
-            </details>
           </div>
-          <aside
-            class="result-aside"
-            role="region"
-            aria-label="Input-domain comparison"
-          >
-            <h3>Input domains change the verdict</h3>
-            <div>
-              <div class="ablation">
-                <strong>12</strong
-                ><span
-                  >changed contracts look equivalent if only shared-input
-                  outputs are checked</span
+          <section class="wrap section" aria-labelledby="examples-heading">
+            <div class="section-head">
+              <h2 id="examples-heading">Three cases worth opening</h2>
+              <p>
+                An edit, a guarantee, and an input domain are different things.
+                These selected cases show why the checks are separate.
+              </p>
+            </div>
+            <div class="case-grid">
+              <article class="case">
+                <span class="badge changed">Extra output</span>
+                <h3>A negative absolute value</h3>
+                <p>
+                  Remove non-negativity and the candidate can return −1 for x =
+                  −1.
+                </p>
+                <code>r == x or r == -x</code
+                ><a class="text-link" href="#case=absolute--drop-conjunct"
+                  >Inspect the witness</a
                 >
-              </div>
-              <p>
-                All twelve input restrictions preserve the reference outputs
-                where both contracts accept the input.
-              </p>
+              </article>
+              <article class="case">
+                <span class="badge equivalent">Same meaning</span>
+                <h3>A stricter-looking bound</h3>
+                <p>
+                  Saturating increment already returns at least 1. Changing r ≥
+                  0 to r &gt; 0 adds no restriction.
+                </p>
+                <code>r &gt; 0</code
+                ><a
+                  class="text-link"
+                  href="#case=saturating-increment--tighten-boundary"
+                  >Inspect equivalence</a
+                >
+              </article>
+              <article class="case">
+                <span class="badge changed">Lost input</span>
+                <h3>The same outputs, less scope</h3>
+                <p>
+                  A maximum contract restricted to x = 0 agrees on shared
+                  inputs, but excludes other legal calls.
+                </p>
+                <code>requires x == 0</code
+                ><a class="text-link" href="#case=maximum--restrict-input"
+                  >Inspect the lost input</a
+                >
+              </article>
             </div>
-            <div>
-              <p>
-                Checking the domain finds what that comparison omits: valid
-                reference inputs that the candidate refuses.
-              </p>
-              <p>This is an ablation of our checker, not an LLM comparison.</p>
-              <a class="text-link" href="#case=maximum--restrict-input"
-                >See a domain witness</a
+          </section>
+          <!-- APPLICATION_LAB -->
+          <section
+            id="explorer"
+            class="workbench section"
+            aria-labelledby="explorer-heading"
+          >
+            <div class="wrap">
+              <div class="section-head">
+                <h2 id="explorer-heading">What changed, exactly?</h2>
+                <p>
+                  Browse the saved run. “Equivalent” means the four
+                  domain/behavior checks found no difference in the encoded
+                  formulas.
+                </p>
+              </div>
+              <div class="filters">
+                <label
+                  >Task<select id="task-filter">
+                    <option value="all">All tasks</option>
+                    <!-- TASK_OPTIONS -->
+                  </select></label
+                ><label
+                  >Mutation<select id="operator-filter">
+                    <option value="all">All mutations</option>
+                    <!-- OPERATOR_OPTIONS -->
+                  </select></label
+                ><label
+                  >Result<select id="result-filter">
+                    <option value="all">All results</option>
+                    <option value="changed">Meaning changed</option>
+                    <option value="equivalent">Equivalent</option>
+                  </select></label
+                ><button id="reset">Reset filters</button>
+              </div>
+              <p id="notice" class="notice" hidden></p>
+              <p
+                id="status"
+                class="sr-only"
+                role="status"
+                aria-live="polite"
+              ></p>
+              <div class="workbench-grid">
+                <aside role="region" aria-label="Contract list">
+                  <div class="list-top">
+                    <span class="caption" id="result-count">101 contracts</span
+                    ><a class="caption" href="#detail"
+                      >Skip to selected contract</a
+                    >
+                  </div>
+                  <div id="case-list" class="case-list">
+                    <!-- INITIAL_LIST -->
+                  </div>
+                </aside>
+                <div
+                  id="detail"
+                  class="detail"
+                  role="region"
+                  aria-label="Selected contract"
+                  tabindex="-1"
+                >
+                  <!-- INITIAL_DETAIL -->
+                </div>
+              </div>
+              <noscript
+                ><p>
+                  JavaScript is needed to change the selected case. All results
+                  are available in the downloadable JSON.
+                </p></noscript
               >
             </div>
-          </aside>
-        </div>
-      </section>
-      <section
-        id="evidence"
-        class="wrap section"
-        aria-labelledby="evidence-heading"
-      >
-        <div class="section-head">
-          <h2 id="evidence-heading">
-            Small enough to inspect.<br />Complete enough to rerun.
-          </h2>
-          <p>
-            A restricted expression language, pinned solver, saved queries and a
-            separate interpreter. Every displayed result comes from the local
-            run.
-          </p>
-        </div>
-        <div class="method-grid">
-          <div>
-            <h3>Four questions per comparison</h3>
-            <p>
-              Does the candidate lose legal inputs? Admit new ones? Add
-              permitted outputs? Remove permitted outputs? A distinguishing
-              assignment establishes a change. Four UNSAT answers establish
-              equivalence of these encoded relations.
-            </p>
-            <details>
-              <summary>Read the formulas and decision rule</summary>
+          </section>
+          <section
+            id="results"
+            class="wrap section"
+            aria-labelledby="results-heading"
+          >
+            <div class="section-head">
+              <h2 id="results-heading">Which edits preserved meaning?</h2>
               <p>
-                Reference precondition P and postcondition Q; candidate P′ and
-                Q′. Check P ∧ ¬P′, P′ ∧ ¬P, P ∧ P′ ∧ Q′ ∧ ¬Q, and P ∧ P′ ∧ Q ∧
-                ¬Q′. SAT gives a witness, UNSAT rules out that difference,
-                UNKNOWN leaves that query unresolved.
+                Counts describe this authored suite. They are not estimates of
+                real-world defect rates or model accuracy.
               </p>
+            </div>
+            <div class="chart-grid">
+              <div class="chart-box">
+                <div class="chart-key">
+                  <span
+                    ><i class="key-dot" aria-hidden="true"></i>Equivalent</span
+                  ><span
+                    ><i class="key-dot negative" aria-hidden="true"></i
+                    >Changed</span
+                  >
+                </div>
+                <div
+                  class="chart-scroll"
+                  role="region"
+                  aria-label="Mutation outcomes chart"
+                  tabindex="0"
+                >
+                  <!-- OPERATOR_CHART -->
+                </div>
+                <p class="caption">
+                  Each bar counts applicable contracts. Original, Conjoin True
+                  and Double negation are the expected-equivalent arms. Seven
+                  planned combinations were skipped.
+                </p>
+                <details>
+                  <summary>Read the counts as a table</summary>
+                  <div
+                    class="table-scroll"
+                    role="region"
+                    aria-label="Mutation outcome counts"
+                    tabindex="0"
+                  >
+                    <!-- OPERATOR_TABLE -->
+                  </div>
+                </details>
+              </div>
+              <aside
+                class="result-aside"
+                role="region"
+                aria-label="Input-domain comparison"
+              >
+                <h3>Input domains change the verdict</h3>
+                <div>
+                  <div class="ablation">
+                    <strong>12</strong
+                    ><span
+                      >changed contracts look equivalent if only shared-input
+                      outputs are checked</span
+                    >
+                  </div>
+                  <p>
+                    All twelve input restrictions preserve the reference outputs
+                    where both contracts accept the input.
+                  </p>
+                </div>
+                <div>
+                  <p>
+                    Checking the domain finds what that comparison omits: valid
+                    reference inputs that the candidate refuses.
+                  </p>
+                  <p>
+                    This is an ablation of our checker, not an LLM comparison.
+                  </p>
+                  <a class="text-link" href="#case=maximum--restrict-input"
+                    >See a domain witness</a
+                  >
+                </div>
+              </aside>
+            </div>
+          </section>
+        </details>
+        <details class="study-depth" name="contract-depth" id="reproduce-study">
+          <summary>
+            <span class="depth-number">04</span
+            ><span
+              ><strong>Check the assumptions and reproduce the work</strong
+              ><small
+                >Protocols, source code, independent checks and original
+                limitations.</small
+              ></span
+            ><span class="depth-action">Open methods</span>
+          </summary>
+          <section
+            id="evidence"
+            class="wrap section"
+            aria-labelledby="evidence-heading"
+          >
+            <div class="section-head">
+              <h2 id="evidence-heading">
+                Small enough to inspect.<br />Complete enough to rerun.
+              </h2>
               <p>
-                The run also checks domain satisfiability and whether a legal
-                input has no possible output. These are auxiliary checks, not
-                silently folded into the equivalence label.
+                A restricted expression language, pinned solver, saved queries
+                and a separate interpreter. Every displayed result comes from
+                the local run.
               </p>
-            </details>
-            <details>
-              <summary>Reproduction commands</summary>
-              <div class="code-block">
-                <pre><code>uv sync --frozen
+            </div>
+            <div class="method-grid">
+              <div>
+                <h3>Four questions per comparison</h3>
+                <p>
+                  Does the candidate lose legal inputs? Admit new ones? Add
+                  permitted outputs? Remove permitted outputs? A distinguishing
+                  assignment establishes a change. Four UNSAT answers establish
+                  equivalence of these encoded relations.
+                </p>
+                <details>
+                  <summary>Read the formulas and decision rule</summary>
+                  <p>
+                    Reference precondition P and postcondition Q; candidate P′
+                    and Q′. Check P ∧ ¬P′, P′ ∧ ¬P, P ∧ P′ ∧ Q′ ∧ ¬Q, and P ∧ P′
+                    ∧ Q ∧ ¬Q′. SAT gives a witness, UNSAT rules out that
+                    difference, UNKNOWN leaves that query unresolved.
+                  </p>
+                  <p>
+                    The run also checks domain satisfiability and whether a
+                    legal input has no possible output. These are auxiliary
+                    checks, not silently folded into the equivalence label.
+                  </p>
+                </details>
+                <details>
+                  <summary>Reproduction commands</summary>
+                  <div class="code-block">
+                    <pre><code>uv sync --frozen
 uv run python scripts/run_study.py
 uv run python scripts/validate.py
 uv run python -m unittest discover -s tests -v</code></pre>
-                <button data-copy-code aria-label="Copy reproduction commands">
-                  Copy
-                </button>
+                    <button
+                      data-copy-code
+                      aria-label="Copy reproduction commands"
+                    >
+                      Copy
+                    </button>
+                  </div>
+                  <p>
+                    Python and z3-solver versions, time limits, source hashes,
+                    formulas, statuses and runtime are included in the raw
+                    export.
+                  </p>
+                </details>
               </div>
-              <p>
-                Python and z3-solver versions, time limits, source hashes,
-                formulas, statuses and runtime are included in the raw export.
-              </p>
-            </details>
-          </div>
-          <div>
-            <h3>What this does not establish</h3>
-            <p>
-              The English requirements were formalized by hand. Z3 checks those
-              formulas; it cannot establish that they capture arbitrary human
-              intent. No model, Dafny compiler or Lean prover was evaluated.
-            </p>
-            <details>
-              <summary>Read the remaining limits</summary>
-              <p>
-                Twelve authored tasks, unbounded mathematical integers, no heap
-                or array reasoning, and no held-out evaluation. No source
-                benchmark labels were audited. A changed contract can still be
-                useful under another requirement.
-              </p>
-              <p>
-                Four square-root totality checks returned UNKNOWN with a
-                five-second per-query limit. Those cases’ four equivalence
-                queries resolved, but totality was not established by this run.
-                Thirteen candidates have a legal input with no output satisfying
-                their guarantee.
-              </p>
-              <p>
-                The independent interpreter verified 71 domain/behavior
-                assignments and found bounded witnesses for all 58 changed rows
-                over [−2,2]. Finite enumeration does not prove equivalence
-                outside that range.
-              </p>
-            </details>
-            <details>
-              <summary>Research sources and attribution</summary>
-              <p>
-                Motivated by
-                <a href="https://arxiv.org/abs/2610.17358v1"
-                  >claimcheck: Measuring and Improving Specification
-                  Faithfulness</a
-                >, by Martin Amster, One An, Holly Baker, Fernanda Graciolli,
-                Simon Henniger and Nada Amin. See the paper’s limitations and
-                equivalent-mutation discussion.
-              </p>
-              <p>
-                <a href="https://github.com/metareflection/claimcheck"
-                  >Upstream code</a
-                >
-                was inspected for context; this study is independently
-                implemented. These are authored fixtures, not the paper’s 3,234
-                rows. <a href="https://github.com/Z3Prover/z3">Z3</a> supplies
-                the solver.
-              </p>
-            </details>
-          </div>
-        </div>
-        <div class="downloads">
-          <a href="https://github.com/Harsh23Kashyap/contract-witness-study"
-            >Code and research<span class="caption"
-              >Protocol, tests and reproduction instructions</span
-            ></a
-          ><a href="./downloads/study.json" download
-            >Raw results<span class="caption"
-              >101 contracts, statuses, assignments and timings</span
-            ></a
-          ><a href="./downloads/source.zip" download
-            >Download the study<span class="caption"
-              >Code, protocol, findings and validation</span
-            ></a
-          >
-        </div>
+              <div>
+                <h3>What this does not establish</h3>
+                <p>
+                  The English requirements were formalized by hand. Z3 checks
+                  those formulas; it cannot establish that they capture
+                  arbitrary human intent. The original solver study evaluated no
+                  model, Dafny compiler or Lean prover. The witness-assisted
+                  judge check is reported separately in the review inspector.
+                </p>
+                <details>
+                  <summary>Read the remaining limits</summary>
+                  <p>
+                    Twelve authored tasks, unbounded mathematical integers, no
+                    heap or array reasoning, and no held-out evaluation. No
+                    source benchmark labels were audited. A changed contract can
+                    still be useful under another requirement.
+                  </p>
+                  <p>
+                    Four square-root totality checks returned UNKNOWN with a
+                    five-second per-query limit. Those cases’ four equivalence
+                    queries resolved, but totality was not established by this
+                    run. Thirteen candidates have a legal input with no output
+                    satisfying their guarantee.
+                  </p>
+                  <p>
+                    The independent interpreter verified 71 domain/behavior
+                    assignments and found bounded witnesses for all 58 changed
+                    rows over [−2,2]. Finite enumeration does not prove
+                    equivalence outside that range.
+                  </p>
+                </details>
+                <details>
+                  <summary>Research sources and attribution</summary>
+                  <p>
+                    Motivated by
+                    <a href="https://arxiv.org/abs/2610.17358v1"
+                      >claimcheck: Measuring and Improving Specification
+                      Faithfulness</a
+                    >, by Martin Amster, One An, Holly Baker, Fernanda
+                    Graciolli, Simon Henniger and Nada Amin. See the paper’s
+                    limitations and equivalent-mutation discussion.
+                  </p>
+                  <p>
+                    <a href="https://github.com/metareflection/claimcheck"
+                      >Upstream code</a
+                    >
+                    was inspected for context; this study is independently
+                    implemented. These are authored fixtures, not the paper’s
+                    3,234 rows.
+                    <a href="https://github.com/Z3Prover/z3">Z3</a> supplies the
+                    solver.
+                  </p>
+                </details>
+              </div>
+            </div>
+            <div class="downloads">
+              <a href="https://github.com/Harsh23Kashyap/contract-witness-study"
+                >Code and research<span class="caption"
+                  >Protocol, tests and reproduction instructions</span
+                ></a
+              ><a href="./downloads/study.json" download
+                >Raw results<span class="caption"
+                  >101 contracts, statuses, assignments and timings</span
+                ></a
+              ><a href="./downloads/source.zip" download
+                >Download the study<span class="caption"
+                  >Code, protocol, findings and validation</span
+                ></a
+              >
+            </div>
+          </section>
+        </details>
       </section>
       <section class="next wrap" aria-labelledby="next-heading">
-        <h2 id="next-heading">Could a witness help a judge?</h2>
+        <h2 id="next-heading">Test genuinely new tasks</h2>
         <div>
           <p>
-            The next experiment is to give a faithfulness judge a distinguishing
-            assignment alongside a mutation, using real benchmark artifacts with
-            known references. That experiment has not been run.
+            Next, freeze a source-separated set of real specification artifacts
+            with independently checked references. That study and a blinded
+            comparison of human review decisions remain unrun.
           </p>
           <p>
-            I’d like to help with a small specification-audit, evaluation or
-            tooling task in this area.
+            A useful contribution under guidance would prepare those cases and
+            inspect where model verdicts disagree with executable evidence.
           </p>
           <a
             class="text-link"
@@ -477,7 +573,9 @@ uv run python -m unittest discover -s tests -v</code></pre>
       /* DATA */
     </script>
     <!-- APPLICATION_DATA -->
+    <!-- POLICY_DATA -->
     <script type="module" src="./app.js?v=APP_VERSION"></script>
     <script type="module" src="./lab.js?v=LAB_VERSION"></script>
+    <script type="module" src="./review.js"></script>
   </body>
 </html>

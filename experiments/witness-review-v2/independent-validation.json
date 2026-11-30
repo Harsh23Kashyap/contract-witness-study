@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "cases": 153,
+  "clusters": 18,
+  "original_files_preserved": 33,
+  "providers": {
+    "registered_primary": {
+      "recorded": 1,
+      "valid": 0,
+      "complete": false
+    },
+    "amended_primary": {
+      "recorded": 6,
+      "valid": 5,
+      "complete": false
+    },
+    "local_replication": {
+      "recorded": 459,
+      "valid": 459,
+      "complete": true
+    }
+  },
+  "corruptions_rejected": [
+    "bad_verdict",
+    "call_membership",
+    "summary_metric"
+  ],
+  "summary_sha256": "2cd5efc98e7f27df3f5acd74d6f4163287105a3b3bfe4e61b55bfbb26805dca7",
+  "validator_sha256": "9d82b541517fbfc4f4a8582698c86ef12a23231c1c19a2c312d8670e44776d37",
+  "limits": "Recomputes evidence truth, raw verdict parsing, membership, metrics and paired cluster intervals. Does not establish natural-language intent, model-weight transparency, human utility or a complete primary comparison."
+}

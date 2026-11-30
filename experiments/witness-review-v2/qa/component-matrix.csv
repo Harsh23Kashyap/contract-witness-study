@@ -1,0 +1,30 @@
+component,status,observation,proof
+Collection selector,pass,52 application / 101 integer switch; saved notes retained,reviewed-filter-native.json
+Task filter,pass,Square root and Maximum selected; count and selected-outside-filter notice,equivalence-unknown-native.txt
+Search / empty / clear,pass,Zero matches retains selected change; Clear returns 52,initial-native-checks.json
+Review status filter,pass,Reviewed gives one saved entry and restores exact values/note,reviewed-filter-native.json
+Two formula panels,pass,"Source-bound formulas for inventory, square root and maximum",domain-loss-native.json
+Saved counterexample,pass,Inventory allows/rejects differ; Maximum shows legal input loss,domain-loss-native.json
+Valid reference executions 1/2,pass,Distinct square-root values 0/0 and 1/1; no global proof inferred,equivalence-unknown-native.txt
+Custom execution / exact arithmetic,pass,9007199254740993 preserved as an integer; both sides agree,exported-review.json
+Invalid decimal and pending edit,pass,Save disabled until checked; explicit error and field focus,final-native-regressions.json
+Missing required decision,pass,Native required select validation observed,initial-native-checks.json
+Truth ledger / gate diagram,pass,"Reject/allow, both allow and both-outside-domain checked",negative-domain-native.txt
+Domain-vs-output distinction,pass,"x=1,y=0,r=1 satisfies both posts but candidate refuses input",domain-loss-native.json
+Formal result disclosure,pass,Four UNSAT plus auxiliary UNKNOWN shown separately,equivalence-unknown-native.txt
+Direct steps / previous / next,pass,Direct final step remains usable with page motion paused,motion-native.json
+Play / pause / resume / finite end,pass,Resumed from step 2 and ends at 4 of 4 with Replay,resumed-finite-end.txt
+Page pause / offscreen stop,partial,"Page pause verified; offscreen logic inspected, separate timed offscreen receipt pending",motion-native.json
+Save / reload / remove / undo,pass,One authored QA review restored; Undo returns it,exported-review.json
+JSON and Markdown export,pass,"Actual downloads checked, including final Markdown case evidence SHA and exact large integer",exported-review-final.md
+Malformed local storage,pass,Original malformed value preserved; tab-only new session; backup restored,malformed-storage.txt
+Malformed embedded evidence,pass,"Workspace inert, original study still usable",malformed-evidence.txt
+Editor Content / Styles / Apply / Cancel,pass,"Unchanged Styles applied, Cancel preserves custom values and collection",editor-state-restored.txt
+Keyboard focus,pass,Native Tab from Collection reaches policy/task selector,domain-loss-native.json
+390px and 200% dark text,pass,No document overflow; original table keyboard-focus failure fixed; SVG incompletes retained,dark-phone-200-attempt-3.json
+768px light,pass,Zero detected violations; no page overflow,nada-native-axe-light-768.json
+1200px light,pass,Initial zero detected violations / no overflow,first-nada-native-axe-light-1200.json
+Actual OS reduced motion,unverified,Source path present; no successful native preference emulation,
+Spoken screen reader,unverified,No actual spoken-reader session,
+Original scene/explorer regressions,pass,Three guarantee scenes; all six policy views; original Task/Mutation/Result filters and Reset; correct inventory value,final-native-regressions.json
+Hosted build / performance,pending,Upgrade not published,

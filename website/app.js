@@ -1,3 +1,4 @@
+import { revealSection } from "./reading.js";
 const data = JSON.parse(document.querySelector("#study-data").textContent);
 const rows = new Map(data.rows.map((row) => [row.id, row]));
 const $ = (id) => document.getElementById(id);
@@ -160,7 +161,7 @@ function readHash() {
   for (const name of ["task-filter", "operator-filter", "result-filter"])
     $(name).value = "all";
   choose(valid ? id : "absolute--drop-conjunct", false);
-  $("explorer").scrollIntoView({ block: "start" });
+  revealSection("explorer").scrollIntoView({ block: "start" });
 }
 
 document.addEventListener("click", async (event) => {
