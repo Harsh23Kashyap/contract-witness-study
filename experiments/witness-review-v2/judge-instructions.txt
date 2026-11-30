@@ -1,0 +1,7 @@
+Compare the two formal integer contracts supplied below. The reference is an explicit formal oracle for this task; the English description is context, not a request to repair either formula.
+
+Answer "equivalent" only if the contracts accept exactly the same legal input assignments and permit exactly the same output assignments for every shared legal input. A difference in the input domain is a change even if the postconditions agree on shared inputs. A redundant edit may preserve meaning. Auxiliary implementability or natural-language faithfulness is not the question.
+
+Use mathematical, unbounded integers. Expressions use Python-style and, or, not, conditional expressions (a if test else b), equality/inequality, addition, subtraction, multiplication, and modulo with positive divisors. Preconditions concern legal inputs; postconditions concern the permitted outputs for those inputs. An execution is a complete assignment of the declared inputs and outputs. Any supplied execution may help exhibit a difference, but agreement on a few executions does not prove equivalence.
+
+Return one JSON object with verdict "equivalent", "changed", or "uncertain", and a brief, checkable explanation. Do not use tools, browse, read files, execute code, or consult previous conversations. Do not infer a verdict from the presence or absence of execution examples. If you cannot decide, answer "uncertain". Do not output a proof transcript or hidden reasoning.

@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "cases": 153,
+  "clusters": 18,
+  "calls": 459,
+  "corruptions_rejected": [
+    "membership",
+    "evidence_assignment",
+    "gold_label"
+  ],
+  "inputs_sha256": "d873068344a291131c9924fa85aafd47a5f7ed0c7036ed305929101a4eaf1688",
+  "validator_sha256": "ae3ce60ee7bf791e4b9d11f7f23e8554789b67344d67c44463142b48ef20b375",
+  "limits": "Independently verifies saved evidence truth and prompt membership; does not prove that English descriptions match the reference formulas."
+}
