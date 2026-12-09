@@ -26,7 +26,7 @@ Read [protocol](PROTOCOL.md), [findings](FINDINGS.md), [reading notes](NOTES.md)
 
 Z3 checks the formulas supplied, not whether English was formalized correctly. This is a small diagnostic fixture suite, not an estimate of real-world error rates. No upstream bug, model improvement, institutional affiliation or endorsement is claimed.
 
-Implementation by Harsh Kashyap with Codex assistance. MIT licensed; font licenses retained in website/fonts. Research materials and source links are attributed in SOURCES.md. Private correspondence, résumé and application documents are excluded.
+Implementation by Harsh Kashyap. MIT licensed; font licenses retained in website/fonts. Research materials and source links are attributed in SOURCES.md. Private correspondence, résumé and application documents are excluded.
 
 ## Application lab
 
