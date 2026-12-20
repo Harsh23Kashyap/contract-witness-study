@@ -8,6 +8,9 @@ The study uses twelve authored mathematical-integer contracts. It does not rerun
 
 Install [uv](https://docs.astral.sh/uv/), then:
 
+
+For the commands below, first use the isolated research checkout described in the [reproduction guide](presentation/REPRODUCING.md). This branch also contains maintained website and publishing changes.
+
 ```sh
 uv sync --frozen
 uv run python scripts/validate.py
