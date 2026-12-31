@@ -165,8 +165,8 @@ def update_accessibility(html, path, updates):
 def repair_layout(html):
     if 'id="application-heading"' in html or 'id="next-heading"' in html:
         style = '''<style>
-#application-heading, #next-heading { overflow-wrap: anywhere; }
 @media (max-width: 480px) {
+  main :is(h1,h2,h3,h4) { overflow-wrap: anywhere; }
   .lab-intro > * { min-width: 0; }
 }
 </style>
