@@ -133,6 +133,26 @@ def main():
     for path in sorted(root.rglob('*.html')):
         old=path.read_text();new=CopyEditor(old).edited()
         if path.name == "index.html": new=visible_focus(new)
+        if path == root / 'upgraded' / 'index.html':
+            head_end = re.findall(r"</head>\s*<body>", new)
+            assert new.count('id="ui-toolbar"') == 1 and len(head_end) == 1
+            inline_toolbar = """<style id="inline-page-tools">
+#ui-toolbar {
+  position: static !important;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  margin: 1rem auto;
+  flex-wrap: wrap;
+  cursor: auto !important;
+  touch-action: auto !important;
+}
+
+#ui-toolbar [title="Drag to reposition"] {
+  display: none !important;
+}
+</style>
+"""
+            new = new.replace(head_end[0], inline_toolbar + head_end[0], 1)
         if new!=old:
             changes.append({'path':str(path.relative_to(root)),'before':digest(path),'after':hashlib.sha256(new.encode()).hexdigest()})
             path.write_text(new)
