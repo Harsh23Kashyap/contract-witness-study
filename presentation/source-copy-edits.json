@@ -4,7 +4,9 @@
   "files": {
     "README.md": {
       "before": "c74d13919fb682528d4e09dd1a15a2c1f3a5f9079a0f7568a231aca4d370f6b4",
-      "after": "964e92b73173018f1c1c37fefdf99b64471facdc11a77dd8a19de08262c39b04"
+      "after": "f10a6afda4e51d6f25fddeb87bf4004ffa9078bce47512bb49290b8a9fcf4dd6",
+      "website_navigation": "[Original study website](https://harsh23kashyap.github.io/contract-witness-study/) \u00b7 [Interactive review](https://harsh23kashyap.github.io/contract-witness-study/upgraded/)",
+      "before_navigation": "964e92b73173018f1c1c37fefdf99b64471facdc11a77dd8a19de08262c39b04"
     },
     "website/dist/index.html": {
       "before": "a28073a2307e565fd1d1e7c19ae8cdb8961b6bce7c5551491d06b150fb01b933",

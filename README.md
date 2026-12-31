@@ -1,5 +1,7 @@
 # Contract Witness
 
+[Original study website](https://harsh23kashyap.github.io/contract-witness-study/) · [Interactive review](https://harsh23kashyap.github.io/contract-witness-study/upgraded/)
+
 An executable follow-up to [claimcheck](https://arxiv.org/abs/2610.17358v1): check whether a specification mutation changes its meaning, then inspect a concrete counterexample.
 
 The study uses twelve authored mathematical-integer contracts. It does not rerun claimcheck's models or use the paper's benchmark rows. In the saved run, seven of 65 perturbation candidates remain equivalent; twelve narrowed-input candidates are distinguishable only when input domains are compared.
