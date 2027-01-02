@@ -150,6 +150,67 @@ def repair_theme_scripts(root):
     return updates
 
 
+def repair_inventory_scripts(root):
+    updates = {}
+    marker = '${result.expected}</text></svg>`;'
+    detail = """${result.expected}</text></svg>
+    <dl class="phone-inventory" aria-label="Inventory values">
+      <div><dt>Starting stock</dt><dd>${stock}</dd></div>
+      <div><dt>Requested</dt><dd>${request}</dd></div>
+      <div><dt>Reported left</dt><dd>${remaining}</dd></div>
+      <div><dt>Expected left</dt><dd>${result.expected}</dd></div>
+    </dl>`;"""
+    for asset in root.rglob('lab.js'):
+        old = asset.read_text()
+        if marker not in old:
+            continue
+        assert old.count(marker) == 1, asset
+        new = old.replace(marker, detail)
+        changes = []
+        for source in (old, new):
+            sha = hashlib.sha256(source.encode())
+            changes.append((sha.hexdigest()[:12], base64.b64encode(sha.digest()).decode()))
+        updates[asset.parent] = changes
+        asset.write_text(new)
+    return updates
+
+
+def readable_inventory_charts(html):
+    if 'id="inventory-scene"' not in html or 'id="phone-application-charts"' in html:
+        return html
+    table = re.search(r'<table><caption>Application-contract outcomes</caption>.*?</table>', html, re.S)
+    chart = re.search(r'(<div id="application-chart">.*?</svg>)', html, re.S)
+    if table and chart:
+        comparison = table[0].replace('<table>', '<table class="phone-application-counts">', 1)
+        html = html[:chart.end()] + comparison + html[chart.end():]
+    style = """
+<style id="phone-application-charts">
+.phone-inventory, .phone-application-counts { display: none; }
+@media (max-width: 600px) {
+  #inventory-scene svg text, #application-chart > svg,
+  #application-chart > .chart-key { display: none; }
+  .phone-inventory {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+    margin: .5rem 0;
+    font-size: 1rem;
+  }
+  .phone-inventory div { padding: .4rem; border: 1px solid currentColor; }
+  .phone-inventory dd { margin: 0; font-weight: 700; }
+  #application-chart .phone-application-counts {
+    display: table;
+    width: 100%;
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+  }
+  #application-chart .phone-application-counts :is(th,td) { padding: .25rem; }
+}
+</style>
+"""
+    return html.replace('</head>', style + '</head>', 1)
+
+
 def update_accessibility(html, path, updates):
     html = re.sub(
         r'(<button\b[^>]*\bid="theme"[^>]*\baria-label=")(Switch to (?:light|dark) theme")',
@@ -204,10 +265,15 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('site');args=parser.parse_args();root=Path(args.site)
     assert (root/'index.html').is_file()
     updates=repair_theme_scripts(root)
+    inventory_updates = repair_inventory_scripts(root)
     changes=[]
     for path in sorted(root.rglob('*.html')):
         old=path.read_text();new=label_controls(CopyEditor(old).edited())
-        new=update_accessibility(new, path, updates)
+        new=readable_inventory_charts(update_accessibility(new, path, updates))
+        if path.parent in inventory_updates:
+            (old_key, old_sri), (new_key, new_sri) = inventory_updates[path.parent]
+            new = new.replace(f'lab.js?v={old_key}', f'lab.js?v={new_key}')
+            new = new.replace(f'sha256-{old_sri}', f'sha256-{new_sri}')
         if path.name == "index.html": new=visible_focus(new)
         if path == root / 'upgraded' / 'index.html':
             head_end = re.findall(r"</head>\s*<body>", new)
