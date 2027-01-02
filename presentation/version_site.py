@@ -21,7 +21,10 @@ for p in root.rglob('index.html'):
  nav=(f'<nav aria-label="Website versions" style="display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1rem;padding:1rem 1rem 6rem;font:inherit">'
       f'<a style="display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem" href="{back}/">Original version</a>'
       f'<a style="display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem" href="{new}/">Updated version</a></nav>')
- t=p.read_text();closings=list(re.finditer('</body>',t,flags=re.I));assert closings
+ t=p.read_text()
+ inventory_reflow = '<style id="phone-inventory-text-reflow">.phone-inventory dt{overflow-wrap:anywhere}</style>'
+ t=t.replace('</head>',inventory_reflow+'</head>',1)
+ closings=list(re.finditer('</body>',t,flags=re.I));assert closings
  # Export tools can contain a quoted closing tag. Only insert at the document's final one.
  closing=closings[-1];t=t[:closing.start()]+nav+t[closing.start():];p.write_text(t)
 (root/'website-versions.json').write_text(json.dumps({'default':'original','original':'./','original_alias':'original/','updated':'upgraded/','scope':'Presentation routing only; original research records are retained.'},indent=2)+'\n')
