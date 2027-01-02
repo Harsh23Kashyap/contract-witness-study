@@ -163,6 +163,17 @@ def update_accessibility(html, path, updates):
     return repair_layout(html)
 
 def repair_layout(html):
+    if 'id="guarantee-stage"' in html and 'id="phone-guarantee-labels"' not in html:
+        chart_style = """<style id="phone-guarantee-labels">
+@media (max-width: 600px) {
+  #guarantee-stage .guarantee-map text {
+    font-size: calc(32px * var(--font-scale, 1));
+    font-weight: 600;
+  }
+}
+</style>
+"""
+        html = html.replace('</head>', chart_style + '</head>', 1)
     if 'id="application-heading"' in html or 'id="next-heading"' in html:
         style = '''<style>
 @media (max-width: 480px) {
