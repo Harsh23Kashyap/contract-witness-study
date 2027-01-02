@@ -176,13 +176,26 @@ def repair_layout(html):
     return html
 
 
+def label_controls(html):
+    controls = [('data-stock-step="-1"', '−', 'Less', 'Decrease starting stock', 'Less starting stock'), ('data-stock-step="1"', '+', 'More', 'Increase starting stock', 'More starting stock')]
+    for marker, icon, label, old_name, new_name in controls:
+        pattern = r'(<button\b[^>]*' + re.escape(marker) + r'[^>]*>)\s*' + re.escape(icon) + r'\s*(</button\s*>)'
+        def control(match):
+            start = match[1]
+            if old_name:
+                start = start.replace('aria-label="' + old_name + '"', 'aria-label="' + new_name + '"')
+            return start + label + match[2]
+        html = re.sub(pattern, control, html)
+    return html
+
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('site');args=parser.parse_args();root=Path(args.site)
     assert (root/'index.html').is_file()
     updates=repair_theme_scripts(root)
     changes=[]
     for path in sorted(root.rglob('*.html')):
-        old=path.read_text();new=CopyEditor(old).edited()
+        old=path.read_text();new=label_controls(CopyEditor(old).edited())
         new=update_accessibility(new, path, updates)
         if path.name == "index.html": new=visible_focus(new)
         if path == root / 'upgraded' / 'index.html':
